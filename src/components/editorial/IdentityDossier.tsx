@@ -1,41 +1,48 @@
-import { ArrowUpRight, BookOpen, Award, Shield, Code2, Gamepad2 } from "lucide-react";
+import { ArrowUpRight, Code2, Gamepad2, GraduationCap, Shield } from "lucide-react";
+import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
 
-const EDUCATION_ENTRIES = [
+const EDUCATION = [
   {
     institution: "Cebu Institute of Technology - University",
     program: "BS Computer Science",
-    period: "2024–Present",
+    period: "2024 – Present",
+    location: "Cebu City, Philippines",
   },
   {
     institution: "University of Cebu - METC",
-    program: "STEM",
-    period: "2021–2024",
+    program: "Senior High School · STEM Strand",
+    period: "2021 – 2024",
+    location: "Cebu City, Philippines",
   },
 ] as const;
 
-const MILESTONE_ENTRIES = [
+const MILESTONES = [
   {
-    period: "2024–2025",
+    year: "2024 – 2025",
     title: "Parangal Academic Achiever",
+    context: "Cebu Institute of Technology - University",
   },
   {
-    period: "2025",
+    year: "2025",
     title: "Luck in the Dungeon",
+    context: "Lead developer capstone release",
   },
   {
-    period: "2026",
+    year: "2026",
     title: "Spirit Contract Evo Idle",
+    context: "First solo game development project",
   },
   {
-    period: "2026",
+    year: "2026",
     title: "Game Gauntlet - Sim Jam Participant",
+    context: "Simulation game jam build",
   },
 ] as const;
 
-const FOCUS_DISCIPLINES = [
+const FOCUS_DOMAINS = [
   {
     label: "Cybersecurity",
-    detail: "Defensive fundamentals, secure architecture, and application hardening.",
+    detail: "Defensive web hygiene, secure application design, and security community events.",
     icon: Shield,
   },
   {
@@ -55,136 +62,133 @@ export function IdentityDossier() {
     <section
       id="identity-epilogue"
       aria-labelledby="identity-epilogue-heading"
-      className="px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-16"
+      className="px-3 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
     >
       <div className="mx-auto max-w-5xl">
-        <div className="flex flex-wrap items-baseline justify-between gap-3">
-          <p className="font-mono text-xs uppercase tracking-[0.22em] text-bronze-bright">
-            Plate VI · Archival Chronicle
-          </p>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-ink-muted">
-            Cebu City, Philippines
-          </p>
-        </div>
-
-        <h2
-          id="identity-epilogue-heading"
-          className="mt-3 font-display text-2xl font-semibold tracking-[0.04em] text-parchment-light sm:text-4xl"
-        >
-          Identity &amp; Chronicle
-        </h2>
-
-        <p className="mt-4 max-w-3xl font-sans text-base leading-relaxed text-parchment sm:text-lg">
-          John Erick I. Santizo (<span className="font-mono text-sm text-bronze-bright">@eitophetamine9</span>)
-          is a 3rd-year Bachelor of Science in Computer Science student at Cebu Institute of
-          Technology - University, building disciplined software across cybersecurity, full-stack
-          web development, and indie game creation.
-        </p>
-
-        <hr className="archival-rule my-8" />
-
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
-          <article className="archival-plate p-6 sm:p-7">
-            <div className="flex items-center gap-2.5">
-              <BookOpen className="h-4 w-4 text-bronze-bright" aria-hidden="true" />
-              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-bronze-bright">
-                Education
-              </h3>
-            </div>
-
-            <ol className="mt-5 divide-y divide-[var(--sepia-rule-subtle)]">
-              {EDUCATION_ENTRIES.map((entry) => (
-                <li key={entry.institution} className="py-4 first:pt-0 last:pb-0">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <p className="font-serif text-xl font-semibold text-parchment-light">
-                      {entry.institution}
-                    </p>
-                    <span className="font-mono text-xs tracking-[0.14em] text-bronze-bright">
-                      {entry.period}
-                    </span>
-                  </div>
-                  <p className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-sand">
-                    {entry.program}
-                  </p>
-                </li>
-              ))}
-            </ol>
-          </article>
-
-          <article className="archival-plate p-6 sm:p-7">
-            <div className="flex items-center gap-2.5">
-              <Award className="h-4 w-4 text-bronze-bright" aria-hidden="true" />
-              <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-bronze-bright">
-                Recorded Milestones
-              </h3>
-            </div>
-
-            <ol className="mt-5 divide-y divide-[var(--sepia-rule-subtle)]">
-              {MILESTONE_ENTRIES.map((milestone) => (
-                <li
-                  key={`${milestone.period}-${milestone.title}`}
-                  className="flex flex-col gap-1 py-3.5 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4"
-                >
-                  <span className="font-mono text-xs tracking-[0.14em] text-bronze-bright shrink-0">
-                    {milestone.period}
-                  </span>
-                  <span className="font-sans text-base text-parchment-light sm:text-right">
-                    {milestone.title}
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </article>
-        </div>
-
-        <div className="mt-6 archival-plate p-6 sm:p-7">
-          <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-bronze-bright">
-            Focus Areas
-          </h3>
-
-          <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {FOCUS_DISCIPLINES.map((discipline) => {
-              const Icon = discipline.icon;
-              return (
-                <li
-                  key={discipline.label}
-                  className="border border-[var(--sepia-rule)] bg-obsidian/65 p-4"
-                >
-                  <div className="flex items-center gap-2">
-                    <Icon className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
-                    <p className="font-serif text-lg font-semibold text-parchment-light">
-                      {discipline.label}
-                    </p>
-                  </div>
-                  <p className="mt-2 font-sans text-sm leading-relaxed text-sand">
-                    {discipline.detail}
-                  </p>
-                </li>
-              );
-            })}
-          </ul>
-
-          <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-[var(--sepia-rule)] pt-6 sm:flex-row sm:items-center">
+        <ParchmentScrollPanel>
+          <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--parchment-rule-strong)] pb-5">
             <div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-ink-muted">
-                Public Repositories
+              <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
+                Plate VI · Archival Chronicle
               </p>
-              <p className="mt-1 font-sans text-sm text-parchment">
-                Inspect source repositories and ongoing builds directly on GitHub.
-              </p>
+              <h2
+                id="identity-epilogue-heading"
+                className="mt-2 font-display text-2xl font-bold tracking-[0.04em] text-scroll-ink sm:text-3xl lg:text-4xl"
+              >
+                Identity &amp; Record
+              </h2>
             </div>
 
             <a
               href="https://github.com/eitophetamine9"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-11 min-w-11 items-center gap-2.5 border border-[var(--sepia-rule-strong)] bg-umber px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-parchment-light transition-colors hover:border-bronze-bright hover:bg-umber-elevated"
+              className="inline-flex min-h-11 items-center justify-center gap-2 self-start border border-[#3d220c] bg-[#1c130b] px-4 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#f2e6ce] transition-colors hover:bg-[#312013] sm:self-auto"
             >
-              <span>github.com/eitophetamine9</span>
+              <span>GitHub · @eitophetamine9</span>
               <ArrowUpRight className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
             </a>
+          </header>
+
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-5">
+              <div className="border border-[var(--parchment-rule-strong)] bg-[#d8bd90]/40 p-5 sm:p-6">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
+                  Background
+                </p>
+                <p className="mt-3 font-sans text-base leading-relaxed text-scroll-body">
+                  John Erick I. Santizo is a 3rd-year BS Computer Science student at Cebu Institute
+                  of Technology - University in Cebu City, Philippines. Early curiosity around how
+                  personal computers and software work evolved into building practical full-stack
+                  systems, studying cybersecurity fundamentals, and crafting indie games.
+                </p>
+              </div>
+
+              <div className="border border-[var(--parchment-rule-strong)] bg-[#d8bd90]/40 p-5 sm:p-6">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
+                  Focus Disciplines
+                </p>
+                <ul className="mt-4 space-y-4">
+                  {FOCUS_DOMAINS.map((domain) => {
+                    const Icon = domain.icon;
+                    return (
+                      <li key={domain.label} className="flex items-start gap-3">
+                        <span className="mt-0.5 inline-flex h-8 w-8 shrink-0 items-center justify-center border border-[#593514] bg-[#1d140c] text-bronze-bright">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                        <div className="min-w-0">
+                          <h3 className="font-serif text-lg font-bold text-scroll-ink">
+                            {domain.label}
+                          </h3>
+                          <p className="mt-0.5 font-sans text-sm leading-relaxed text-scroll-body">
+                            {domain.detail}
+                          </p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            </div>
+
+            <div className="space-y-6 lg:col-span-7">
+              <div className="border border-[var(--parchment-rule-strong)] bg-[#d8bd90]/40 p-5 sm:p-6">
+                <div className="flex items-center gap-2">
+                  <GraduationCap className="h-4 w-4 text-scroll-seal" aria-hidden="true" />
+                  <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
+                    Education
+                  </p>
+                </div>
+
+                <ol className="mt-5 divide-y divide-[var(--parchment-rule)]">
+                  {EDUCATION.map((item) => (
+                    <li
+                      key={item.institution}
+                      className="flex flex-col gap-1.5 py-4 first:pt-0 last:pb-0 sm:flex-row sm:items-baseline sm:justify-between"
+                    >
+                      <div>
+                        <h3 className="font-serif text-xl font-bold text-scroll-ink">
+                          {item.institution}
+                        </h3>
+                        <p className="font-sans text-sm text-scroll-body">
+                          {item.program} · {item.location}
+                        </p>
+                      </div>
+                      <span className="shrink-0 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-scroll-seal">
+                        {item.period}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+
+              <div className="border border-[var(--parchment-rule-strong)] bg-[#d8bd90]/40 p-5 sm:p-6">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
+                  Recorded Milestones
+                </p>
+
+                <ol className="mt-5 space-y-4">
+                  {MILESTONES.map((milestone) => (
+                    <li
+                      key={`${milestone.year}-${milestone.title}`}
+                      className="grid grid-cols-1 gap-1 border-l-2 border-[#6e451d] pl-4 sm:grid-cols-[7.5rem_1fr] sm:items-baseline sm:gap-4"
+                    >
+                      <span className="font-mono text-xs font-semibold tracking-[0.14em] text-scroll-seal">
+                        {milestone.year}
+                      </span>
+                      <div>
+                        <h3 className="font-serif text-lg font-bold text-scroll-ink">
+                          {milestone.title}
+                        </h3>
+                        <p className="font-sans text-sm text-scroll-body">{milestone.context}</p>
+                      </div>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
           </div>
-        </div>
+        </ParchmentScrollPanel>
       </div>
     </section>
   );

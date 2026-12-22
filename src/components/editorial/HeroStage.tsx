@@ -3,6 +3,7 @@
 
 import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Compass } from "lucide-react";
+import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import {
   MAX_ELEVATION_METERS,
@@ -23,7 +24,7 @@ const COORDINATES = [
 ] as const;
 
 export function HeroStage({ onJumpToSection }: HeroStageProps) {
-  const { progress, velocity, reducedMotion } = useSmoothScroll();
+  const { progress, velocity, tumbleSpinDeg, reducedMotion } = useSmoothScroll();
   const [backdropFailed, setBackdropFailed] = useState(false);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [sisyphusSrc, setSisyphusSrc] = useState("/portfolio/sisyphus-cutout.webp");
@@ -46,7 +47,7 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
   const mobileTravelPx = clampedProgress * 120;
   const mobileBoulderRotDeg = reducedMotion
     ? 0
-    : computeBoulderRotationDeg(mobileTravelPx * 2.2, 46);
+    : computeBoulderRotationDeg(mobileTravelPx * 2.2, 46) + tumbleSpinDeg;
   const mobileLeanDeg = reducedMotion ? 0 : computeSisyphusLeanDeg(velocity);
   const altitudeMeters = computeElevationMeters(clampedProgress, MAX_ELEVATION_METERS);
 
@@ -75,37 +76,24 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
         <div className="sepia-engraving-vignette absolute inset-0" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-5 pt-8 pb-8 sm:px-8 sm:pt-12 sm:pb-10 lg:px-12 lg:pt-20 lg:pb-10">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--sepia-rule)] pb-4 lg:hidden">
-          <div className="inline-flex items-center gap-2.5 border border-[var(--sepia-rule-strong)] bg-obsidian/80 px-3 py-1.5">
-            <span className="h-1.5 w-1.5 bg-bronze-bright" aria-hidden="true" />
-            <span className="font-mono text-xs tracking-[0.2em] text-bronze-bright">
-              @eitophetamine9
-            </span>
-          </div>
-
-          <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-sand">
-            Plate I · The Ascent
-          </p>
-        </div>
-
-        <div className="my-auto py-6 lg:my-0 lg:py-2">
-          <div className="max-w-xl lg:border lg:border-[var(--sepia-rule)] lg:bg-obsidian/74 lg:p-6 lg:backdrop-blur-[3px]">
-            <div className="hidden lg:flex items-center justify-between gap-3 border-b border-[var(--sepia-rule)] pb-3 mb-4">
-              <div className="inline-flex items-center gap-2.5 border border-[var(--sepia-rule-strong)] bg-obsidian/90 px-3 py-1">
-                <span className="h-1.5 w-1.5 bg-bronze-bright" aria-hidden="true" />
-                <span className="font-mono text-xs tracking-[0.2em] text-bronze-bright">
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-3 pt-6 pb-8 sm:px-6 sm:pt-10 lg:px-12 lg:pt-20 lg:pb-10">
+        <div className="w-full max-w-xl">
+          <ParchmentScrollPanel compact>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--parchment-rule)] pb-3 mb-4">
+              <div className="inline-flex items-center gap-2 border border-[#6e451d]/60 bg-[#d8bc8c]/70 px-2.5 py-1">
+                <span className="h-1.5 w-1.5 bg-[#6b3c14]" aria-hidden="true" />
+                <span className="font-mono text-xs font-semibold tracking-[0.18em] text-scroll-ink">
                   @eitophetamine9
                 </span>
               </div>
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-sand">
-                Plate I · The Ascent Dossier
+              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-scroll-muted">
+                Plate I · The Ascent
               </p>
             </div>
 
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-              <div className="relative h-20 w-20 shrink-0 rounded-full border border-[var(--sepia-rule-strong)] bg-umber p-1 shadow-[var(--sepia-shadow-mount)] sm:h-24 sm:w-24">
-                <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-[var(--sepia-rule)] bg-plate">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
+              <div className="relative h-20 w-20 shrink-0 rounded-full border-2 border-[#6e451d] bg-[#2a1c11] p-1 shadow-md sm:h-24 sm:w-24">
+                <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-[#a87c45]/60 bg-obsidian">
                   {portraitFailed ? (
                     <span
                       aria-label="John Erick I. Santizo initials"
@@ -132,21 +120,21 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
               </div>
 
               <div className="min-w-0">
-                <p className="font-mono text-xs uppercase tracking-[0.24em] text-bronze-bright">
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-scroll-seal">
                   Computer Science · Engineering Folio
                 </p>
                 <h1
                   id="ascent-hero-heading"
-                  className="mt-2 font-display text-3xl font-semibold leading-[1.1] tracking-[0.04em] text-parchment-light sm:text-4xl xl:text-[3.1rem]"
+                  className="mt-1.5 font-display text-3xl font-bold leading-[1.08] tracking-[0.03em] text-scroll-ink sm:text-4xl"
                 >
                   John Erick I. Santizo
                 </h1>
               </div>
             </div>
 
-            <hr className="archival-rule my-4" />
+            <hr className="parchment-rule my-4" />
 
-            <p className="max-w-xl font-sans text-base leading-relaxed text-parchment sm:text-lg sm:leading-relaxed">
+            <p className="font-sans text-base leading-relaxed text-scroll-body sm:text-[17px]">
               3rd-year BSCS student at CIT-U (Cebu City, Philippines), focused on cybersecurity,
               full-stack web dev, and indie game creation.
             </p>
@@ -154,22 +142,22 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
             {/* Mobile centerpiece diorama so Sisyphus commands first-paint on phones too */}
             <div
               aria-hidden="true"
-              className="relative my-6 h-48 w-full overflow-hidden border border-[var(--sepia-rule-strong)] bg-umber/80 lg:hidden"
+              className="relative my-5 h-44 w-full overflow-hidden border-2 border-[#5c3a18] bg-umber shadow-inner lg:hidden"
             >
               <svg
-                viewBox="0 0 360 192"
+                viewBox="0 0 360 176"
                 preserveAspectRatio="none"
                 className="pointer-events-none absolute inset-0 h-full w-full"
               >
                 <polygon
-                  points="0,174 360,92 360,192 0,192"
+                  points="0,160 360,84 360,176 0,176"
                   fill="rgba(20, 16, 13, 0.92)"
                 />
                 <line
                   x1="0"
-                  y1="174"
+                  y1="160"
                   x2="360"
-                  y2="92"
+                  y2="84"
                   stroke="#D4A862"
                   strokeWidth="2"
                 />
@@ -178,9 +166,9 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
               <div
                 className="pointer-events-none absolute top-0 left-0 will-change-transform"
                 style={{
-                  width: "136px",
-                  height: "136px",
-                  transform: `translate3d(${(36 + mobileTravelPx * 0.55).toFixed(1)}px, ${(44 - mobileTravelPx * 0.13).toFixed(1)}px, 0) rotate(${mobileLeanDeg.toFixed(1)}deg)`,
+                  width: "126px",
+                  height: "126px",
+                  transform: `translate3d(${(34 + mobileTravelPx * 0.55).toFixed(1)}px, ${(40 - mobileTravelPx * 0.12).toFixed(1)}px, 0) rotate(${mobileLeanDeg.toFixed(1)}deg)`,
                 }}
               >
                 <img
@@ -197,9 +185,9 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
               <div
                 className="pointer-events-none absolute top-0 left-0 will-change-transform"
                 style={{
-                  width: "96px",
-                  height: "96px",
-                  transform: `translate3d(${(128 + mobileTravelPx * 0.55).toFixed(1)}px, ${(50 - mobileTravelPx * 0.13).toFixed(1)}px, 0)`,
+                  width: "90px",
+                  height: "90px",
+                  transform: `translate3d(${(120 + mobileTravelPx * 0.55).toFixed(1)}px, ${(44 - mobileTravelPx * 0.12).toFixed(1)}px, 0)`,
                 }}
               >
                 <img
@@ -219,41 +207,42 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
               <button
                 type="button"
                 onClick={handleInspectFlagship}
-                className="inline-flex min-h-11 items-center justify-center gap-2.5 border border-bronze-bright bg-bronze px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-obsidian transition-colors hover:bg-bronze-bright active:translate-y-px cursor-pointer"
+                className="inline-flex min-h-11 items-center justify-center gap-2 border border-[#40240c] bg-[#1c130b] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#f2e6ce] transition-colors hover:bg-[#312013] active:translate-y-px cursor-pointer"
               >
                 <span>Inspect ISourceKo</span>
-                <ArrowDownRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                <ArrowDownRight className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
               </button>
 
               <a
                 href="https://isourceko.onrender.com/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2.5 border border-[var(--sepia-rule-strong)] bg-obsidian/80 px-6 py-3 font-mono text-xs font-medium uppercase tracking-[0.18em] text-parchment-light transition-colors hover:border-bronze-bright hover:bg-umber"
+                className="inline-flex min-h-11 items-center justify-center gap-2 border border-[#6e451d] bg-[#d8bc8c]/70 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-scroll-ink transition-colors hover:bg-[#cca970]"
               >
                 <span>Launch Live App</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-scroll-seal" aria-hidden="true" />
               </a>
             </div>
-            <dl className="mt-4 grid grid-cols-1 divide-y divide-[var(--sepia-rule)] border border-[var(--sepia-rule)] bg-obsidian/70 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+
+            <dl className="mt-4 grid grid-cols-1 divide-y divide-[var(--parchment-rule)] border border-[var(--parchment-rule-strong)] bg-[#d9bf91]/45 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {COORDINATES.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center justify-between gap-3 px-3.5 py-2.5 sm:flex-col sm:items-start sm:gap-1"
+                  className="flex items-center justify-between gap-2 px-3 py-2 sm:flex-col sm:items-start sm:gap-0.5"
                 >
-                  <dt className="inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-bronze-bright">
+                  <dt className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
                     <Compass className="h-3 w-3 shrink-0" aria-hidden="true" />
                     <span>{item.label}</span>
                   </dt>
-                  <dd className="font-mono text-xs text-parchment">{item.value}</dd>
+                  <dd className="font-mono text-xs font-medium text-scroll-ink">{item.value}</dd>
                 </div>
               ))}
             </dl>
-          </div>
+          </ParchmentScrollPanel>
         </div>
       </div>
     </section>

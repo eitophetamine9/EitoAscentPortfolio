@@ -7,9 +7,10 @@
 
 ## Live Architecture & Highlights
 
-- **Greek Sepia Archival System**: High-contrast dark obsidian (`#14100D`) and deep umber (`#241B14`) plates paired with warm parchment (`#E6D5BC`), sepia sand (`#C8AD87`), and antique bronze (`#B88B4A`), set in self-hosted **Cinzel**, **Cormorant Garamond**, **Newsreader**, and **JetBrains Mono**.
-- **Sisyphus Scroll-Physics Rig (GSAP `ScrollTrigger` + Lenis)**:
+- **Greek Sepia Parchment Scroll System**: Handcrafted ancient parchment scroll panels (`ParchmentScrollPanel`) with turned wooden/bronze top and bottom scroll rollers, aged vellum fiber shading, ruled manuscript lines, and high-contrast obsidian ink (`#19110A`) floating over deep obsidian-sepia (`#14100D` / `#241B14`) terrain, set in self-hosted **Cinzel**, **Cormorant Garamond**, **Newsreader**, and **JetBrains Mono**.
+- **Sisyphus Scroll-Physics & Eternal Return (GSAP `ScrollTrigger` + Lenis)**:
   - **Desktop (`>= 1024px`)**: Full-viewport fixed `100vw × 100svh` diagonal `20°` carved mountainside centerpiece synchronizing heroic-scale Sisyphus lean/stride, exact no-slip rolling boulder rotation ($\theta = \frac{s}{r} \cdot \frac{180}{\pi}$), and DPR-capped (`<= 1.5`) Canvas2D limestone dust particles beneath a slim pinned top elevation bar with zero scroll-jacking.
+  - **Eternal Return Summit Tumble**: Reaching the `1000m` Summit Crest (`SummitCrestSentinel`) and continuing to scroll builds crest tension before releasing the boulder in a gravity-accelerated tumble all the way back down to the valley floor (`ALT 0000M`), incrementing the ascent cycle counter (`Cycle II`, `Cycle III`, …).
   - **Mobile (`< 1024px`)**: Prominent full-width Sisyphus Hero Diorama paired with a compact sticky top elevation track (`touch-action: pan-y`, `syncTouch: false`) syncing Sisyphus + rolling boulder to native thumb scroll alongside horizontally scrollable `>= 44px` checkpoint jump pills (`Ascent`, `ISourceKo`, `Shipped`, `W.I.P`, `Certificates`, `Bio`).
   - **Reduced Motion & Keyboard Parity**: Automatically disables Lenis and dust animation under `prefers-reduced-motion: reduce`, revealing a static 6-checkpoint archival index (`ReducedMotionIndex`), focus-trapped modals (`Escape` / `ArrowLeft` / `ArrowRight`), and skip-to-content landmarks.
 

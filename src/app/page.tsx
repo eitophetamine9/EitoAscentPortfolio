@@ -12,6 +12,7 @@ import {
   SmoothScrollProvider,
   useSmoothScroll,
 } from "@/components/motion/SmoothScrollProvider";
+import { SummitCrestSentinel } from "@/components/motion/SummitCrestSentinel";
 import type { AscentCheckpointId } from "@/components/motion/scrollMath";
 import { ISourceKoFlagship } from "@/components/projects/ISourceKoFlagship";
 import { ProjectDossierDrawer } from "@/components/projects/ProjectDossierDrawer";
@@ -46,7 +47,7 @@ function RidgeVistaMarker({
 }
 
 function AscentViewport() {
-  const { activeCheckpoint, scrollToCheckpoint } = useSmoothScroll();
+  const { activeCheckpoint, scrollToCheckpoint, triggerEternalReturn } = useSmoothScroll();
   const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null);
   const [initialScreenshotId, setInitialScreenshotId] = useState<string | undefined>(
     undefined,
@@ -110,7 +111,8 @@ function AscentViewport() {
             title="Summit Chronicle"
           />
           <IdentityDossier />
-          <SiteFooter onReturnToBase={() => scrollToCheckpoint("ascent-hero")} />
+          <SiteFooter onReturnToBase={triggerEternalReturn} />
+          <SummitCrestSentinel />
         </main>
       </div>
 

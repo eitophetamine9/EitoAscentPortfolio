@@ -19,20 +19,32 @@ import {
   getActiveCheckpoint,
 } from "./scrollMath";
 
+export type AscentPhase = "climbing" | "cresting" | "tumbling";
+
 export interface SmoothScrollContextValue {
   progress: number;
   velocity: number;
+  phase: AscentPhase;
+  crestTension: number;
+  tumbleSpinDeg: number;
+  cycleCount: number;
   reducedMotion: boolean;
   activeCheckpoint: AscentCheckpointId;
   scrollToCheckpoint: (id: AscentCheckpointId) => void;
+  triggerEternalReturn: () => void;
 }
 
 const DEFAULT_CONTEXT: SmoothScrollContextValue = {
   progress: 0,
   velocity: 0,
+  phase: "climbing",
+  crestTension: 0,
+  tumbleSpinDeg: 0,
+  cycleCount: 1,
   reducedMotion: false,
   activeCheckpoint: "ascent-hero",
   scrollToCheckpoint: () => {},
+  triggerEternalReturn: () => {},
 };
 
 const SmoothScrollContext = createContext<SmoothScrollContextValue>(DEFAULT_CONTEXT);
@@ -42,48 +54,61 @@ export function useSmoothScroll(): SmoothScrollContextValue {
 }
 
 function getDocumentScrollProgress(): number {
-  const doc = document.documentElement;
-  const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 0);
-  if (maxScroll <= 0) {
+  if (typeof window === "undefined") {
     return 0;
   }
-  return clamp(window.scrollY / maxScroll, 0, 1);
+  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+  if (scrollHeight <= 0) {
+    return 0;
+  }
+  return clamp(window.scrollY / scrollHeight, 0, 1);
 }
 
-function resolveCheckpointFromDom(progress: number): AscentCheckpointId {
-  const doc = document.documentElement;
-  const maxScroll = Math.max(doc.scrollHeight - window.innerHeight, 0);
-  const found: { id: AscentCheckpointId; top: number }[] = [];
-
-  for (const cp of ASCENT_CHECKPOINTS) {
-    const el = document.getElementById(cp.id);
-    if (el) {
-      found.push({ id: cp.id, top: el.getBoundingClientRect().top });
-    }
+function isAtDocumentBottom(): boolean {
+  if (typeof window === "undefined") {
+    return false;
   }
+  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+  if (maxScroll <= 0) {
+    return false;
+  }
+  return window.scrollY >= maxScroll - 8;
+}
 
-  if (found.length === 0) {
+function resolveActiveCheckpoint(progress: number): AscentCheckpointId {
+  if (typeof document === "undefined") {
     return getActiveCheckpoint(progress).id;
   }
 
-  if (maxScroll > 0 && window.scrollY >= maxScroll - 32) {
-    const lastFound = found[found.length - 1];
-    if (lastFound) {
-      return lastFound.id;
+  const anchorLine = window.innerHeight * 0.34;
+  let foundAny = false;
+  let resolved: AscentCheckpointId = ASCENT_CHECKPOINTS[0]!.id;
+
+  for (let i = 0; i < ASCENT_CHECKPOINTS.length; i += 1) {
+    const checkpoint = ASCENT_CHECKPOINTS[i];
+    if (!checkpoint) {
+      continue;
+    }
+    const element = document.getElementById(checkpoint.id);
+    if (!element) {
+      continue;
+    }
+    foundAny = true;
+    const rect = element.getBoundingClientRect();
+    if (rect.top <= anchorLine) {
+      resolved = checkpoint.id;
     }
   }
 
-  const anchorY = window.innerHeight * 0.34;
-  let activeId = found[0]!.id;
-  for (const entry of found) {
-    if (entry.top <= anchorY) {
-      activeId = entry.id;
-    } else {
-      break;
-    }
+  if (!foundAny) {
+    return getActiveCheckpoint(progress).id;
   }
 
-  return activeId;
+  if (progress >= 0.985) {
+    return ASCENT_CHECKPOINTS[ASCENT_CHECKPOINTS.length - 1]!.id;
+  }
+
+  return resolved;
 }
 
 export interface SmoothScrollProviderProps {
@@ -94,85 +119,245 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [progress, setProgress] = useState(0);
   const [velocity, setVelocity] = useState(0);
+  const [phase, setPhase] = useState<AscentPhase>("climbing");
+  const [crestTension, setCrestTension] = useState(0);
+  const [tumbleSpinDeg, setTumbleSpinDeg] = useState(0);
+  const [cycleCount, setCycleCount] = useState(1);
   const [activeCheckpoint, setActiveCheckpoint] = useState<AscentCheckpointId>("ascent-hero");
 
   const lenisRef = useRef<Lenis | null>(null);
   const reducedMotionRef = useRef(false);
+  const phaseRef = useRef<AscentPhase>("climbing");
+  const crestTensionRef = useRef(0);
+  const lastTensionAtRef = useRef(0);
+  const tumbleRafRef = useRef(0);
   const lastScrollYRef = useRef(0);
   const lastTimestampRef = useRef(0);
   const smoothedVelocityRef = useRef(0);
-  const lastCommittedProgressRef = useRef(-1);
-  const lastCommittedVelocityRef = useRef(0);
-  const lastCommittedCheckpointRef = useRef<AscentCheckpointId>("ascent-hero");
+  const touchStartYRef = useRef<number | null>(null);
+
+  const commitState = useCallback((nextProgress: number, nextVelocity: number) => {
+    const clampedProgress = clamp(nextProgress, 0, 1);
+    setProgress(clampedProgress);
+    setVelocity(nextVelocity);
+    setActiveCheckpoint(resolveActiveCheckpoint(clampedProgress));
+  }, []);
+
+  const triggerEternalReturn = useCallback(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    if (phaseRef.current === "tumbling") {
+      return;
+    }
+
+    crestTensionRef.current = 0;
+    setCrestTension(0);
+
+    if (reducedMotionRef.current) {
+      window.scrollTo({ top: 0, behavior: "auto" });
+      phaseRef.current = "climbing";
+      setPhase("climbing");
+      setTumbleSpinDeg(0);
+      setCycleCount((prev) => prev + 1);
+      commitState(0, 0);
+      return;
+    }
+
+    const startY = window.scrollY;
+    if (startY <= 4) {
+      return;
+    }
+
+    phaseRef.current = "tumbling";
+    setPhase("tumbling");
+    lenisRef.current?.stop();
+
+    const durationMs = clamp(950 + startY * 0.08, 1150, 1550);
+    const startTime = performance.now();
+    let prevY = startY;
+    let prevTime = startTime;
+
+    const stepFall = (now: number) => {
+      const elapsed = now - startTime;
+      const u = clamp(elapsed / durationMs, 0, 1);
+
+      // Gravity slip: brief tip over the crest followed by accelerating fall to the valley
+      const eased =
+        u < 0.14
+          ? 2.2 * u * u
+          : clamp(0.04312 + 0.95688 * Math.pow((u - 0.14) / 0.86, 1.72), 0, 1);
+
+      const targetY = Math.max(0, startY * (1 - eased));
+      const dt = Math.max((now - prevTime) / 1000, 0.004);
+      const fallVelocity = clamp((targetY - prevY) / dt, -3800, -400);
+
+      window.scrollTo(0, targetY);
+      ScrollTrigger.update();
+
+      const nextProgress = getDocumentScrollProgress();
+      smoothedVelocityRef.current = fallVelocity;
+      lastScrollYRef.current = targetY;
+      lastTimestampRef.current = now;
+
+      setTumbleSpinDeg(-540 * eased * (1 - u * 0.15));
+      commitState(nextProgress, fallVelocity);
+
+      prevY = targetY;
+      prevTime = now;
+
+      if (u < 1) {
+        tumbleRafRef.current = window.requestAnimationFrame(stepFall);
+        return;
+      }
+
+      window.scrollTo(0, 0);
+      if (lenisRef.current) {
+        lenisRef.current.start();
+        lenisRef.current.scrollTo(0, { immediate: true, force: true });
+      }
+      smoothedVelocityRef.current = 0;
+      lastScrollYRef.current = 0;
+      phaseRef.current = "climbing";
+      setPhase("climbing");
+      setTumbleSpinDeg(0);
+      setCycleCount((prev) => prev + 1);
+      commitState(0, 0);
+      ScrollTrigger.refresh();
+    };
+
+    tumbleRafRef.current = window.requestAnimationFrame(stepFall);
+  }, [commitState]);
 
   useEffect(() => {
+    if (typeof window === "undefined") {
+      return;
+    }
+
     const mediaQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updatePreference = (matches: boolean) => {
+    const syncPreference = () => {
+      const matches = mediaQuery.matches;
       reducedMotionRef.current = matches;
       setReducedMotion(matches);
     };
 
-    updatePreference(mediaQuery.matches);
+    syncPreference();
+    mediaQuery.addEventListener("change", syncPreference);
 
-    const handleChange = (event: MediaQueryListEvent) => {
-      updatePreference(event.matches);
-    };
-
-    if (typeof mediaQuery.addEventListener === "function") {
-      mediaQuery.addEventListener("change", handleChange);
-      return () => {
-        mediaQuery.removeEventListener("change", handleChange);
-      };
-    }
-
-    mediaQuery.addListener(handleChange);
     return () => {
-      mediaQuery.removeListener(handleChange);
+      mediaQuery.removeEventListener("change", syncPreference);
     };
   }, []);
 
   useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
+    if (typeof window === "undefined") {
+      return;
+    }
 
-    let rafId = 0;
-    let lenisInstance: Lenis | null = null;
-    let tickerCallback: ((time: number) => void) | null = null;
+    gsap.registerPlugin(ScrollTrigger);
 
     lastScrollYRef.current = window.scrollY;
     lastTimestampRef.current = performance.now();
-    smoothedVelocityRef.current = 0;
 
-    const commitState = (nextProgress: number, nextVelocity: number) => {
-      const nextCheckpoint = resolveCheckpointFromDom(nextProgress);
-
-      if (Math.abs(nextProgress - lastCommittedProgressRef.current) > 0.0004) {
-        lastCommittedProgressRef.current = nextProgress;
-        setProgress(nextProgress);
-      }
-
-      if (Math.abs(nextVelocity - lastCommittedVelocityRef.current) > 1.5 || (nextVelocity === 0 && lastCommittedVelocityRef.current !== 0)) {
-        lastCommittedVelocityRef.current = nextVelocity;
-        setVelocity(nextVelocity);
-      }
-
-      if (nextCheckpoint !== lastCommittedCheckpointRef.current) {
-        lastCommittedCheckpointRef.current = nextCheckpoint;
-        setActiveCheckpoint(nextCheckpoint);
-      }
-    };
+    let lenisInstance: Lenis | null = null;
+    let tickerCallback: ((time: number) => void) | null = null;
+    let rafId = 0;
 
     const sampleScrollVelocity = () => {
+      if (phaseRef.current === "tumbling") {
+        return;
+      }
       const now = performance.now();
       const currentY = window.scrollY;
-      const dt = Math.max((now - lastTimestampRef.current) / 1000, 0.008);
+      const dt = Math.max((now - lastTimestampRef.current) / 1000, 0.004);
       const instantVelocity = clamp((currentY - lastScrollYRef.current) / dt, -4000, 4000);
+
       lastScrollYRef.current = currentY;
       lastTimestampRef.current = now;
       smoothedVelocityRef.current = smoothedVelocityRef.current * 0.65 + instantVelocity * 0.35;
-      commitState(getDocumentScrollProgress(), smoothedVelocityRef.current);
+
+      const currentProgress = getDocumentScrollProgress();
+      if (currentProgress < 0.96 && crestTensionRef.current > 0) {
+        crestTensionRef.current = 0;
+        setCrestTension(0);
+        if (phaseRef.current === "cresting") {
+          phaseRef.current = "climbing";
+          setPhase("climbing");
+        }
+      }
+
+      commitState(currentProgress, smoothedVelocityRef.current);
+    };
+
+    const pushCrestOverscroll = (impulsePx: number) => {
+      if (reducedMotionRef.current || phaseRef.current === "tumbling") {
+        return;
+      }
+      if (!isAtDocumentBottom()) {
+        return;
+      }
+      const nextTension = clamp(crestTensionRef.current + impulsePx / 240, 0, 1);
+      crestTensionRef.current = nextTension;
+      lastTensionAtRef.current = performance.now();
+      setCrestTension(nextTension);
+
+      if (nextTension >= 1) {
+        triggerEternalReturn();
+      } else if (phaseRef.current !== "cresting") {
+        phaseRef.current = "cresting";
+        setPhase("cresting");
+      }
+    };
+
+    const handleWheel = (event: WheelEvent) => {
+      if (reducedMotionRef.current || phaseRef.current === "tumbling") {
+        return;
+      }
+      if (event.deltaY > 0 && isAtDocumentBottom()) {
+        pushCrestOverscroll(clamp(event.deltaY, 24, 150));
+      } else if (event.deltaY < 0 && crestTensionRef.current > 0) {
+        crestTensionRef.current = 0;
+        setCrestTension(0);
+        phaseRef.current = "climbing";
+        setPhase("climbing");
+      }
+    };
+
+    const handleTouchStart = (event: TouchEvent) => {
+      const touch = event.touches[0];
+      touchStartYRef.current = touch ? touch.clientY : null;
+    };
+
+    const handleTouchMove = (event: TouchEvent) => {
+      if (reducedMotionRef.current || phaseRef.current === "tumbling") {
+        return;
+      }
+      const touch = event.touches[0];
+      if (!touch || touchStartYRef.current === null) {
+        return;
+      }
+      const deltaY = touchStartYRef.current - touch.clientY;
+      touchStartYRef.current = touch.clientY;
+
+      if (deltaY > 2 && isAtDocumentBottom()) {
+        pushCrestOverscroll(deltaY * 1.65);
+      } else if (deltaY < -4 && crestTensionRef.current > 0) {
+        crestTensionRef.current = 0;
+        setCrestTension(0);
+        phaseRef.current = "climbing";
+        setPhase("climbing");
+      }
+    };
+
+    const handleTouchEnd = () => {
+      touchStartYRef.current = null;
     };
 
     const handleNativeScroll = () => {
+      if (phaseRef.current === "tumbling") {
+        return;
+      }
       if (reducedMotionRef.current) {
         smoothedVelocityRef.current = 0;
         commitState(getDocumentScrollProgress(), 0);
@@ -182,6 +367,9 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     };
 
     const handleResize = () => {
+      if (phaseRef.current === "tumbling") {
+        return;
+      }
       const currentProgress = getDocumentScrollProgress();
       commitState(currentProgress, reducedMotionRef.current ? 0 : smoothedVelocityRef.current);
       if (!reducedMotionRef.current) {
@@ -212,15 +400,36 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       });
 
       tickerCallback = (timeSec: number) => {
-        lenisInstance?.raf(timeSec * 1000);
+        if (phaseRef.current !== "tumbling") {
+          lenisInstance?.raf(timeSec * 1000);
+        }
 
         const now = performance.now();
-        if (now - lastTimestampRef.current > 45 && Math.abs(smoothedVelocityRef.current) > 0) {
+        if (
+          phaseRef.current !== "tumbling" &&
+          now - lastTimestampRef.current > 45 &&
+          Math.abs(smoothedVelocityRef.current) > 0
+        ) {
           smoothedVelocityRef.current *= 0.84;
           if (Math.abs(smoothedVelocityRef.current) < 2) {
             smoothedVelocityRef.current = 0;
           }
           commitState(getDocumentScrollProgress(), smoothedVelocityRef.current);
+        }
+
+        if (
+          phaseRef.current === "cresting" &&
+          crestTensionRef.current > 0 &&
+          now - lastTensionAtRef.current > 900
+        ) {
+          crestTensionRef.current = Math.max(0, crestTensionRef.current - 0.02);
+          setCrestTension(crestTensionRef.current);
+          if (crestTensionRef.current <= 0.01) {
+            crestTensionRef.current = 0;
+            setCrestTension(0);
+            phaseRef.current = "climbing";
+            setPhase("climbing");
+          }
         }
       };
 
@@ -230,6 +439,10 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
     window.addEventListener("scroll", handleNativeScroll, { passive: true });
     window.addEventListener("resize", handleResize, { passive: true });
+    window.addEventListener("wheel", handleWheel, { passive: true });
+    window.addEventListener("touchstart", handleTouchStart, { passive: true });
+    window.addEventListener("touchmove", handleTouchMove, { passive: true });
+    window.addEventListener("touchend", handleTouchEnd, { passive: true });
 
     rafId = window.requestAnimationFrame(() => {
       commitState(getDocumentScrollProgress(), 0);
@@ -237,8 +450,13 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
     return () => {
       window.cancelAnimationFrame(rafId);
+      window.cancelAnimationFrame(tumbleRafRef.current);
       window.removeEventListener("scroll", handleNativeScroll);
       window.removeEventListener("resize", handleResize);
+      window.removeEventListener("wheel", handleWheel);
+      window.removeEventListener("touchstart", handleTouchStart);
+      window.removeEventListener("touchmove", handleTouchMove);
+      window.removeEventListener("touchend", handleTouchEnd);
 
       if (tickerCallback) {
         gsap.ticker.remove(tickerCallback);
@@ -251,9 +469,12 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
 
       gsapCtx.revert();
     };
-  }, [reducedMotion]);
+  }, [reducedMotion, commitState, triggerEternalReturn]);
 
   const scrollToCheckpoint = useCallback((id: AscentCheckpointId) => {
+    if (phaseRef.current === "tumbling") {
+      return;
+    }
     const element = document.getElementById(id);
     if (!element) {
       return;
@@ -263,7 +484,10 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     const stickyOffset = isMobileLayout ? -112 : -76;
 
     if (reducedMotionRef.current || !lenisRef.current) {
-      const targetTop = Math.max(0, element.getBoundingClientRect().top + window.scrollY + stickyOffset);
+      const targetTop = Math.max(
+        0,
+        element.getBoundingClientRect().top + window.scrollY + stickyOffset,
+      );
       window.scrollTo({ top: targetTop, behavior: "auto" });
       setActiveCheckpoint(id);
       return;
@@ -279,11 +503,27 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     () => ({
       progress,
       velocity,
+      phase,
+      crestTension,
+      tumbleSpinDeg,
+      cycleCount,
       reducedMotion,
       activeCheckpoint,
       scrollToCheckpoint,
+      triggerEternalReturn,
     }),
-    [progress, velocity, reducedMotion, activeCheckpoint, scrollToCheckpoint],
+    [
+      progress,
+      velocity,
+      phase,
+      crestTension,
+      tumbleSpinDeg,
+      cycleCount,
+      reducedMotion,
+      activeCheckpoint,
+      scrollToCheckpoint,
+      triggerEternalReturn,
+    ],
   );
 
   return (

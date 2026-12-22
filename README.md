@@ -7,7 +7,7 @@
 <p align="center">
   <strong>John Erick I. Santizo</strong> (<code>@eitophetamine9</code>)<br />
   <em>"Each deployed system is another stretch of the mountain — there's no peak, it just keeps getting higher."</em><br /><br />
-  <a href="https://eitoascentportfolio.santizoje0.workers.dev" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Live_Portfolio-eitoascentportfolio.santizoje0.workers.dev-B88B4A?style=for-the-badge&logo=cloudflareworkers&logoColor=14100D" alt="Live Portfolio on Cloudflare" /></a>
+  <a href="https://eitoportfolio.phtmn.workers.dev" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Live_Portfolio-eitoportfolio.phtmn.workers.dev-B88B4A?style=for-the-badge&logo=cloudflareworkers&logoColor=14100D" alt="Live Portfolio on Cloudflare" /></a>
 </p>
 
 <p align="center">
@@ -74,7 +74,7 @@ For full verification scripts (`typecheck`, `lint`, `optimize-assets`), reposito
 
 ## Live Deployment (Cloudflare Workers Static Assets)
 
-- **Live URL**: [https://eitoascentportfolio.santizoje0.workers.dev](https://eitoascentportfolio.santizoje0.workers.dev)
+- **Live URL**: [https://eitoportfolio.phtmn.workers.dev](https://eitoportfolio.phtmn.workers.dev)
 - **Build command**: `npm run build`
 - **Deploy command**: `npx wrangler deploy --assets=./out --compatibility-date=2025-01-01`
 - **Security Headers**: Automatically applied from [`public/_headers`](./public/_headers)

@@ -34,6 +34,10 @@ export const metadata: Metadata = {
   title: "EitoAscentPortfolio | John Erick I. Santizo",
   description:
     "Sisyphus-themed developer portfolio of John Erick I. Santizo (@eitophetamine9) — 3rd-year BSCS student at CIT-U focused on cybersecurity, full-stack engineering, and indie game creation.",
+  icons: {
+    icon: [{ url: "/favicon.svg", type: "image/svg+xml" }],
+    shortcut: "/favicon.svg",
+  },
   openGraph: {
     title: "EitoAscentPortfolio | John Erick I. Santizo",
     description:

@@ -119,7 +119,7 @@ export function CertificatesCheckpoint() {
                       className="inline-flex min-h-11 w-full items-center justify-center gap-2 border border-[#6e451d] bg-[#d8bc8c]/75 px-4 py-2 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-scroll-ink hover:bg-[#cca970] transition-colors cursor-pointer"
                     >
                       <Expand className="h-3.5 w-3.5 shrink-0 text-scroll-seal" aria-hidden="true" />
-                      <span>Open Certificate Lightbox</span>
+                      <span>Inspect Certificate</span>
                     </button>
                   </div>
                 </article>

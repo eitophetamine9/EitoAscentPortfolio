@@ -64,68 +64,75 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
         <div className="sepia-engraving-vignette absolute inset-0" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-3 pt-6 pb-8 sm:px-6 sm:pt-10 lg:px-10 lg:pt-22 lg:pb-12">
-        <div className="w-full lg:ml-auto lg:max-w-[44rem]">
-          <ParchmentScrollPanel>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--parchment-rule-strong)] pb-3.5 mb-5">
-              <div className="inline-flex items-center gap-2 border border-[#5c3614]/65 bg-[#cba66d]/65 px-3 py-1">
-                <span className="h-1.5 w-1.5 bg-[#5e2f0a]" aria-hidden="true" />
-                <span className="font-mono text-xs font-semibold tracking-[0.18em] text-scroll-ink">
-                  @eitophetamine9
-                </span>
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-3 pt-16 pb-8 sm:px-6 sm:pt-16 lg:px-10 lg:pt-22 lg:pb-12">
+        <div className="w-full lg:ml-auto lg:max-w-[46rem]">
+          <ParchmentScrollPanel bodyClassName="lg:min-h-[37rem] xl:min-h-[40rem] lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-12">
+            <div>
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--parchment-rule-strong)] pb-4 mb-6">
+                <div className="inline-flex items-center gap-2 border border-[#5c3614]/65 bg-[#cba66d]/65 px-3 py-1">
+                  <span className="h-1.5 w-1.5 bg-[#5e2f0a]" aria-hidden="true" />
+                  <span className="font-mono text-xs font-semibold tracking-[0.18em] text-scroll-ink">
+                    @eitophetamine9
+                  </span>
+                </div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-scroll-muted">
+                  Plate I · The Ascent
+                </p>
               </div>
-              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-scroll-muted">
-                Plate I · The Ascent
-              </p>
-            </div>
 
-            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
-              <div className="relative h-24 w-24 shrink-0 rounded-full border-2 border-[#5c3614] bg-[#2a1c11] p-1 shadow-md sm:h-28 sm:w-28">
-                <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-[#a87c45]/60 bg-obsidian">
-                  {portraitFailed ? (
-                    <span
-                      aria-label="John Erick I. Santizo initials"
-                      className="font-display text-2xl font-semibold tracking-[0.12em] text-bronze-bright sm:text-3xl"
-                    >
-                      JS
-                    </span>
-                  ) : (
-                    <picture className="block h-full w-full">
-                      <source srcSet="/portfolio/portrait.webp" type="image/webp" />
-                      <img
-                        src="/portfolio/portrait.png"
-                        alt="Portrait of John Erick I. Santizo"
-                        width={450}
-                        height={800}
-                        loading="eager"
-                        decoding="sync"
-                        onError={() => setPortraitFailed(true)}
-                        className="h-full w-full object-cover object-top"
-                      />
-                    </picture>
-                  )}
+              <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+                <div className="relative h-24 w-24 shrink-0 rounded-full border-2 border-[#5c3614] bg-[#2a1c11] p-1 shadow-md sm:h-28 sm:w-28 lg:h-32 lg:w-32">
+                  <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-[#a87c45]/60 bg-obsidian">
+                    {portraitFailed ? (
+                      <span
+                        aria-label="John Erick I. Santizo initials"
+                        className="font-display text-2xl font-semibold tracking-[0.12em] text-bronze-bright sm:text-3xl"
+                      >
+                        JS
+                      </span>
+                    ) : (
+                      <picture className="block h-full w-full">
+                        <source srcSet="/portfolio/portrait.webp" type="image/webp" />
+                        <img
+                          src="/portfolio/portrait.png"
+                          alt="Portrait of John Erick I. Santizo"
+                          width={450}
+                          height={800}
+                          loading="eager"
+                          decoding="sync"
+                          onError={() => setPortraitFailed(true)}
+                          className="h-full w-full object-cover object-top"
+                        />
+                      </picture>
+                    )}
+                  </div>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
+                    Computer Science · Engineering Folio
+                  </p>
+                  <h1
+                    id="ascent-hero-heading"
+                    className="mt-2 font-display text-3xl font-bold leading-[1.06] tracking-[0.03em] text-scroll-ink sm:text-5xl"
+                  >
+                    John Erick I. Santizo
+                  </h1>
                 </div>
               </div>
 
-              <div className="min-w-0">
-                <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
-                  Computer Science · Engineering Folio
-                </p>
-                <h1
-                  id="ascent-hero-heading"
-                  className="mt-2 font-display text-3xl font-bold leading-[1.06] tracking-[0.03em] text-scroll-ink sm:text-5xl"
-                >
-                  John Erick I. Santizo
-                </h1>
-              </div>
+              <hr className="parchment-rule my-6" />
+
+              <p className="font-sans text-base leading-relaxed text-scroll-body sm:text-lg lg:text-[19px] lg:leading-[1.7]">
+                3rd-year BSCS student at CIT-U (Cebu City, Philippines), focused on cybersecurity,
+                full-stack web dev, and indie game creation.
+              </p>
+
+              <p className="mt-4 hidden lg:block font-serif text-base italic leading-relaxed text-scroll-muted">
+                &ldquo;Every deployed system is another stretch of the mountain—engineered from
+                first principles, verified under load, and built to endure.&rdquo;
+              </p>
             </div>
-
-            <hr className="parchment-rule my-5" />
-
-            <p className="font-sans text-base leading-relaxed text-scroll-body sm:text-lg sm:leading-relaxed">
-              3rd-year BSCS student at CIT-U (Cebu City, Philippines), focused on cybersecurity,
-              full-stack web dev, and indie game creation.
-            </p>
 
             {/* Mobile centerpiece diorama so Sisyphus commands first-paint on phones too */}
             <div
@@ -195,33 +202,35 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
               </div>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href="https://github.com/eitophetamine9"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2.5 border border-[#3a1f0a] bg-[#1c130b] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#f2e6ce] transition-colors hover:bg-[#312013]"
-              >
-                <Github className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
-                <span>Open GitHub Profile</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
-              </a>
-            </div>
-
-            <dl className="mt-6 grid grid-cols-1 divide-y divide-[var(--parchment-rule)] border border-[var(--parchment-rule-strong)] bg-[#caa772]/40 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              {COORDINATES.map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-center justify-between gap-2 px-3.5 py-2.5 sm:flex-col sm:items-start sm:gap-0.5"
+            <div className="mt-6 lg:mt-8">
+              <div className="flex flex-wrap items-center gap-3">
+                <a
+                  href="https://github.com/eitophetamine9"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center justify-center gap-2.5 border border-[#3a1f0a] bg-[#1c130b] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#f2e6ce] transition-colors hover:bg-[#312013]"
                 >
-                  <dt className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
-                    <Compass className="h-3 w-3 shrink-0" aria-hidden="true" />
-                    <span>{item.label}</span>
-                  </dt>
-                  <dd className="font-mono text-xs font-semibold text-scroll-ink">{item.value}</dd>
-                </div>
-              ))}
-            </dl>
+                  <Github className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
+                  <span>Open GitHub Profile</span>
+                  <ArrowUpRight className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
+                </a>
+              </div>
+
+              <dl className="mt-6 grid grid-cols-1 divide-y divide-[var(--parchment-rule)] border border-[var(--parchment-rule-strong)] bg-[#caa772]/40 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+                {COORDINATES.map((item) => (
+                  <div
+                    key={item.label}
+                    className="flex items-center justify-between gap-2 px-3.5 py-2.5 sm:flex-col sm:items-start sm:gap-0.5"
+                  >
+                    <dt className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
+                      <Compass className="h-3 w-3 shrink-0" aria-hidden="true" />
+                      <span>{item.label}</span>
+                    </dt>
+                    <dd className="font-mono text-xs font-semibold text-scroll-ink">{item.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
           </ParchmentScrollPanel>
         </div>
       </div>

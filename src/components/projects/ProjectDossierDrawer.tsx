@@ -175,7 +175,7 @@ export function ProjectDossierDrawer({
             data-lenis-prevent
             data-lenis-prevent-wheel
             data-lenis-prevent-touch
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7"
+            className="parchment-scroll-area min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-5 sm:px-7"
           >
             {activeShot && (
               <section aria-label="Project screenshot inspection" className="mb-7">
@@ -261,7 +261,7 @@ export function ProjectDossierDrawer({
                     data-lenis-prevent
                     className={
                       isZoomed
-                        ? "max-h-[54svh] overflow-auto overscroll-contain border border-sand/20 bg-obsidian"
+                        ? "parchment-scroll-area max-h-[54svh] overflow-auto overscroll-contain border border-sand/20 bg-obsidian"
                         : "overflow-hidden border border-sand/20 bg-obsidian"
                     }
                   >

@@ -19,6 +19,32 @@ import { ShippedProjectsGrid } from "@/components/projects/ShippedProjectsGrid";
 import { WipForgeSection } from "@/components/projects/WipForgeSection";
 import type { ProjectEntry } from "@/data/projects";
 
+function RidgeVistaMarker({
+  plate,
+  elevation,
+  title,
+}: {
+  plate: string;
+  elevation: string;
+  title: string;
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none hidden lg:flex mx-auto max-w-7xl items-center justify-between px-12 py-24"
+    >
+      <div className="inline-flex items-center gap-3 border border-[var(--sepia-rule-strong)] bg-obsidian/75 px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.22em] text-bronze-bright backdrop-blur-[2px]">
+        <span>{plate}</span>
+        <span className="text-sand/50">·</span>
+        <span className="text-parchment">{title}</span>
+      </div>
+      <span className="border border-[var(--sepia-rule)] bg-obsidian/75 px-3 py-1 font-mono text-[11px] tracking-[0.2em] text-sand backdrop-blur-[2px]">
+        ELEVATION {elevation}
+      </span>
+    </div>
+  );
+}
+
 function AscentViewport() {
   const { activeCheckpoint, scrollToCheckpoint } = useSmoothScroll();
   const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null);
@@ -36,23 +62,53 @@ function AscentViewport() {
   };
 
   return (
-    <div className="min-h-[100svh] bg-obsidian text-parchment">
-      <ReducedMotionIndex
-        activeCheckpoint={activeCheckpoint}
-        onSelectCheckpoint={(id) => scrollToCheckpoint(id)}
-      />
+    <div className="relative min-h-[100svh] bg-obsidian text-parchment">
+      <SisyphusDesktopSlope />
 
-      <SisyphusMobileTrack />
+      <div className="relative z-10">
+        <ReducedMotionIndex
+          activeCheckpoint={activeCheckpoint}
+          onSelectCheckpoint={(id) => scrollToCheckpoint(id)}
+        />
 
-      <div className="lg:grid lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[390px_minmax(0,1fr)]">
-        <SisyphusDesktopSlope />
+        <SisyphusMobileTrack />
 
         <main id="main-content" className="min-w-0">
           <HeroStage onJumpToSection={handleJump} />
+
+          <RidgeVistaMarker
+            plate="PLATE II"
+            elevation="260M"
+            title="Flagship Research Dossier"
+          />
           <ISourceKoFlagship onInspectDossier={handleInspectDossier} />
+
+          <RidgeVistaMarker
+            plate="PLATE III"
+            elevation="520M"
+            title="Shipped Engineering Systems"
+          />
           <ShippedProjectsGrid onInspectDossier={handleInspectDossier} />
+
+          <RidgeVistaMarker
+            plate="PLATE IV"
+            elevation="710M"
+            title="Active Forge · W.I.P"
+          />
           <WipForgeSection />
+
+          <RidgeVistaMarker
+            plate="PLATE V"
+            elevation="860M"
+            title="Certificates of Participation"
+          />
           <CertificatesCheckpoint />
+
+          <RidgeVistaMarker
+            plate="PLATE VI"
+            elevation="1000M"
+            title="Summit Chronicle"
+          />
           <IdentityDossier />
           <SiteFooter onReturnToBase={() => scrollToCheckpoint("ascent-hero")} />
         </main>

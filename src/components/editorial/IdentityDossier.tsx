@@ -55,7 +55,7 @@ export function IdentityDossier() {
     <section
       id="identity-epilogue"
       aria-labelledby="identity-epilogue-heading"
-      className="border-t border-[var(--sepia-rule)] px-5 py-16 sm:px-8 sm:py-20 lg:px-12"
+      className="px-5 py-12 sm:px-8 sm:py-16 lg:px-12 lg:py-16"
     >
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-wrap items-baseline justify-between gap-3">

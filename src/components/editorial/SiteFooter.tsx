@@ -31,7 +31,7 @@ export function SiteFooter({ onReturnToBase }: SiteFooterProps) {
   };
 
   return (
-    <footer className="border-t border-[var(--sepia-rule-strong)] bg-plate px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
+    <footer className="border-t border-[var(--sepia-rule-strong)] bg-plate/92 backdrop-blur-[3px] px-5 py-10 sm:px-8 sm:py-12 lg:px-12">
       <div className="mx-auto max-w-5xl">
         <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
           <div>

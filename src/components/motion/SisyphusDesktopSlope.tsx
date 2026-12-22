@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import React, { useEffect, useRef, useState } from "react";
 import { Mountain } from "lucide-react";
@@ -21,6 +22,8 @@ const SISYPHUS_WEBP = "/portfolio/sisyphus-cutout.webp";
 const SISYPHUS_PNG = "/portfolio/sisyphus-cutout.png";
 const BOULDER_WEBP = "/portfolio/boulder-sepia.webp";
 const BOULDER_PNG = "/portfolio/boulder-sepia.png";
+const HERO_ENGRAVING_WEBP = "/portfolio/sisyphus-hero.webp";
+const HERO_ENGRAVING_PNG = "/portfolio/sisyphus-hero.png";
 
 export interface SisyphusDesktopSlopeProps {
   className?: string;
@@ -31,9 +34,10 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
     useSmoothScroll();
 
   const stageRef = useRef<HTMLDivElement | null>(null);
-  const [stageSize, setStageSize] = useState({ width: 380, height: 420 });
+  const [stageSize, setStageSize] = useState({ width: 1440, height: 900 });
   const [sisyphusSrc, setSisyphusSrc] = useState(SISYPHUS_WEBP);
   const [boulderSrc, setBoulderSrc] = useState(BOULDER_WEBP);
+  const [engravingFailed, setEngravingFailed] = useState(false);
 
   useEffect(() => {
     const el = stageRef.current;
@@ -84,13 +88,13 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
   const contactX = startX + distancePx * Math.cos(DESKTOP_SLOPE_RAD);
   const contactY = startY - distancePx * Math.sin(DESKTOP_SLOPE_RAD);
 
-  const boulderCenterX = contactX - boulderRadius * 0.9 * Math.sin(DESKTOP_SLOPE_RAD);
-  const boulderCenterY = contactY - boulderRadius * 0.9 * Math.cos(DESKTOP_SLOPE_RAD);
+  const boulderCenterX = contactX - boulderRadius * 0.92 * Math.sin(DESKTOP_SLOPE_RAD);
+  const boulderCenterY = contactY - boulderRadius * 0.92 * Math.cos(DESKTOP_SLOPE_RAD);
   const boulderLeft = boulderCenterX - boulderRadius;
   const boulderTop = boulderCenterY - boulderRadius;
 
-  const sisyphusCenterX = boulderCenterX - boulderRadius * 1.48;
-  const sisyphusCenterY = boulderCenterY + boulderRadius * 0.84;
+  const sisyphusCenterX = boulderCenterX - boulderRadius * 1.46;
+  const sisyphusCenterY = boulderCenterY + boulderRadius * 0.72;
   const sisyphusLeft = sisyphusCenterX - sisyphusSize / 2;
   const sisyphusTop = sisyphusCenterY - sisyphusSize / 2;
 
@@ -102,263 +106,292 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
     ? 0
     : computeStrideBobPx(clampedProgress, Math.abs(velocity));
 
-  const slopeLeftX = -20;
+  const slopeLeftX = -40;
   const slopeLeftY = startY + (startX - slopeLeftX) * Math.tan(DESKTOP_SLOPE_RAD);
-  const slopeRightX = width + 20;
+  const slopeRightX = width + 40;
   const slopeRightY = startY - (slopeRightX - startX) * Math.tan(DESKTOP_SLOPE_RAD);
 
   return (
-    <aside
-      aria-label="Sisyphus ascent tracker"
-      className={[
-        "hidden lg:flex flex-col justify-between sticky top-0 h-[100svh] w-full shrink-0",
-        "border-r border-[var(--sepia-rule)] bg-obsidian/95 select-none overflow-hidden",
-        className ?? "",
-      ].join(" ")}
-    >
-      <div className="px-6 pt-6 pb-4 border-b border-[var(--sepia-rule)] bg-umber/35">
-        <div className="flex items-center justify-between gap-3">
-          <div className="flex items-center gap-2 text-bronze">
-            <Mountain className="h-4 w-4 shrink-0" aria-hidden="true" />
-            <span className="font-mono text-[11px] tracking-[0.22em] uppercase">
-              Ascent Plate
+    <>
+      <aside
+        aria-label="Sisyphus ascent tracker"
+        className={[
+          "pointer-events-none fixed inset-0 z-0 hidden lg:block h-[100svh] w-full overflow-hidden bg-obsidian select-none",
+          className ?? "",
+        ].join(" ")}
+      >
+        <div ref={stageRef} className="relative h-full w-full overflow-hidden">
+          {!engravingFailed ? (
+            <picture className="block h-full w-full">
+              <source srcSet={HERO_ENGRAVING_WEBP} type="image/webp" />
+              <img
+                src={HERO_ENGRAVING_PNG}
+                alt=""
+                aria-hidden="true"
+                width={1344}
+                height={756}
+                loading="eager"
+                decoding="sync"
+                onError={() => setEngravingFailed(true)}
+                className="h-full w-full object-cover object-center opacity-22 sepia-[0.25]"
+              />
+            </picture>
+          ) : null}
+
+          <div
+            aria-hidden="true"
+            className="absolute inset-0"
+            style={{
+              background:
+                "radial-gradient(circle at 68% 54%, rgba(184, 139, 74, 0.2) 0%, rgba(36, 27, 20, 0.62) 48%, rgba(20, 16, 13, 0.94) 86%)",
+            }}
+          />
+
+          <svg
+            aria-hidden="true"
+            viewBox={`0 0 ${width} ${height}`}
+            className="pointer-events-none absolute inset-0 h-full w-full"
+          >
+            <defs>
+              <linearGradient id="monumental-rock-fill" x1="0" y1="0" x2="0.2" y2="1">
+                <stop offset="0%" stopColor="rgba(58, 45, 34, 0.88)" />
+                <stop offset="45%" stopColor="rgba(36, 27, 20, 0.94)" />
+                <stop offset="100%" stopColor="rgba(20, 16, 13, 0.99)" />
+              </linearGradient>
+              <linearGradient id="monumental-ridge-edge" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="rgba(184, 139, 74, 0.35)" />
+                <stop offset="50%" stopColor="rgba(212, 168, 98, 0.95)" />
+                <stop offset="100%" stopColor="rgba(184, 139, 74, 0.4)" />
+              </linearGradient>
+              <pattern
+                id="monumental-engraving-hatch"
+                width="14"
+                height="14"
+                patternUnits="userSpaceOnUse"
+                patternTransform="rotate(-20)"
+              >
+                <line
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="14"
+                  stroke="rgba(200, 173, 135, 0.05)"
+                  strokeWidth="1"
+                />
+              </pattern>
+            </defs>
+
+            <rect
+              x="0"
+              y="0"
+              width={width}
+              height={height}
+              fill="url(#monumental-engraving-hatch)"
+            />
+
+            <polygon
+              points={`${slopeLeftX},${slopeLeftY} ${slopeRightX},${slopeRightY} ${slopeRightX},${height + 40} ${slopeLeftX},${height + 40}`}
+              fill="url(#monumental-rock-fill)"
+            />
+
+            <line
+              x1={slopeLeftX}
+              y1={slopeLeftY + 26}
+              x2={slopeRightX}
+              y2={slopeRightY + 26}
+              stroke="rgba(200, 173, 135, 0.12)"
+              strokeWidth="1"
+              strokeDasharray="6 10"
+            />
+            <line
+              x1={slopeLeftX}
+              y1={slopeLeftY + 62}
+              x2={slopeRightX}
+              y2={slopeRightY + 62}
+              stroke="rgba(200, 173, 135, 0.08)"
+              strokeWidth="1"
+            />
+
+            <line
+              x1={slopeLeftX}
+              y1={slopeLeftY}
+              x2={slopeRightX}
+              y2={slopeRightY}
+              stroke="url(#monumental-ridge-edge)"
+              strokeWidth="2.5"
+            />
+
+            {ASCENT_CHECKPOINTS.map((cp) => {
+              const frac = cp.elevationMeters / MAX_ELEVATION_METERS;
+              const d = frac * slopeLengthPx;
+              const tx = startX + d * Math.cos(DESKTOP_SLOPE_RAD);
+              const ty = startY - d * Math.sin(DESKTOP_SLOPE_RAD);
+              const nx = Math.sin(DESKTOP_SLOPE_RAD);
+              const ny = Math.cos(DESKTOP_SLOPE_RAD);
+              const isActive = cp.id === activeCheckpoint;
+
+              return (
+                <g key={cp.id}>
+                  <line
+                    x1={tx}
+                    y1={ty}
+                    x2={tx + nx * (isActive ? 18 : 11)}
+                    y2={ty + ny * (isActive ? 18 : 11)}
+                    stroke={isActive ? "#D4A862" : "rgba(200, 173, 135, 0.45)"}
+                    strokeWidth={isActive ? 2.2 : 1.2}
+                  />
+                  <text
+                    x={tx + nx * 34}
+                    y={ty + ny * 34 + 4}
+                    textAnchor="middle"
+                    fill={isActive ? "#F2E8D5" : "rgba(200, 173, 135, 0.65)"}
+                    fontSize={isActive ? "12" : "10"}
+                    fontFamily="var(--font-jetbrains-mono), monospace"
+                    letterSpacing="0.14em"
+                  >
+                    {cp.roman}
+                  </text>
+                </g>
+              );
+            })}
+          </svg>
+
+          <DustCanvas
+            progress={clampedProgress}
+            velocity={velocity}
+            reducedMotion={reducedMotion}
+          />
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute top-0 left-0 will-change-transform"
+            style={{
+              width: `${boulderDiameter * 0.9}px`,
+              height: `${Math.round(boulderDiameter * 0.22)}px`,
+              transform: `translate3d(${(contactX - boulderDiameter * 0.45).toFixed(2)}px, ${(contactY - boulderDiameter * 0.08).toFixed(2)}px, 0) rotate(${-DESKTOP_SLOPE_ANGLE_DEG}deg)`,
+              background:
+                "radial-gradient(ellipse at center, rgba(10, 7, 5, 0.85) 0%, rgba(10, 7, 5, 0) 72%)",
+            }}
+          />
+
+          <div
+            className="pointer-events-none absolute top-0 left-0 will-change-transform"
+            style={{
+              width: `${sisyphusSize}px`,
+              height: `${sisyphusSize}px`,
+              transform: `translate3d(${sisyphusLeft.toFixed(2)}px, ${(sisyphusTop - strideBobPx).toFixed(2)}px, 0) rotate(${leanDeg.toFixed(2)}deg)`,
+              transformOrigin: "62% 78%",
+            }}
+          >
+            <img
+              src={sisyphusSrc}
+              alt=""
+              aria-hidden="true"
+              width={900}
+              height={900}
+              decoding="async"
+              draggable={false}
+              onError={() => {
+                if (sisyphusSrc !== SISYPHUS_PNG) {
+                  setSisyphusSrc(SISYPHUS_PNG);
+                }
+              }}
+              className="h-full w-full object-contain drop-shadow-[0_14px_24px_rgba(10,7,5,0.88)]"
+            />
+          </div>
+
+          <div
+            className="pointer-events-none absolute top-0 left-0 will-change-transform"
+            style={{
+              width: `${boulderDiameter}px`,
+              height: `${boulderDiameter}px`,
+              transform: `translate3d(${boulderLeft.toFixed(2)}px, ${boulderTop.toFixed(2)}px, 0)`,
+            }}
+          >
+            <img
+              src={boulderSrc}
+              alt=""
+              aria-hidden="true"
+              width={900}
+              height={900}
+              decoding="async"
+              draggable={false}
+              onError={() => {
+                if (boulderSrc !== BOULDER_PNG) {
+                  setBoulderSrc(BOULDER_PNG);
+                }
+              }}
+              className="h-full w-full object-contain will-change-transform drop-shadow-[0_18px_28px_rgba(10,7,5,0.92)]"
+              style={{
+                transform: `rotate(${boulderRotDeg.toFixed(2)}deg)`,
+              }}
+            />
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute right-6 bottom-5 flex items-center gap-4 border border-[var(--sepia-rule)] bg-obsidian/75 px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] uppercase text-sand/85"
+          >
+            <span>ALT {formattedAltitude}M</span>
+            <span className="text-bronze-bright">·</span>
+            <span>INCLINE {DESKTOP_SLOPE_ANGLE_DEG}°</span>
+            <span className="text-bronze-bright">·</span>
+            <span>{reducedMotion ? "STATIC MODE" : "NO-SLIP ROLL"}</span>
+          </div>
+        </div>
+      </aside>
+
+      <header
+        aria-label="Desktop ascent telemetry and navigation"
+        className="fixed top-0 inset-x-0 z-40 hidden lg:block border-b border-[var(--sepia-rule)] bg-obsidian/88 backdrop-blur-md"
+      >
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2">
+          <div className="flex items-center gap-3">
+            <Mountain className="h-4 w-4 text-bronze-bright shrink-0" aria-hidden="true" />
+            <span className="font-mono text-xs tracking-[0.2em] text-bronze-bright">
+              @eitophetamine9
             </span>
           </div>
-          <span
-            className="font-mono text-xs tracking-[0.18em] text-parchment-light tabular-nums"
-            aria-live="off"
-          >
-            ALT {formattedAltitude}M
-          </span>
-        </div>
 
-        <div className="mt-2.5 flex items-baseline justify-between gap-2">
-          <p className="font-display text-sm tracking-[0.12em] uppercase text-parchment">
-            <span className="text-bronze mr-2">{activeMeta.roman}.</span>
-            {activeMeta.label}
-          </p>
-          <span className="font-mono text-[11px] text-sand/80 tabular-nums">
-            {Math.round(clampedProgress * 100)}%
-          </span>
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="mt-3 h-px w-full bg-[var(--sepia-rule)] overflow-hidden"
-        >
-          <div
-            className="h-full w-full origin-left bg-bronze"
-            style={{
-              transform: `scaleX(${Math.max(clampedProgress, 0.02)})`,
-            }}
-          />
-        </div>
-      </div>
-
-      <div
-        ref={stageRef}
-        className="relative flex-1 min-h-[260px] w-full overflow-hidden"
-        style={{
-          background:
-            "radial-gradient(circle at 65% 32%, rgba(184, 139, 74, 0.14), rgba(36, 27, 20, 0.42) 48%, rgba(20, 16, 13, 0.96) 100%)",
-        }}
-      >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 opacity-25"
-          style={{
-            backgroundImage:
-              "repeating-linear-gradient(-24deg, transparent 0px, transparent 22px, rgba(200, 173, 135, 0.09) 22px, rgba(200, 173, 135, 0.09) 23px)",
-          }}
-        />
-
-        <svg
-          aria-hidden="true"
-          viewBox={`0 0 ${width} ${height}`}
-          className="pointer-events-none absolute inset-0 h-full w-full"
-          preserveAspectRatio="none"
-        >
-          <defs>
-            <linearGradient id="slope-stone-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#2c2118" stopOpacity="0.92" />
-              <stop offset="45%" stopColor="#1b140f" stopOpacity="0.96" />
-              <stop offset="100%" stopColor="#14100d" stopOpacity="1" />
-            </linearGradient>
-          </defs>
-
-          <polygon
-            points={`${slopeLeftX},${slopeLeftY} ${slopeRightX},${slopeRightY} ${slopeRightX},${height + 20} ${slopeLeftX},${height + 20}`}
-            fill="url(#slope-stone-fill)"
-          />
-
-          <line
-            x1={slopeLeftX}
-            y1={slopeLeftY}
-            x2={slopeRightX}
-            y2={slopeRightY}
-            stroke="rgba(184, 139, 74, 0.62)"
-            strokeWidth="1.5"
-          />
-
-          <line
-            x1={slopeLeftX}
-            y1={slopeLeftY + 7}
-            x2={slopeRightX}
-            y2={slopeRightY + 7}
-            stroke="rgba(200, 173, 135, 0.16)"
-            strokeWidth="1"
-            strokeDasharray="4 6"
-          />
-
-          {ASCENT_CHECKPOINTS.map((cp) => {
-            const ratio = cp.elevationMeters / MAX_ELEVATION_METERS;
-            const markDist = ratio * slopeLengthPx;
-            const mx = startX + markDist * Math.cos(DESKTOP_SLOPE_RAD);
-            const my = startY - markDist * Math.sin(DESKTOP_SLOPE_RAD);
-            const isCurrent = cp.id === activeCheckpoint;
-
-            return (
-              <g key={cp.id}>
-                <line
-                  x1={mx}
-                  y1={my}
-                  x2={mx + Math.sin(DESKTOP_SLOPE_RAD) * 11}
-                  y2={my + Math.cos(DESKTOP_SLOPE_RAD) * 11}
-                  stroke={isCurrent ? "#d4a862" : "rgba(200, 173, 135, 0.38)"}
-                  strokeWidth={isCurrent ? "2" : "1"}
-                />
-                <text
-                  x={mx + Math.sin(DESKTOP_SLOPE_RAD) * 23}
-                  y={my + Math.cos(DESKTOP_SLOPE_RAD) * 23}
-                  fill={isCurrent ? "#f2e8d5" : "rgba(200, 173, 135, 0.56)"}
-                  fontSize="9"
-                  fontFamily="var(--font-jetbrains-mono), monospace"
-                  textAnchor="middle"
-                >
-                  {cp.roman}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-
-        <DustCanvas
-          progress={clampedProgress}
-          velocity={velocity}
-          reducedMotion={reducedMotion}
-        />
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0"
-          style={{
-            width: `${sisyphusSize}px`,
-            height: `${sisyphusSize}px`,
-            transformOrigin: "34% 86%",
-            transform: `translate3d(${sisyphusLeft.toFixed(2)}px, ${(sisyphusTop - strideBobPx).toFixed(2)}px, 0) rotate(${leanDeg.toFixed(2)}deg)`,
-            willChange: reducedMotion ? "auto" : "transform",
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={sisyphusSrc}
-            alt=""
-            width={sisyphusSize}
-            height={sisyphusSize}
-            draggable={false}
-            onError={() => {
-              if (sisyphusSrc !== SISYPHUS_PNG) {
-                setSisyphusSrc(SISYPHUS_PNG);
-              }
-            }}
-            className="h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.65)]"
-          />
-        </div>
-
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute top-0 left-0"
-          style={{
-            width: `${boulderDiameter}px`,
-            height: `${boulderDiameter}px`,
-            transform: `translate3d(${boulderLeft.toFixed(2)}px, ${boulderTop.toFixed(2)}px, 0)`,
-            willChange: reducedMotion ? "auto" : "transform",
-          }}
-        >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={boulderSrc}
-            alt=""
-            width={boulderDiameter}
-            height={boulderDiameter}
-            draggable={false}
-            onError={() => {
-              if (boulderSrc !== BOULDER_PNG) {
-                setBoulderSrc(BOULDER_PNG);
-              }
-            }}
-            className="h-full w-full object-contain drop-shadow-[0_12px_20px_rgba(0,0,0,0.72)]"
-            style={{
-              transform: `rotate(${boulderRotDeg.toFixed(2)}deg)`,
-              willChange: reducedMotion ? "auto" : "transform",
-            }}
-          />
-        </div>
-
-        <div className="pointer-events-none absolute bottom-3 left-5 right-5 flex items-center justify-between font-mono text-[10px] tracking-[0.18em] uppercase text-sand/65">
-          <span>INCLINE {DESKTOP_SLOPE_ANGLE_DEG}°</span>
-          <span>{reducedMotion ? "STATIC INDEX" : "NO-SLIP ROLL"}</span>
-        </div>
-      </div>
-
-      <nav
-        aria-label="Ascent checkpoints"
-        className="px-4 py-3 border-t border-[var(--sepia-rule)] bg-umber/25"
-      >
-        <ul className="flex flex-col gap-0.5">
-          {ASCENT_CHECKPOINTS.map((cp) => {
-            const isActive = cp.id === activeCheckpoint;
-            return (
-              <li key={cp.id}>
+          <nav aria-label="Ascent checkpoints" className="flex items-center gap-1">
+            {ASCENT_CHECKPOINTS.map((cp) => {
+              const isActive = cp.id === activeCheckpoint;
+              return (
                 <button
+                  key={cp.id}
                   type="button"
                   onClick={() => scrollToCheckpoint(cp.id)}
                   aria-current={isActive ? "location" : undefined}
                   className={[
-                    "group w-full min-h-11 px-3 flex items-center justify-between gap-2 text-left transition-colors duration-150 cursor-pointer",
-                    "border-l-2 focus-visible:outline-2 focus-visible:outline-bronze-bright focus-visible:outline-offset-[-2px]",
+                    "min-h-11 inline-flex items-center gap-2 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors cursor-pointer border",
                     isActive
-                      ? "border-bronze-bright bg-umber-elevated/80 text-parchment-light"
-                      : "border-transparent text-sand/80 hover:border-bronze/50 hover:bg-umber/45 hover:text-parchment",
+                      ? "border-bronze-bright bg-bronze/20 text-parchment-light"
+                      : "border-transparent text-sand hover:border-[var(--sepia-rule)] hover:text-parchment-light",
                   ].join(" ")}
                 >
-                  <span className="flex items-center gap-3 min-w-0">
-                    <span
-                      className={[
-                        "font-mono text-[11px] w-6 shrink-0",
-                        isActive ? "text-bronze-bright" : "text-bronze/80 group-hover:text-bronze",
-                      ].join(" ")}
-                    >
-                      {cp.roman}
-                    </span>
-                    <span className="font-display text-xs tracking-[0.14em] uppercase truncate">
-                      {cp.label}
-                    </span>
+                  <span className={isActive ? "text-bronze-bright" : "text-sand/70"}>
+                    {cp.roman}
                   </span>
-                  <span
-                    className={[
-                      "font-mono text-[11px] tabular-nums shrink-0",
-                      isActive ? "text-parchment" : "text-sand/60",
-                    ].join(" ")}
-                  >
-                    {cp.elevationMeters}m
-                  </span>
+                  <span>{cp.label}</span>
                 </button>
-              </li>
-            );
-          })}
-        </ul>
-      </nav>
-    </aside>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-2.5 font-mono text-xs tabular-nums">
+            <span className="text-bronze-bright">{activeMeta.roman}.</span>
+            <span className="text-parchment-light">ALT {formattedAltitude}M</span>
+            <span className="text-sand/75">({Math.round(clampedProgress * 100)}%)</span>
+          </div>
+        </div>
+
+        <div aria-hidden="true" className="h-[2px] w-full bg-[var(--sepia-rule)]">
+          <div
+            className="h-full bg-bronze-bright origin-left will-change-transform"
+            style={{ transform: `scaleX(${clampedProgress.toFixed(4)})` }}
+          />
+        </div>
+      </header>
+    </>
   );
 }

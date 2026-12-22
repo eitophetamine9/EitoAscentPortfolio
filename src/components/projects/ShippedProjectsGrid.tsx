@@ -33,10 +33,10 @@ export function ShippedProjectsGrid({
     <section
       id="shipped-works"
       aria-labelledby="shipped-works-heading"
-      className="scroll-mt-20 border-t border-sand/20 px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24"
+      className="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-16"
     >
       <div className="mx-auto max-w-5xl">
-        <header className="mb-10 space-y-3 border-b border-sand/20 pb-6">
+        <header className="mb-10 space-y-3 border border-sand/20 bg-obsidian/82 p-5 sm:p-6 backdrop-blur-[3px]">
           <p className="font-mono text-xs uppercase tracking-[0.22em] text-bronze-bright">
             PLATE III · SHIPPED WORKS
           </p>

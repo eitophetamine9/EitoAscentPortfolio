@@ -1,25 +1,32 @@
 :root {
   --sepia-obsidian: #14100d;
-  --sepia-plate: #1b1510;
+  --sepia-plate: #1b140f;
   --sepia-umber: #241b14;
-  --sepia-umber-elevated: #2c2118;
+  --sepia-umber-elevated: #2e2219;
   --sepia-slate: #3a2d22;
-
-  --sepia-rule-subtle: rgba(200, 173, 135, 0.12);
-  --sepia-rule: rgba(200, 173, 135, 0.24);
-  --sepia-rule-strong: rgba(184, 139, 74, 0.52);
-
-  --sepia-parchment-light: #f2e8d5;
-  --sepia-parchment: #e6d5bc;
-  --sepia-sand: #c8ad87;
-  --sepia-ink-muted: #b8a080;
-
   --sepia-bronze: #b88b4a;
   --sepia-bronze-bright: #d4a862;
   --sepia-bronze-muted: #8c6734;
+  --sepia-sand: #c8ad87;
+  --sepia-parchment: #e6d5bc;
+  --sepia-parchment-light: #f2e8d5;
+  --sepia-ink-muted: #b8a081;
 
-  --sepia-shadow-plate: 0 18px 44px rgba(8, 6, 4, 0.44);
-  --sepia-shadow-mount: 0 10px 26px rgba(8, 6, 4, 0.36);
+  --sepia-rule: rgba(200, 173, 135, 0.22);
+  --sepia-rule-strong: rgba(184, 139, 74, 0.56);
+  --sepia-shadow-mount: 0 18px 40px -24px rgba(0, 0, 0, 0.85);
+
+  /* Ancient Parchment Scroll Surface & Classical Ink Tokens */
+  --parchment-paper-light: #efe1c4;
+  --parchment-paper-mid: #e1caa0;
+  --parchment-paper-edge: #c7a26d;
+  --parchment-charred: rgba(66, 36, 13, 0.42);
+  --parchment-ink-strong: #19110a;
+  --parchment-ink-body: #2c1f13;
+  --parchment-ink-muted: #583f25;
+  --parchment-ink-seal: #7a4b19;
+  --parchment-rule: rgba(78, 49, 22, 0.28);
+  --parchment-rule-strong: rgba(94, 58, 24, 0.58);
 
   --radius-editorial: 2px;
   --radius-pill: 999px;

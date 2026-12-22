@@ -12,6 +12,11 @@ import {
   ZoomOut,
 } from "lucide-react";
 import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
+import {
+  playParchmentClose,
+  playParchmentRustle,
+  playParchmentUnfurl,
+} from "@/components/motion/RollingAudioEngine";
 import type { ProjectEntry } from "@/data/projects";
 import { useFocusTrap } from "@/components/a11y/useFocusTrap";
 
@@ -45,6 +50,7 @@ export function ProjectDossierDrawer({
     setActiveIndex(foundIndex >= 0 ? foundIndex : 0);
     setIsZoomed(false);
     setFailedImages({});
+    playParchmentUnfurl();
     if (scrollBodyRef.current) {
       scrollBodyRef.current.scrollTop = 0;
     }
@@ -52,6 +58,7 @@ export function ProjectDossierDrawer({
 
   const handleClose = useCallback(() => {
     setIsZoomed(false);
+    playParchmentClose();
     onClose();
   }, [onClose]);
 
@@ -98,6 +105,7 @@ export function ProjectDossierDrawer({
 
   const showPrevious = () => {
     if (screenshots.length < 2) return;
+    playParchmentRustle();
     setIsZoomed(false);
     setActiveIndex((prev) =>
       prev === 0 ? screenshots.length - 1 : prev - 1,
@@ -106,6 +114,7 @@ export function ProjectDossierDrawer({
 
   const showNext = () => {
     if (screenshots.length < 2) return;
+    playParchmentRustle();
     setIsZoomed(false);
     setActiveIndex((prev) =>
       prev === screenshots.length - 1 ? 0 : prev + 1,
@@ -194,6 +203,7 @@ export function ProjectDossierDrawer({
                           role="tab"
                           aria-selected={selected}
                           onClick={() => {
+                            playParchmentRustle();
                             setIsZoomed(false);
                             setActiveIndex(idx);
                           }}
@@ -232,7 +242,10 @@ export function ProjectDossierDrawer({
                     )}
                     <button
                       type="button"
-                      onClick={() => setIsZoomed((prev) => !prev)}
+                      onClick={() => {
+                        playParchmentRustle();
+                        setIsZoomed((prev) => !prev);
+                      }}
                       aria-pressed={isZoomed}
                       aria-label={
                         isZoomed

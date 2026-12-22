@@ -3,6 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Award, ChevronLeft, ChevronRight, X } from "lucide-react";
 import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
+import {
+  playParchmentClose,
+  playParchmentRustle,
+  playParchmentUnfurl,
+} from "@/components/motion/RollingAudioEngine";
 import type { CertificateEntry } from "@/data/certificates";
 import { useFocusTrap } from "@/components/a11y/useFocusTrap";
 
@@ -29,7 +34,17 @@ export function CertificateLightbox({
 
   const activeCertificate = isOpen ? certificates[activeIndex] : undefined;
 
+  const wasOpenRef = useRef(false);
+
+  useEffect(() => {
+    if (isOpen && !wasOpenRef.current) {
+      playParchmentUnfurl();
+    }
+    wasOpenRef.current = isOpen;
+  }, [isOpen]);
+
   const handleClose = useCallback(() => {
+    playParchmentClose();
     onClose();
   }, [onClose]);
 
@@ -67,12 +82,14 @@ export function CertificateLightbox({
   const hasFailed = Boolean(failedImages[activeCertificate.id]);
 
   const showPrevious = () => {
+    playParchmentRustle();
     onSelectIndex(
       activeIndex === 0 ? certificates.length - 1 : activeIndex - 1,
     );
   };
 
   const showNext = () => {
+    playParchmentRustle();
     onSelectIndex(
       activeIndex === certificates.length - 1 ? 0 : activeIndex + 1,
     );

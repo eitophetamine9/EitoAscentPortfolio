@@ -2,7 +2,7 @@
 
 import { clamp } from "./scrollMath";
 
-// Procedural Web Audio stone-rolling foley engine (zero external audio files, CSP-safe)
+// Procedural Web Audio stone-rolling + parchment foley engine (zero external audio files, CSP-safe)
 export class RollingAudioEngine {
   private ctx: AudioContext | null = null;
   private masterGain: GainNode | null = null;
@@ -10,7 +10,8 @@ export class RollingAudioEngine {
   private gritGain: GainNode | null = null;
   private rumbleFilter: BiquadFilterNode | null = null;
   private gritFilter: BiquadFilterNode | null = null;
-  private noiseBuffer: AudioBuffer | null = null;
+  private stoneBuffer: AudioBuffer | null = null;
+  private paperBuffer: AudioBuffer | null = null;
   private muted = true;
   private volume = 0.45;
   private lastPebbleAt = 0;
@@ -32,10 +33,10 @@ export class RollingAudioEngine {
 
       const sampleRate = this.ctx.sampleRate;
       const length = sampleRate * 2;
-      const buffer = this.ctx.createBuffer(1, length, sampleRate);
-      const data = buffer.getChannelData(0);
 
-      // Brown-pink blended noise yields organic heavy limestone resonance
+      // Brown-pink blended buffer for heavy limestone rolling rumble
+      const stoneBuf = this.ctx.createBuffer(1, length, sampleRate);
+      const stoneData = stoneBuf.getChannelData(0);
       let b0 = 0;
       let b1 = 0;
       let b2 = 0;
@@ -44,16 +45,28 @@ export class RollingAudioEngine {
         b0 = 0.996 * b0 + white * 0.045;
         b1 = 0.96 * b1 + white * 0.095;
         b2 = 0.85 * b2 + white * 0.16;
-        data[i] = clamp((b0 * 1.45 + b1 * 0.65 + b2 * 0.25) * 0.9, -1, 1);
+        stoneData[i] = clamp((b0 * 1.45 + b1 * 0.65 + b2 * 0.25) * 0.9, -1, 1);
       }
-      this.noiseBuffer = buffer;
+      this.stoneBuffer = stoneBuf;
+
+      // High-crisp textured white-noise buffer for dry aged parchment foley
+      const paperBuf = this.ctx.createBuffer(1, sampleRate, sampleRate);
+      const paperData = paperBuf.getChannelData(0);
+      let prev = 0;
+      for (let i = 0; i < sampleRate; i += 1) {
+        const white = Math.random() * 2 - 1;
+        // First-order differentiation emphasizes crisp dry-paper fiber transients
+        paperData[i] = clamp((white - prev * 0.62) * 0.72, -1, 1);
+        prev = white;
+      }
+      this.paperBuffer = paperBuf;
 
       const rumbleSource = this.ctx.createBufferSource();
-      rumbleSource.buffer = buffer;
+      rumbleSource.buffer = stoneBuf;
       rumbleSource.loop = true;
 
       const gritSource = this.ctx.createBufferSource();
-      gritSource.buffer = buffer;
+      gritSource.buffer = stoneBuf;
       gritSource.loop = true;
       gritSource.playbackRate.value = 1.6;
 
@@ -97,17 +110,25 @@ export class RollingAudioEngine {
     return true;
   }
 
+  public isMuted(): boolean {
+    return this.muted;
+  }
+
+  public getVolume(): number {
+    return this.volume;
+  }
+
   public setMuted(nextMuted: boolean): void {
     this.muted = nextMuted;
     if (!nextMuted) {
       this.ensureGraph();
-      this.playStoneConfirmPulse();
+      this.playParchmentRustle();
     }
     if (this.ctx && this.masterGain) {
       this.masterGain.gain.setTargetAtTime(
         this.muted ? 0 : this.volume,
         this.ctx.currentTime,
-        0.04,
+        0.035,
       );
     }
   }
@@ -119,32 +140,124 @@ export class RollingAudioEngine {
     }
   }
 
-  private playStoneConfirmPulse(): void {
-    if (!this.ctx || !this.masterGain || !this.noiseBuffer) {
+  public playParchmentUnfurl(): void {
+    if (this.muted) {
       return;
     }
-    const now = this.ctx.currentTime;
-    const src = this.ctx.createBufferSource();
-    src.buffer = this.noiseBuffer;
+    if (!this.ensureGraph() || !this.ctx || !this.masterGain || !this.paperBuffer) {
+      return;
+    }
 
-    const filter = this.ctx.createBiquadFilter();
-    filter.type = "lowpass";
-    filter.frequency.value = 260;
+    const now = this.ctx.currentTime;
+
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.paperBuffer;
+
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.setValueAtTime(1100, now);
+
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(1950, now);
+    bp.frequency.exponentialRampToValueAtTime(4400, now + 0.16);
+    bp.frequency.exponentialRampToValueAtTime(2600, now + 0.24);
+    bp.Q.value = 1.35;
 
     const env = this.ctx.createGain();
     env.gain.setValueAtTime(0.0001, now);
-    env.gain.exponentialRampToValueAtTime(0.16, now + 0.025);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.14);
+    env.gain.exponentialRampToValueAtTime(0.28, now + 0.03);
+    env.gain.exponentialRampToValueAtTime(0.14, now + 0.09);
+    env.gain.exponentialRampToValueAtTime(0.24, now + 0.145);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.24);
 
-    src.connect(filter);
-    filter.connect(env);
+    src.connect(hp);
+    hp.connect(bp);
+    bp.connect(env);
     env.connect(this.masterGain);
+    src.start(now, Math.random() * 0.45, 0.26);
 
-    src.start(now, Math.random() * 0.6, 0.16);
+    // Subtle dry wooden roller stop click as the parchment opens
+    const osc = this.ctx.createOscillator();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(420, now + 0.17);
+    osc.frequency.exponentialRampToValueAtTime(190, now + 0.21);
+
+    const clickEnv = this.ctx.createGain();
+    clickEnv.gain.setValueAtTime(0.0001, now + 0.17);
+    clickEnv.gain.exponentialRampToValueAtTime(0.08, now + 0.176);
+    clickEnv.gain.exponentialRampToValueAtTime(0.0001, now + 0.215);
+
+    osc.connect(clickEnv);
+    clickEnv.connect(this.masterGain);
+    osc.start(now + 0.17);
+    osc.stop(now + 0.22);
+  }
+
+  public playParchmentClose(): void {
+    if (this.muted) {
+      return;
+    }
+    if (!this.ensureGraph() || !this.ctx || !this.masterGain || !this.paperBuffer) {
+      return;
+    }
+
+    const now = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.paperBuffer;
+
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(3900, now);
+    bp.frequency.exponentialRampToValueAtTime(1600, now + 0.17);
+    bp.Q.value = 1.5;
+
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.exponentialRampToValueAtTime(0.22, now + 0.025);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.18);
+
+    src.connect(bp);
+    bp.connect(env);
+    env.connect(this.masterGain);
+    src.start(now, Math.random() * 0.5, 0.2);
+  }
+
+  public playParchmentRustle(): void {
+    if (this.muted) {
+      return;
+    }
+    if (!this.ensureGraph() || !this.ctx || !this.masterGain || !this.paperBuffer) {
+      return;
+    }
+
+    const now = this.ctx.currentTime;
+    const src = this.ctx.createBufferSource();
+    src.buffer = this.paperBuffer;
+
+    const hp = this.ctx.createBiquadFilter();
+    hp.type = "highpass";
+    hp.frequency.setValueAtTime(1500, now);
+
+    const bp = this.ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.setValueAtTime(2800 + Math.random() * 600, now);
+    bp.Q.value = 1.9;
+
+    const env = this.ctx.createGain();
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.exponentialRampToValueAtTime(0.2, now + 0.014);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.09);
+
+    src.connect(hp);
+    hp.connect(bp);
+    bp.connect(env);
+    env.connect(this.masterGain);
+    src.start(now, Math.random() * 0.7, 0.1);
   }
 
   private triggerPebbleTick(intensity: number, isTumbling: boolean): void {
-    if (!this.ctx || !this.masterGain || !this.noiseBuffer) {
+    if (!this.ctx || !this.masterGain || !this.stoneBuffer) {
       return;
     }
     const nowMs = performance.now();
@@ -159,7 +272,7 @@ export class RollingAudioEngine {
 
     const now = this.ctx.currentTime;
     const src = this.ctx.createBufferSource();
-    src.buffer = this.noiseBuffer;
+    src.buffer = this.stoneBuffer;
 
     const bp = this.ctx.createBiquadFilter();
     bp.type = "bandpass";
@@ -180,7 +293,14 @@ export class RollingAudioEngine {
   }
 
   public updateMotion(velocityPxPerSec: number, isTumbling: boolean): void {
-    if (this.muted || !this.ctx || !this.rumbleGain || !this.gritGain || !this.rumbleFilter || !this.gritFilter) {
+    if (
+      this.muted ||
+      !this.ctx ||
+      !this.rumbleGain ||
+      !this.gritGain ||
+      !this.rumbleFilter ||
+      !this.gritFilter
+    ) {
       return;
     }
 
@@ -201,7 +321,11 @@ export class RollingAudioEngine {
     const rumbleLevel = (isTumbling ? 0.42 : 0.26) * Math.pow(norm, 0.72);
     const gritLevel = (isTumbling ? 0.18 : 0.085) * Math.pow(norm, 0.9);
 
-    this.rumbleFilter.frequency.setTargetAtTime(130 + norm * (isTumbling ? 260 : 170), now, 0.05);
+    this.rumbleFilter.frequency.setTargetAtTime(
+      130 + norm * (isTumbling ? 260 : 170),
+      now,
+      0.05,
+    );
     this.gritFilter.frequency.setTargetAtTime(520 + norm * 540, now, 0.05);
     this.rumbleGain.gain.setTargetAtTime(rumbleLevel, now, 0.045);
     this.gritGain.gain.setTargetAtTime(gritLevel, now, 0.045);
@@ -221,6 +345,43 @@ export class RollingAudioEngine {
     this.gritGain = null;
     this.rumbleFilter = null;
     this.gritFilter = null;
-    this.noiseBuffer = null;
+    this.stoneBuffer = null;
+    this.paperBuffer = null;
   }
+}
+
+let sharedEngine: RollingAudioEngine | null = null;
+const audioListeners = new Set<() => void>();
+
+export function getSharedAudioEngine(): RollingAudioEngine {
+  if (!sharedEngine) {
+    sharedEngine = new RollingAudioEngine();
+  }
+  return sharedEngine;
+}
+
+export function notifyAudioStateChange(): void {
+  audioListeners.forEach((listener) => listener());
+}
+
+export function subscribeAudioState(listener: () => void): () => void {
+  audioListeners.add(listener);
+  return () => {
+    audioListeners.delete(listener);
+  };
+}
+
+export function playParchmentUnfurl(): void {
+  if (typeof window === "undefined") return;
+  getSharedAudioEngine().playParchmentUnfurl();
+}
+
+export function playParchmentClose(): void {
+  if (typeof window === "undefined") return;
+  getSharedAudioEngine().playParchmentClose();
+}
+
+export function playParchmentRustle(): void {
+  if (typeof window === "undefined") return;
+  getSharedAudioEngine().playParchmentRustle();
 }

@@ -29,6 +29,11 @@ const MILESTONES = [
   },
   {
     year: "2026",
+    title: "Spirit Contract Evo Idle",
+    context: "First solo game development project",
+  },
+  {
+    year: "2026",
     title: "ISourceKo",
     context: "First deployed web app — unified collegiate research engine & SarAI study exchange",
   },
@@ -41,16 +46,6 @@ const MILESTONES = [
     year: "2026",
     title: "EiClash",
     context: "Deployed Clash of Clans upgrade tracker & 3D Base Builder",
-  },
-  {
-    year: "2026",
-    title: "Spirit Contract Evo Idle",
-    context: "First solo game development project",
-  },
-  {
-    year: "2026",
-    title: "Game Gauntlet - Sim Jam Participant",
-    context: "Simulation game jam build",
   },
 ] as const;
 

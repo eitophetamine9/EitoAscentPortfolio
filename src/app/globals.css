@@ -1,0 +1,51 @@
+@import "tailwindcss";
+@import "../styles/sepia-tokens.css";
+
+@theme inline {
+  --color-obsidian: var(--sepia-obsidian);
+  --color-umber: var(--sepia-umber);
+  --color-umber-elevated: var(--sepia-umber-elevated);
+  --color-bronze: var(--sepia-bronze);
+  --color-bronze-bright: var(--sepia-bronze-bright);
+  --color-sand: var(--sepia-sand);
+  --color-parchment: var(--sepia-parchment);
+  --color-parchment-light: var(--sepia-parchment-light);
+  --font-serif: var(--font-cormorant), Georgia, "Times New Roman", serif;
+  --font-display: var(--font-cinzel), Georgia, serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-sans: var(--font-newsreader), Georgia, serif;
+}
+
+html {
+  background-color: var(--sepia-obsidian);
+  color: var(--sepia-parchment);
+  scroll-behavior: smooth;
+  touch-action: pan-y;
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--sepia-obsidian);
+  color: var(--sepia-parchment);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sepia-bronze-bright);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

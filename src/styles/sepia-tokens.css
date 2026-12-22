@@ -1,0 +1,19 @@
+:root {
+  --sepia-obsidian: #14100d;
+  --sepia-umber: #241b14;
+  --sepia-umber-elevated: #2c2118;
+  --sepia-slate: #3a2d22;
+  --sepia-bronze: #b88b4a;
+  --sepia-bronze-bright: #d4a862;
+  --sepia-bronze-muted: #8c6734;
+  --sepia-sand: #c8ad87;
+  --sepia-parchment: #e6d5bc;
+  --sepia-parchment-light: #f2e8d5;
+  --sepia-ink-muted: #b39b7b;
+  --sepia-rule: rgba(200, 173, 135, 0.22);
+  --sepia-rule-strong: rgba(184, 139, 74, 0.48);
+
+  --radius-editorial: 2px;
+  --radius-pill: 999px;
+  --ease-archival: cubic-bezier(0.22, 1, 0.36, 1);
+}

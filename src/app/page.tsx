@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { ReducedMotionIndex } from "@/components/a11y/ReducedMotionIndex";
 import { CertificatesCheckpoint } from "@/components/certificates/CertificatesCheckpoint";
 import { HeroStage } from "@/components/editorial/HeroStage";
 import { IdentityDossier } from "@/components/editorial/IdentityDossier";
@@ -19,7 +20,7 @@ import { WipForgeSection } from "@/components/projects/WipForgeSection";
 import type { ProjectEntry } from "@/data/projects";
 
 function AscentViewport() {
-  const { scrollToCheckpoint } = useSmoothScroll();
+  const { activeCheckpoint, scrollToCheckpoint } = useSmoothScroll();
   const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null);
   const [initialScreenshotId, setInitialScreenshotId] = useState<string | undefined>(
     undefined,
@@ -36,6 +37,11 @@ function AscentViewport() {
 
   return (
     <div className="min-h-[100svh] bg-obsidian text-parchment">
+      <ReducedMotionIndex
+        activeCheckpoint={activeCheckpoint}
+        onSelectCheckpoint={(id) => scrollToCheckpoint(id)}
+      />
+
       <SisyphusMobileTrack />
 
       <div className="lg:grid lg:grid-cols-[340px_minmax(0,1fr)] xl:grid-cols-[390px_minmax(0,1fr)]">

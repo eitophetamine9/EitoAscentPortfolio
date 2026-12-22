@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { HeroStage } from "@/components/editorial/HeroStage";
 import { IdentityDossier } from "@/components/editorial/IdentityDossier";
 import { SiteFooter } from "@/components/editorial/SiteFooter";
@@ -10,12 +11,26 @@ import {
   useSmoothScroll,
 } from "@/components/motion/SmoothScrollProvider";
 import type { AscentCheckpointId } from "@/components/motion/scrollMath";
+import { ISourceKoFlagship } from "@/components/projects/ISourceKoFlagship";
+import { ProjectDossierDrawer } from "@/components/projects/ProjectDossierDrawer";
+import { ShippedProjectsGrid } from "@/components/projects/ShippedProjectsGrid";
+import { WipForgeSection } from "@/components/projects/WipForgeSection";
+import type { ProjectEntry } from "@/data/projects";
 
 function AscentViewport() {
   const { scrollToCheckpoint } = useSmoothScroll();
+  const [activeProject, setActiveProject] = useState<ProjectEntry | null>(null);
+  const [initialScreenshotId, setInitialScreenshotId] = useState<string | undefined>(
+    undefined,
+  );
 
   const handleJump = (id: string) => {
     scrollToCheckpoint(id as AscentCheckpointId);
+  };
+
+  const handleInspectDossier = (project: ProjectEntry, screenshotId?: string) => {
+    setActiveProject(project);
+    setInitialScreenshotId(screenshotId);
   };
 
   return (
@@ -27,10 +42,19 @@ function AscentViewport() {
 
         <main id="main-content" className="min-w-0">
           <HeroStage onJumpToSection={handleJump} />
+          <ISourceKoFlagship onInspectDossier={handleInspectDossier} />
+          <ShippedProjectsGrid onInspectDossier={handleInspectDossier} />
+          <WipForgeSection />
           <IdentityDossier />
           <SiteFooter onReturnToBase={() => scrollToCheckpoint("ascent-hero")} />
         </main>
       </div>
+
+      <ProjectDossierDrawer
+        project={activeProject}
+        initialScreenshotId={initialScreenshotId}
+        onClose={() => setActiveProject(null)}
+      />
     </div>
   );
 }

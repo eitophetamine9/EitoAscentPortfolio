@@ -25,13 +25,41 @@ const BOULDER_PNG = "/portfolio/boulder-sepia.png";
 const HERO_ENGRAVING_WEBP = "/portfolio/sisyphus-hero.webp";
 const HERO_ENGRAVING_PNG = "/portfolio/sisyphus-hero.png";
 
+function toRomanCycle(num: number): string {
+  const numerals: Array<[number, string]> = [
+    [10, "X"],
+    [9, "IX"],
+    [5, "V"],
+    [4, "IV"],
+    [1, "I"],
+  ];
+  let n = Math.max(1, Math.min(num, 39));
+  let out = "";
+  for (const [val, sym] of numerals) {
+    while (n >= val) {
+      out += sym;
+      n -= val;
+    }
+  }
+  return out;
+}
+
 export interface SisyphusDesktopSlopeProps {
   className?: string;
 }
 
 export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
-  const { progress, velocity, reducedMotion, activeCheckpoint, scrollToCheckpoint } =
-    useSmoothScroll();
+  const {
+    progress,
+    velocity,
+    phase,
+    crestTension,
+    tumbleSpinDeg,
+    cycleCount,
+    reducedMotion,
+    activeCheckpoint,
+    scrollToCheckpoint,
+  } = useSmoothScroll();
 
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [stageSize, setStageSize] = useState({ width: 1440, height: 900 });
@@ -85,23 +113,42 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
   const clampedProgress = clamp(progress, 0, 1);
   const distancePx = clampedProgress * slopeLengthPx;
 
-  const contactX = startX + distancePx * Math.cos(DESKTOP_SLOPE_RAD);
-  const contactY = startY - distancePx * Math.sin(DESKTOP_SLOPE_RAD);
+  // Subtle tremble on the summit crest right before the boulder slips free
+  const crestTrembleX =
+    !reducedMotion && phase === "cresting"
+      ? Math.sin(crestTension * Math.PI * 10) * crestTension * 4
+      : 0;
+  // During tumbling, the boulder breaks slightly down-slope ahead of Sisyphus
+  const tumbleSlipPx = !reducedMotion && phase === "tumbling" ? 44 * clampedProgress : 0;
+
+  const boulderDist = Math.max(0, distancePx - tumbleSlipPx);
+  const contactX = startX + boulderDist * Math.cos(DESKTOP_SLOPE_RAD) + crestTrembleX;
+  const contactY = startY - boulderDist * Math.sin(DESKTOP_SLOPE_RAD);
 
   const boulderCenterX = contactX - boulderRadius * 0.92 * Math.sin(DESKTOP_SLOPE_RAD);
   const boulderCenterY = contactY - boulderRadius * 0.92 * Math.cos(DESKTOP_SLOPE_RAD);
   const boulderLeft = boulderCenterX - boulderRadius;
   const boulderTop = boulderCenterY - boulderRadius;
 
-  const sisyphusCenterX = boulderCenterX - boulderRadius * 1.46;
-  const sisyphusCenterY = boulderCenterY + boulderRadius * 0.72;
+  const sisyphusDist = distancePx;
+  const sisContactX = startX + sisyphusDist * Math.cos(DESKTOP_SLOPE_RAD);
+  const sisContactY = startY - sisyphusDist * Math.sin(DESKTOP_SLOPE_RAD);
+  const sisBoulderRefX = sisContactX - boulderRadius * 0.92 * Math.sin(DESKTOP_SLOPE_RAD);
+  const sisBoulderRefY = sisContactY - boulderRadius * 0.92 * Math.cos(DESKTOP_SLOPE_RAD);
+
+  const sisyphusCenterX = sisBoulderRefX - boulderRadius * 1.46;
+  const sisyphusCenterY = sisBoulderRefY + boulderRadius * 0.72;
   const sisyphusLeft = sisyphusCenterX - sisyphusSize / 2;
   const sisyphusTop = sisyphusCenterY - sisyphusSize / 2;
 
   const boulderRotDeg = reducedMotion
     ? 0
-    : computeBoulderRotationDeg(distancePx, boulderRadius);
-  const leanDeg = reducedMotion ? 0 : computeSisyphusLeanDeg(velocity);
+    : computeBoulderRotationDeg(boulderDist, boulderRadius) + tumbleSpinDeg;
+  const leanDeg = reducedMotion
+    ? 0
+    : phase === "tumbling"
+      ? -11
+      : computeSisyphusLeanDeg(velocity) + crestTension * 5;
   const strideBobPx = reducedMotion
     ? 0
     : computeStrideBobPx(clampedProgress, Math.abs(velocity));
@@ -110,6 +157,14 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
   const slopeLeftY = startY + (startX - slopeLeftX) * Math.tan(DESKTOP_SLOPE_RAD);
   const slopeRightX = width + 40;
   const slopeRightY = startY - (slopeRightX - startX) * Math.tan(DESKTOP_SLOPE_RAD);
+
+  const statusTag = reducedMotion
+    ? "STATIC MODE"
+    : phase === "tumbling"
+      ? "FALLING TO VALLEY"
+      : phase === "cresting"
+        ? "SUMMIT CREST"
+        : "NO-SLIP ROLL";
 
   return (
     <>
@@ -330,20 +385,22 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
 
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute right-6 bottom-5 flex items-center gap-4 border border-[var(--sepia-rule)] bg-obsidian/75 px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] uppercase text-sand/85"
+            className="pointer-events-none absolute right-6 bottom-5 flex items-center gap-4 border border-[var(--sepia-rule)] bg-obsidian/80 px-3.5 py-2 font-mono text-[10px] tracking-[0.2em] uppercase text-sand/90"
           >
+            <span>ASCENT {toRomanCycle(cycleCount)}</span>
+            <span className="text-bronze-bright">·</span>
             <span>ALT {formattedAltitude}M</span>
             <span className="text-bronze-bright">·</span>
-            <span>INCLINE {DESKTOP_SLOPE_ANGLE_DEG}°</span>
-            <span className="text-bronze-bright">·</span>
-            <span>{reducedMotion ? "STATIC MODE" : "NO-SLIP ROLL"}</span>
+            <span className={phase === "tumbling" ? "text-bronze-bright" : ""}>
+              {statusTag}
+            </span>
           </div>
         </div>
       </aside>
 
       <header
         aria-label="Desktop ascent telemetry and navigation"
-        className="fixed top-0 inset-x-0 z-40 hidden lg:block border-b border-[var(--sepia-rule)] bg-obsidian/88 backdrop-blur-md"
+        className="fixed top-0 inset-x-0 z-40 hidden lg:block border-b border-[var(--sepia-rule)] bg-obsidian/90 backdrop-blur-md"
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2">
           <div className="flex items-center gap-3">
@@ -351,6 +408,11 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
             <span className="font-mono text-xs tracking-[0.2em] text-bronze-bright">
               @eitophetamine9
             </span>
+            {cycleCount > 1 ? (
+              <span className="border border-bronze/50 bg-bronze/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-parchment-light">
+                Cycle {toRomanCycle(cycleCount)}
+              </span>
+            ) : null}
           </div>
 
           <nav aria-label="Ascent checkpoints" className="flex items-center gap-1">

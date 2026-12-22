@@ -25,8 +25,15 @@ export interface SisyphusMobileTrackProps {
 }
 
 export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
-  const { progress, velocity, reducedMotion, activeCheckpoint, scrollToCheckpoint } =
-    useSmoothScroll();
+  const {
+    progress,
+    velocity,
+    phase,
+    tumbleSpinDeg,
+    reducedMotion,
+    activeCheckpoint,
+    scrollToCheckpoint,
+  } = useSmoothScroll();
 
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pillRailRef = useRef<HTMLDivElement | null>(null);
@@ -96,8 +103,12 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
 
   const boulderRotDeg = reducedMotion
     ? 0
-    : computeBoulderRotationDeg(travelX, MOBILE_BOULDER_RADIUS);
-  const leanDeg = reducedMotion ? 0 : clamp(computeSisyphusLeanDeg(velocity) * 0.75, -5, 7);
+    : computeBoulderRotationDeg(travelX, MOBILE_BOULDER_RADIUS) + tumbleSpinDeg;
+  const leanDeg = reducedMotion
+    ? 0
+    : phase === "tumbling"
+      ? -9
+      : clamp(computeSisyphusLeanDeg(velocity) * 0.75, -5, 7);
 
   return (
     <header

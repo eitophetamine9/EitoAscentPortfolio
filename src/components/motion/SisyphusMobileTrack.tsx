@@ -1,6 +1,8 @@
 "use client";
+/* eslint-disable @next/next/no-img-element */
 
 import React, { useEffect, useRef, useState } from "react";
+import { Menu, X } from "lucide-react";
 import { RollingAudioControl } from "./RollingAudioControl";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import {
@@ -36,15 +38,19 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
     scrollToCheckpoint,
   } = useSmoothScroll();
 
+  const [headerVisible, setHeaderVisible] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pillRailRef = useRef<HTMLDivElement | null>(null);
   const pillButtonsRef = useRef<Record<string, HTMLButtonElement | null>>({});
 
-  const [trackWidth, setTrackWidth] = useState(240);
+  const [trackWidth, setTrackWidth] = useState(190);
   const [sisyphusSrc, setSisyphusSrc] = useState(SISYPHUS_WEBP);
   const [boulderSrc, setBoulderSrc] = useState(BOULDER_WEBP);
 
   useEffect(() => {
+    if (!headerVisible) {
+      return;
+    }
     const el = trackRef.current;
     if (!el) {
       return;
@@ -67,9 +73,12 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [headerVisible]);
 
   useEffect(() => {
+    if (!headerVisible) {
+      return;
+    }
     const rail = pillRailRef.current;
     const activeButton = pillButtonsRef.current[activeCheckpoint];
     if (!rail || !activeButton) {
@@ -83,7 +92,7 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
       left: Math.max(0, targetScrollLeft),
       behavior: reducedMotion ? "auto" : "smooth",
     });
-  }, [activeCheckpoint, reducedMotion]);
+  }, [activeCheckpoint, reducedMotion, headerVisible]);
 
   const clampedProgress = clamp(progress, 0, 1);
   const altitudeMeters = computeElevationMeters(clampedProgress, MAX_ELEVATION_METERS);
@@ -111,16 +120,38 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
       ? -9
       : clamp(computeSisyphusLeanDeg(velocity) * 0.75, -5, 7);
 
+  if (!headerVisible) {
+    return (
+      <div className="lg:hidden fixed top-3 right-3 z-40 flex items-center gap-1.5 border border-[var(--sepia-rule-strong)] bg-obsidian/92 p-1 shadow-xl backdrop-blur-md">
+        <span className="pl-2 pr-1 font-mono text-[11px] tracking-[0.14em] text-parchment-light tabular-nums">
+          <span className="text-bronze-bright mr-1">{activeMeta.roman}</span>
+          {altitudeMeters}m
+        </span>
+        <button
+          type="button"
+          onClick={() => setHeaderVisible(true)}
+          aria-expanded={false}
+          aria-controls="mobile-ascent-header"
+          aria-label="Open navigation header"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center border border-bronze/55 bg-umber/85 text-parchment-light hover:border-bronze-bright cursor-pointer"
+        >
+          <Menu className="h-5 w-5 text-bronze-bright" aria-hidden="true" />
+        </button>
+      </div>
+    );
+  }
+
   return (
     <header
+      id="mobile-ascent-header"
       aria-label="Mobile ascent tracker"
       className={[
-        "lg:hidden sticky top-0 z-40 w-full touch-pan-y",
-        "bg-obsidian/95 backdrop-blur-md border-b border-[var(--sepia-rule-strong)]",
+        "lg:hidden fixed top-0 inset-x-0 z-40 w-full touch-pan-y",
+        "bg-obsidian/95 backdrop-blur-md border-b border-[var(--sepia-rule-strong)] shadow-xl",
         className ?? "",
       ].join(" ")}
     >
-      <div className="h-[46px] px-3.5 flex items-center gap-3 border-b border-[var(--sepia-rule)]">
+      <div className="h-[52px] px-2.5 flex items-center gap-2 border-b border-[var(--sepia-rule)]">
         <div
           ref={trackRef}
           aria-hidden="true"
@@ -140,8 +171,8 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
               y1="42"
               x2="300"
               y2="32"
-              stroke="rgba(184, 139, 74, 0.72)"
-              strokeWidth="1.5"
+              stroke="rgba(184, 139, 74, 0.78)"
+              strokeWidth="1.4"
             />
           </svg>
 
@@ -150,12 +181,11 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
             style={{
               width: `${MOBILE_SISYPHUS_SIZE}px`,
               height: `${MOBILE_SISYPHUS_SIZE}px`,
-              transformOrigin: "35% 88%",
               transform: `translate3d(${sisyphusX.toFixed(2)}px, ${sisyphusY.toFixed(2)}px, 0) rotate(${leanDeg.toFixed(2)}deg)`,
+              transformOrigin: "60% 78%",
               willChange: reducedMotion ? "auto" : "transform",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={sisyphusSrc}
               alt=""
@@ -180,7 +210,6 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
               willChange: reducedMotion ? "auto" : "transform",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={boulderSrc}
               alt=""
@@ -201,14 +230,22 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
           </div>
         </div>
 
-        <div className="shrink-0 flex items-center gap-2 pl-2 border-l border-[var(--sepia-rule)]">
-          <span className="font-mono text-[11px] tracking-[0.14em] text-bronze">
-            {activeMeta.roman}
-          </span>
-          <span className="font-mono text-xs tracking-[0.12em] text-parchment-light tabular-nums">
+        <div className="shrink-0 flex items-center gap-1.5 pl-2 border-l border-[var(--sepia-rule)]">
+          <span className="font-mono text-[11px] tracking-[0.12em] text-parchment-light tabular-nums">
+            <span className="text-bronze mr-0.5">{activeMeta.roman}</span>
             {altitudeMeters}m
           </span>
           <RollingAudioControl compact />
+          <button
+            type="button"
+            onClick={() => setHeaderVisible(false)}
+            aria-expanded={true}
+            aria-controls="mobile-ascent-header"
+            aria-label="Hide navigation header"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-bronze/55 bg-umber/85 text-parchment-light hover:border-bronze-bright cursor-pointer"
+          >
+            <X className="h-5 w-5 text-bronze-bright" aria-hidden="true" />
+          </button>
         </div>
       </div>
 
@@ -227,7 +264,10 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
                   pillButtonsRef.current[cp.id] = node;
                 }}
                 type="button"
-                onClick={() => scrollToCheckpoint(cp.id)}
+                onClick={() => {
+                  scrollToCheckpoint(cp.id);
+                  setHeaderVisible(false);
+                }}
                 aria-current={isActive ? "location" : undefined}
                 className={[
                   "min-h-11 shrink-0 px-3.5 inline-flex items-center gap-1.5 rounded-[2px] border text-xs transition-colors duration-150 cursor-pointer",

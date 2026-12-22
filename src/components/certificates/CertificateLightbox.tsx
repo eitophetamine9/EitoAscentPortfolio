@@ -142,7 +142,7 @@ export function CertificateLightbox({
             data-lenis-prevent
             data-lenis-prevent-wheel
             data-lenis-prevent-touch
-            className="min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6"
+            className="parchment-scroll-area min-h-0 flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6"
           >
             <div className="border-2 border-[#5c3614] bg-[#1a130d] p-2 sm:p-3 shadow-md">
               {hasFailed ? (

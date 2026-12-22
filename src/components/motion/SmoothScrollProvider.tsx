@@ -260,7 +260,7 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     }
 
     const isMobileLayout = window.innerWidth < 1024;
-    const stickyOffset = isMobileLayout ? -112 : -24;
+    const stickyOffset = isMobileLayout ? -112 : -76;
 
     if (reducedMotionRef.current || !lenisRef.current) {
       const targetTop = Math.max(0, element.getBoundingClientRect().top + window.scrollY + stickyOffset);

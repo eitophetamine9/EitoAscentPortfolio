@@ -60,7 +60,7 @@ export const ASCENT_CHECKPOINTS: readonly AscentCheckpoint[] = [
 ] as const;
 
 export const MAX_ELEVATION_METERS = 1000;
-export const DESKTOP_SLOPE_ANGLE_DEG = 24;
+export const DESKTOP_SLOPE_ANGLE_DEG = 20;
 export const DESKTOP_SLOPE_RAD = (DESKTOP_SLOPE_ANGLE_DEG * Math.PI) / 180;
 
 export interface DesktopSlopeGeometry {
@@ -76,28 +76,32 @@ export function computeDesktopSlopeGeometry(
   width: number,
   height: number,
 ): DesktopSlopeGeometry {
-  const safeWidth = Math.max(Number.isFinite(width) ? width : 380, 220);
-  const safeHeight = Math.max(Number.isFinite(height) ? height : 420, 220);
+  const safeWidth = Math.max(Number.isFinite(width) ? width : 1440, 320);
+  const safeHeight = Math.max(Number.isFinite(height) ? height : 900, 320);
 
-  const boulderDiameter = Math.round(clamp(safeWidth * 0.24, 72, 102));
+  const boulderDiameter = Math.round(
+    clamp(Math.min(safeWidth * 0.175, safeHeight * 0.28), 112, 232),
+  );
   const boulderRadius = boulderDiameter / 2;
-  const sisyphusSize = Math.round(boulderDiameter * 1.32);
+  const sisyphusSize = Math.round(boulderDiameter * 1.42);
 
-  const startX = Math.max(safeWidth * 0.34, boulderRadius * 2.85 + 14);
-  const endX = Math.max(startX + 48, safeWidth - 16 - boulderRadius * 0.65);
+  // Place Sisyphus prominently in the open lower-center vista at progress=0,
+  // sweeping heroically toward the upper-right summit as the visitor scrolls.
+  const startX = Math.max(safeWidth * 0.38, boulderRadius * 2.75 + 32);
+  const endX = Math.max(startX + 120, safeWidth * 0.88 - boulderRadius * 0.4);
   const maxRunX = endX - startX;
-  const maxRiseY = Math.max(safeHeight - boulderRadius * 3.4 - 44, 40);
+  const maxRiseY = Math.max(safeHeight * 0.52, 110);
   const slopeLengthPx = Math.max(
     Math.min(maxRunX / Math.cos(DESKTOP_SLOPE_RAD), maxRiseY / Math.sin(DESKTOP_SLOPE_RAD)),
-    48,
+    120,
   );
 
   const totalRise = slopeLengthPx * Math.sin(DESKTOP_SLOPE_RAD);
-  const minStartY = totalRise + boulderRadius * 1.95 + 18;
-  const maxStartY = safeHeight - boulderRadius * 1.4 - 28;
+  const minStartY = totalRise + boulderRadius * 2.15 + 76;
+  const maxStartY = safeHeight - boulderRadius * 0.65 - 16;
   const startY =
     minStartY <= maxStartY
-      ? clamp(safeHeight * 0.7, minStartY, maxStartY)
+      ? clamp(safeHeight * 0.85, minStartY, maxStartY)
       : (minStartY + maxStartY) / 2;
 
   return {
@@ -136,7 +140,7 @@ export function computeStrideBobPx(progress: number, velocityAbs: number): numbe
   const safeVelocityAbs = Number.isFinite(velocityAbs) ? Math.abs(velocityAbs) : 0;
   const motionGate = clamp(safeVelocityAbs / 240, 0, 1);
   const wave = 0.5 - 0.5 * Math.cos(safeProgress * Math.PI * 24);
-  return wave * 4 * motionGate;
+  return wave * 5 * motionGate;
 }
 
 export function clampDpr(dpr: number, cap = 1.5): number {

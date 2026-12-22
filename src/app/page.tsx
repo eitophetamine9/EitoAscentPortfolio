@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CertificatesCheckpoint } from "@/components/certificates/CertificatesCheckpoint";
 import { HeroStage } from "@/components/editorial/HeroStage";
 import { IdentityDossier } from "@/components/editorial/IdentityDossier";
 import { SiteFooter } from "@/components/editorial/SiteFooter";
@@ -45,6 +46,7 @@ function AscentViewport() {
           <ISourceKoFlagship onInspectDossier={handleInspectDossier} />
           <ShippedProjectsGrid onInspectDossier={handleInspectDossier} />
           <WipForgeSection />
+          <CertificatesCheckpoint />
           <IdentityDossier />
           <SiteFooter onReturnToBase={() => scrollToCheckpoint("ascent-hero")} />
         </main>

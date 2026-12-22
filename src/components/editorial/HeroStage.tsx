@@ -4,6 +4,7 @@
 import { useState } from "react";
 import { ArrowUpRight, Compass, Github } from "lucide-react";
 import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
+import { playParchmentRustle } from "@/components/motion/RollingAudioEngine";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import {
   MAX_ELEVATION_METERS,
@@ -64,7 +65,30 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
         <div className="sepia-engraving-vignette absolute inset-0" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-3 pt-16 pb-8 sm:px-6 sm:pt-16 lg:px-10 lg:pt-22 lg:pb-12">
+      {/* Classical background title outside the scroll on top */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none hidden lg:block absolute top-24 left-10 xl:left-14 z-0 max-w-md select-none"
+      >
+        <p className="font-mono text-[11px] uppercase tracking-[0.34em] text-bronze-bright/70">
+          Archival Ascent
+        </p>
+        <p className="mt-2 font-display text-5xl xl:text-6xl font-semibold leading-[1.04] tracking-[0.06em] text-parchment-light/85 drop-shadow-[0_10px_28px_rgba(10,7,5,0.85)]">
+          Eito&apos;s Portfolio
+        </p>
+        <div className="mt-4 h-px w-44 bg-gradient-to-r from-bronze-bright/75 via-bronze/35 to-transparent" />
+      </div>
+
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-3 pt-5 pb-8 sm:px-6 sm:pt-8 lg:px-10 lg:pt-22 lg:pb-12">
+        <div className="mb-4 text-center lg:hidden">
+          <p className="font-mono text-[10px] uppercase tracking-[0.32em] text-bronze-bright/80">
+            Archival Ascent
+          </p>
+          <p className="mt-1 font-display text-3xl font-semibold tracking-[0.07em] text-parchment-light/90">
+            Eito&apos;s Portfolio
+          </p>
+        </div>
+
         <div className="w-full lg:ml-auto lg:max-w-[46rem]">
           <ParchmentScrollPanel bodyClassName="lg:min-h-[37rem] xl:min-h-[40rem] lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-12">
             <div>
@@ -101,7 +125,7 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
                           loading="eager"
                           decoding="sync"
                           onError={() => setPortraitFailed(true)}
-                          className="h-full w-full object-cover object-top"
+                          className="h-full w-full object-cover object-[58%_26%] scale-[1.12]"
                         />
                       </picture>
                     )}
@@ -110,7 +134,7 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
 
                 <div className="min-w-0">
                   <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
-                    Computer Science · Engineering Folio
+                    Computer Science
                   </p>
                   <h1
                     id="ascent-hero-heading"
@@ -128,9 +152,9 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
                 full-stack web dev, and indie game creation.
               </p>
 
-              <p className="mt-4 hidden lg:block font-serif text-base italic leading-relaxed text-scroll-muted">
-                &ldquo;Every deployed system is another stretch of the mountain—engineered from
-                first principles, verified under load, and built to endure.&rdquo;
+              <p className="mt-4 font-serif text-base italic leading-relaxed text-scroll-muted sm:text-[17px]">
+                &ldquo;Each deployed system is another stretch of the mountain — there&apos;s no
+                peak, it just keeps getting higher&rdquo;
               </p>
             </div>
 
@@ -208,6 +232,7 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
                   href="https://github.com/eitophetamine9"
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() => playParchmentRustle()}
                   className="inline-flex min-h-11 items-center justify-center gap-2.5 border border-[#3a1f0a] bg-[#1c130b] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#f2e6ce] transition-colors hover:bg-[#312013]"
                 >
                   <Github className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />

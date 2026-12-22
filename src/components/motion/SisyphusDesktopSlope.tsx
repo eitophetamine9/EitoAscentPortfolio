@@ -5,6 +5,7 @@ import React, { useEffect, useRef, useState } from "react";
 import { Mountain } from "lucide-react";
 import { DustCanvas } from "./DustCanvas";
 import { RollingAudioControl } from "./RollingAudioControl";
+import { playParchmentRustle } from "./RollingAudioEngine";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import {
   ASCENT_CHECKPOINTS,
@@ -425,7 +426,10 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
                 <button
                   key={cp.id}
                   type="button"
-                  onClick={() => scrollToCheckpoint(cp.id)}
+                  onClick={() => {
+                    playParchmentRustle();
+                    scrollToCheckpoint(cp.id);
+                  }}
                   aria-current={isActive ? "location" : undefined}
                   className={[
                     "min-h-11 inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer border",

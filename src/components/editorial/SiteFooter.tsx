@@ -71,9 +71,8 @@ export function SiteFooter({ onReturnToBase }: SiteFooterProps) {
             ))}
           </nav>
 
-          <p className="font-mono text-[11px] leading-relaxed tracking-[0.08em] text-ink-muted sm:text-right">
-            Sisyphus copperplate artwork &amp; project plates vendored locally · Set in Cinzel,
-            Cormorant Garamond, Newsreader &amp; JetBrains Mono.
+          <p className="font-serif text-sm italic tracking-[0.04em] text-sand sm:text-right">
+            one must imagine Sisyphus happy
           </p>
         </div>
       </div>

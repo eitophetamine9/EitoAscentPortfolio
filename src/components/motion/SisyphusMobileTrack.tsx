@@ -4,6 +4,11 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { RollingAudioControl } from "./RollingAudioControl";
+import {
+  playParchmentClose,
+  playParchmentRustle,
+  playParchmentUnfurl,
+} from "./RollingAudioEngine";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import {
   ASCENT_CHECKPOINTS,
@@ -38,7 +43,7 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
     scrollToCheckpoint,
   } = useSmoothScroll();
 
-  const [headerVisible, setHeaderVisible] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pillRailRef = useRef<HTMLDivElement | null>(null);
   const pillButtonsRef = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -48,9 +53,6 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
   const [boulderSrc, setBoulderSrc] = useState(BOULDER_WEBP);
 
   useEffect(() => {
-    if (!headerVisible) {
-      return;
-    }
     const el = trackRef.current;
     if (!el) {
       return;
@@ -73,10 +75,10 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
     return () => {
       observer.disconnect();
     };
-  }, [headerVisible]);
+  }, []);
 
   useEffect(() => {
-    if (!headerVisible) {
+    if (!menuOpen) {
       return;
     }
     const rail = pillRailRef.current;
@@ -92,7 +94,7 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
       left: Math.max(0, targetScrollLeft),
       behavior: reducedMotion ? "auto" : "smooth",
     });
-  }, [activeCheckpoint, reducedMotion, headerVisible]);
+  }, [activeCheckpoint, reducedMotion, menuOpen]);
 
   const clampedProgress = clamp(progress, 0, 1);
   const altitudeMeters = computeElevationMeters(clampedProgress, MAX_ELEVATION_METERS);
@@ -120,38 +122,29 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
       ? -9
       : clamp(computeSisyphusLeanDeg(velocity) * 0.75, -5, 7);
 
-  if (!headerVisible) {
-    return (
-      <div className="lg:hidden fixed top-3 right-3 z-40 flex items-center gap-1.5 border border-[var(--sepia-rule-strong)] bg-obsidian/92 p-1 shadow-xl backdrop-blur-md">
-        <span className="pl-2 pr-1 font-mono text-[11px] tracking-[0.14em] text-parchment-light tabular-nums">
-          <span className="text-bronze-bright mr-1">{activeMeta.roman}</span>
-          {altitudeMeters}m
-        </span>
-        <button
-          type="button"
-          onClick={() => setHeaderVisible(true)}
-          aria-expanded={false}
-          aria-controls="mobile-ascent-header"
-          aria-label="Open navigation header"
-          className="inline-flex min-h-11 min-w-11 items-center justify-center border border-bronze/55 bg-umber/85 text-parchment-light hover:border-bronze-bright cursor-pointer"
-        >
-          <Menu className="h-5 w-5 text-bronze-bright" aria-hidden="true" />
-        </button>
-      </div>
-    );
-  }
+  const toggleMenu = () => {
+    setMenuOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        playParchmentUnfurl();
+      } else {
+        playParchmentClose();
+      }
+      return next;
+    });
+  };
 
   return (
     <header
       id="mobile-ascent-header"
       aria-label="Mobile ascent tracker"
       className={[
-        "lg:hidden fixed top-0 inset-x-0 z-40 w-full touch-pan-y",
+        "lg:hidden sticky top-0 z-40 w-full touch-pan-y",
         "bg-obsidian/95 backdrop-blur-md border-b border-[var(--sepia-rule-strong)] shadow-xl",
         className ?? "",
       ].join(" ")}
     >
-      <div className="h-[52px] px-2.5 flex items-center gap-2 border-b border-[var(--sepia-rule)]">
+      <div className="h-[52px] px-2.5 flex items-center gap-2">
         <div
           ref={trackRef}
           aria-hidden="true"
@@ -238,61 +231,72 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
           <RollingAudioControl compact />
           <button
             type="button"
-            onClick={() => setHeaderVisible(false)}
-            aria-expanded={true}
-            aria-controls="mobile-ascent-header"
-            aria-label="Hide navigation header"
+            onClick={toggleMenu}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-checkpoint-nav"
+            aria-label={menuOpen ? "Hide section navigation" : "Show section navigation"}
             className="inline-flex min-h-11 min-w-11 items-center justify-center border border-bronze/55 bg-umber/85 text-parchment-light hover:border-bronze-bright cursor-pointer"
           >
-            <X className="h-5 w-5 text-bronze-bright" aria-hidden="true" />
+            {menuOpen ? (
+              <X className="h-5 w-5 text-bronze-bright" aria-hidden="true" />
+            ) : (
+              <Menu className="h-5 w-5 text-bronze-bright" aria-hidden="true" />
+            )}
           </button>
         </div>
       </div>
 
-      <nav aria-label="Ascent checkpoints" className="w-full">
-        <div
-          ref={pillRailRef}
-          className="flex items-center gap-1.5 overflow-x-auto px-3 py-1.5"
-          style={{ scrollbarWidth: "none" }}
+      {menuOpen ? (
+        <nav
+          id="mobile-checkpoint-nav"
+          aria-label="Ascent checkpoints"
+          className="w-full border-t border-[var(--sepia-rule)]"
         >
-          {ASCENT_CHECKPOINTS.map((cp) => {
-            const isActive = cp.id === activeCheckpoint;
-            return (
-              <button
-                key={cp.id}
-                ref={(node) => {
-                  pillButtonsRef.current[cp.id] = node;
-                }}
-                type="button"
-                onClick={() => {
-                  scrollToCheckpoint(cp.id);
-                  setHeaderVisible(false);
-                }}
-                aria-current={isActive ? "location" : undefined}
-                className={[
-                  "min-h-11 shrink-0 px-3.5 inline-flex items-center gap-1.5 rounded-[2px] border text-xs transition-colors duration-150 cursor-pointer",
-                  "focus-visible:outline-2 focus-visible:outline-bronze-bright focus-visible:outline-offset-2",
-                  isActive
-                    ? "border-bronze-bright bg-umber-elevated text-parchment-light"
-                    : "border-[var(--sepia-rule)] bg-umber/45 text-sand hover:border-bronze/60 hover:text-parchment",
-                ].join(" ")}
-              >
-                <span
+          <div
+            ref={pillRailRef}
+            className="flex items-center gap-1.5 overflow-x-auto px-3 py-1.5"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {ASCENT_CHECKPOINTS.map((cp) => {
+              const isActive = cp.id === activeCheckpoint;
+              return (
+                <button
+                  key={cp.id}
+                  ref={(node) => {
+                    pillButtonsRef.current[cp.id] = node;
+                  }}
+                  type="button"
+                  onClick={() => {
+                    playParchmentRustle();
+                    scrollToCheckpoint(cp.id);
+                    setMenuOpen(false);
+                  }}
+                  aria-current={isActive ? "location" : undefined}
                   className={[
-                    "font-mono text-[10px]",
-                    isActive ? "text-bronze-bright" : "text-bronze/80",
+                    "min-h-11 shrink-0 px-3.5 inline-flex items-center gap-1.5 rounded-[2px] border text-xs transition-colors duration-150 cursor-pointer",
+                    "focus-visible:outline-2 focus-visible:outline-bronze-bright focus-visible:outline-offset-2",
+                    isActive
+                      ? "border-bronze-bright bg-umber-elevated text-parchment-light"
+                      : "border-[var(--sepia-rule)] bg-umber/45 text-sand hover:border-bronze/60 hover:text-parchment",
                   ].join(" ")}
                 >
-                  {cp.roman}
-                </span>
-                <span className="font-display tracking-[0.1em] uppercase whitespace-nowrap">
-                  {cp.shortLabel}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </nav>
+                  <span
+                    className={[
+                      "font-mono text-[10px]",
+                      isActive ? "text-bronze-bright" : "text-bronze/80",
+                    ].join(" ")}
+                  >
+                    {cp.roman}
+                  </span>
+                  <span className="font-display tracking-[0.1em] uppercase whitespace-nowrap">
+                    {cp.shortLabel}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </nav>
+      ) : null}
     </header>
   );
 }

@@ -29,6 +29,21 @@ const MILESTONES = [
   },
   {
     year: "2026",
+    title: "ISourceKo",
+    context: "First deployed web app — unified collegiate research engine & SarAI study exchange",
+  },
+  {
+    year: "2026",
+    title: "EiCube",
+    context: "Deployed zero-login 3D speedsolving studio",
+  },
+  {
+    year: "2026",
+    title: "EiClash",
+    context: "Deployed Clash of Clans upgrade tracker & 3D Base Builder",
+  },
+  {
+    year: "2026",
     title: "Spirit Contract Evo Idle",
     context: "First solo game development project",
   },
@@ -106,7 +121,7 @@ export function IdentityDossier() {
 
               <div className="border border-[var(--parchment-rule-strong)] bg-[#d8bd90]/40 p-5 sm:p-6">
                 <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
-                  Focus Disciplines
+                  Focused Paths
                 </p>
                 <ul className="mt-4 space-y-4">
                   {FOCUS_DOMAINS.map((domain) => {

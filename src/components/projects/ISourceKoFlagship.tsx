@@ -37,10 +37,10 @@ export function ISourceKoFlagship({
     <section
       id="dossier-isourceko"
       aria-labelledby="flagship-isourceko-heading"
-      className="scroll-mt-20 border-t border-sand/20 px-4 py-16 sm:px-6 sm:py-20 lg:px-10 lg:py-24"
+      className="scroll-mt-20 px-4 py-12 sm:px-6 sm:py-16 lg:px-10 lg:py-16"
     >
       <div className="mx-auto max-w-5xl">
-        <div className="relative border border-bronze/50 bg-umber/90 p-5 sm:p-8 lg:p-10">
+        <div className="relative border border-bronze/50 bg-umber/90 backdrop-blur-[3px] p-5 sm:p-8 lg:p-10">
           <span
             aria-hidden="true"
             className="pointer-events-none absolute top-0 left-0 h-4 w-4 border-t-2 border-l-2 border-bronze-bright"

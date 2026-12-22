@@ -2,7 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 
 import { useState } from "react";
-import { ArrowDownRight, ArrowUpRight, Compass } from "lucide-react";
+import { ArrowUpRight, Compass, Github } from "lucide-react";
 import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
 import { useSmoothScroll } from "@/components/motion/SmoothScrollProvider";
 import {
@@ -23,25 +23,13 @@ const COORDINATES = [
   { label: "Archive", value: "4 Credentials" },
 ] as const;
 
-export function HeroStage({ onJumpToSection }: HeroStageProps) {
+export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps) {
+  void _onJumpToSection;
   const { progress, velocity, tumbleSpinDeg, reducedMotion } = useSmoothScroll();
   const [backdropFailed, setBackdropFailed] = useState(false);
   const [portraitFailed, setPortraitFailed] = useState(false);
   const [sisyphusSrc, setSisyphusSrc] = useState("/portfolio/sisyphus-cutout.webp");
   const [boulderSrc, setBoulderSrc] = useState("/portfolio/boulder-sepia.webp");
-
-  const handleInspectFlagship = () => {
-    if (onJumpToSection) {
-      onJumpToSection("dossier-isourceko");
-      return;
-    }
-
-    const target = document.getElementById("dossier-isourceko");
-    if (!target) return;
-
-    const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    target.scrollIntoView({ behavior: prefersReduced ? "auto" : "smooth", block: "start" });
-  };
 
   const clampedProgress = clamp(progress, 0, 1);
   const mobileTravelPx = clampedProgress * 120;
@@ -76,28 +64,28 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
         <div className="sepia-engraving-vignette absolute inset-0" />
       </div>
 
-      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-3 pt-6 pb-8 sm:px-6 sm:pt-10 lg:px-12 lg:pt-20 lg:pb-10">
-        <div className="w-full max-w-xl">
-          <ParchmentScrollPanel compact>
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--parchment-rule)] pb-3 mb-4">
-              <div className="inline-flex items-center gap-2 border border-[#6e451d]/60 bg-[#d8bc8c]/70 px-2.5 py-1">
-                <span className="h-1.5 w-1.5 bg-[#6b3c14]" aria-hidden="true" />
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-start px-3 pt-6 pb-8 sm:px-6 sm:pt-10 lg:px-10 lg:pt-22 lg:pb-12">
+        <div className="w-full lg:ml-auto lg:max-w-[44rem]">
+          <ParchmentScrollPanel>
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--parchment-rule-strong)] pb-3.5 mb-5">
+              <div className="inline-flex items-center gap-2 border border-[#5c3614]/65 bg-[#cba66d]/65 px-3 py-1">
+                <span className="h-1.5 w-1.5 bg-[#5e2f0a]" aria-hidden="true" />
                 <span className="font-mono text-xs font-semibold tracking-[0.18em] text-scroll-ink">
                   @eitophetamine9
                 </span>
               </div>
-              <p className="font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-scroll-muted">
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-scroll-muted">
                 Plate I · The Ascent
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
-              <div className="relative h-20 w-20 shrink-0 rounded-full border-2 border-[#6e451d] bg-[#2a1c11] p-1 shadow-md sm:h-24 sm:w-24">
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:gap-7">
+              <div className="relative h-24 w-24 shrink-0 rounded-full border-2 border-[#5c3614] bg-[#2a1c11] p-1 shadow-md sm:h-28 sm:w-28">
                 <div className="relative flex h-full w-full items-center justify-center overflow-hidden rounded-full border border-[#a87c45]/60 bg-obsidian">
                   {portraitFailed ? (
                     <span
                       aria-label="John Erick I. Santizo initials"
-                      className="font-display text-2xl font-semibold tracking-[0.12em] text-bronze-bright"
+                      className="font-display text-2xl font-semibold tracking-[0.12em] text-bronze-bright sm:text-3xl"
                     >
                       JS
                     </span>
@@ -120,21 +108,21 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
               </div>
 
               <div className="min-w-0">
-                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-scroll-seal">
+                <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
                   Computer Science · Engineering Folio
                 </p>
                 <h1
                   id="ascent-hero-heading"
-                  className="mt-1.5 font-display text-3xl font-bold leading-[1.08] tracking-[0.03em] text-scroll-ink sm:text-4xl"
+                  className="mt-2 font-display text-3xl font-bold leading-[1.06] tracking-[0.03em] text-scroll-ink sm:text-5xl"
                 >
                   John Erick I. Santizo
                 </h1>
               </div>
             </div>
 
-            <hr className="parchment-rule my-4" />
+            <hr className="parchment-rule my-5" />
 
-            <p className="font-sans text-base leading-relaxed text-scroll-body sm:text-[17px]">
+            <p className="font-sans text-base leading-relaxed text-scroll-body sm:text-lg sm:leading-relaxed">
               3rd-year BSCS student at CIT-U (Cebu City, Philippines), focused on cybersecurity,
               full-stack web dev, and indie game creation.
             </p>
@@ -207,38 +195,30 @@ export function HeroStage({ onJumpToSection }: HeroStageProps) {
               </div>
             </div>
 
-            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center">
-              <button
-                type="button"
-                onClick={handleInspectFlagship}
-                className="inline-flex min-h-11 items-center justify-center gap-2 border border-[#40240c] bg-[#1c130b] px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#f2e6ce] transition-colors hover:bg-[#312013] active:translate-y-px cursor-pointer"
-              >
-                <span>Inspect ISourceKo</span>
-                <ArrowDownRight className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
-              </button>
-
+            <div className="mt-6 flex flex-wrap items-center gap-3">
               <a
-                href="https://isourceko.onrender.com/"
+                href="https://github.com/eitophetamine9"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center justify-center gap-2 border border-[#6e451d] bg-[#d8bc8c]/70 px-5 py-2.5 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-scroll-ink transition-colors hover:bg-[#cca970]"
+                className="inline-flex min-h-11 items-center justify-center gap-2.5 border border-[#3a1f0a] bg-[#1c130b] px-6 py-3 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-[#f2e6ce] transition-colors hover:bg-[#312013]"
               >
-                <span>Launch Live App</span>
-                <ArrowUpRight className="h-4 w-4 shrink-0 text-scroll-seal" aria-hidden="true" />
+                <Github className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
+                <span>Open GitHub Profile</span>
+                <ArrowUpRight className="h-4 w-4 shrink-0 text-bronze-bright" aria-hidden="true" />
               </a>
             </div>
 
-            <dl className="mt-4 grid grid-cols-1 divide-y divide-[var(--parchment-rule)] border border-[var(--parchment-rule-strong)] bg-[#d9bf91]/45 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <dl className="mt-6 grid grid-cols-1 divide-y divide-[var(--parchment-rule)] border border-[var(--parchment-rule-strong)] bg-[#caa772]/40 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               {COORDINATES.map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center justify-between gap-2 px-3 py-2 sm:flex-col sm:items-start sm:gap-0.5"
+                  className="flex items-center justify-between gap-2 px-3.5 py-2.5 sm:flex-col sm:items-start sm:gap-0.5"
                 >
                   <dt className="inline-flex items-center gap-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
                     <Compass className="h-3 w-3 shrink-0" aria-hidden="true" />
                     <span>{item.label}</span>
                   </dt>
-                  <dd className="font-mono text-xs font-medium text-scroll-ink">{item.value}</dd>
+                  <dd className="font-mono text-xs font-semibold text-scroll-ink">{item.value}</dd>
                 </div>
               ))}
             </dl>

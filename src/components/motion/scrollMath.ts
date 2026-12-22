@@ -85,9 +85,9 @@ export function computeDesktopSlopeGeometry(
   const boulderRadius = boulderDiameter / 2;
   const sisyphusSize = Math.round(boulderDiameter * 1.42);
 
-  // Place Sisyphus prominently in the open lower-center vista at progress=0,
+  // Place Sisyphus prominently in the open left-center foreground opposite the right-hand Hero scroll,
   // sweeping heroically toward the upper-right summit as the visitor scrolls.
-  const startX = Math.max(safeWidth * 0.38, boulderRadius * 2.75 + 32);
+  const startX = Math.max(safeWidth * 0.31, boulderRadius * 2.85 + 36);
   const endX = Math.max(startX + 120, safeWidth * 0.88 - boulderRadius * 0.4);
   const maxRunX = endX - startX;
   const maxRiseY = Math.max(safeHeight * 0.52, 110);

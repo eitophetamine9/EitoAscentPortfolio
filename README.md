@@ -6,7 +6,8 @@
 
 <p align="center">
   <strong>John Erick I. Santizo</strong> (<code>@eitophetamine9</code>)<br />
-  <em>"Each deployed system is another stretch of the mountain — there's no peak, it just keeps getting higher."</em>
+  <em>"Each deployed system is another stretch of the mountain — there's no peak, it just keeps getting higher."</em><br /><br />
+  <a href="https://eitoascentportfolio.santizoje0.workers.dev" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/badge/Live_Portfolio-eitoascentportfolio.santizoje0.workers.dev-B88B4A?style=for-the-badge&logo=cloudflareworkers&logoColor=14100D" alt="Live Portfolio on Cloudflare" /></a>
 </p>
 
 <p align="center">
@@ -71,13 +72,12 @@ For full verification scripts (`typecheck`, `lint`, `optimize-assets`), reposito
 
 ---
 
-## Deploying to Cloudflare Pages
+## Live Deployment (Cloudflare Workers Static Assets)
 
-This portfolio exports as a pure static site (`./out`) with pre-configured Cloudflare security headers ([`public/_headers`](./public/_headers)):
-
+- **Live URL**: [https://eitoascentportfolio.santizoje0.workers.dev](https://eitoascentportfolio.santizoje0.workers.dev)
 - **Build command**: `npm run build`
-- **Build output directory**: `out`
-- **Node version**: `22` (via `NODE_VERSION=22` env var)
+- **Deploy command**: `npx wrangler deploy --assets=./out --compatibility-date=2025-01-01`
+- **Security Headers**: Automatically applied from [`public/_headers`](./public/_headers)
 
 *(Also includes [`render.yaml`](./render.yaml) for one-click Render Static Site hosting.)*
 

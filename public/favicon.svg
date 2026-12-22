@@ -1,23 +1,109 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sisyphus ascending with boulder">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="EitoAscentPortfolio Sisyphus Emblem">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#2c1f14"/>
-      <stop offset="100%" stop-color="#14100d"/>
+    <radialGradient id="coin-bg" cx="44%" cy="32%" r="70%">
+      <stop offset="0%" stop-color="#3c2a1b"/>
+      <stop offset="54%" stop-color="#1e150e"/>
+      <stop offset="100%" stop-color="#0f0b08"/>
     </radialGradient>
-    <radialGradient id="stone" cx="35%" cy="32%" r="65%">
-      <stop offset="0%" stop-color="#f0dfc0"/>
-      <stop offset="55%" stop-color="#c8a779"/>
-      <stop offset="100%" stop-color="#6e5030"/>
+    <radialGradient id="sun-glow" cx="68%" cy="34%" r="48%">
+      <stop offset="0%" stop-color="#f2cf88" stop-opacity="0.34"/>
+      <stop offset="52%" stop-color="#b88b4a" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#120d09" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="bronze-rim" x1="12%" y1="6%" x2="88%" y2="94%">
+      <stop offset="0%" stop-color="#fae2ad"/>
+      <stop offset="28%" stop-color="#cf9f57"/>
+      <stop offset="62%" stop-color="#7c5121"/>
+      <stop offset="86%" stop-color="#c99a54"/>
+      <stop offset="100%" stop-color="#f0d191"/>
+    </linearGradient>
+    <linearGradient id="slope-stone" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#332418"/>
+      <stop offset="45%" stop-color="#1d140e"/>
+      <stop offset="100%" stop-color="#0e0a07"/>
+    </linearGradient>
+    <radialGradient id="stone-base" cx="30%" cy="26%" r="72%">
+      <stop offset="0%" stop-color="#f6e7c8"/>
+      <stop offset="30%" stop-color="#d7bc8d"/>
+      <stop offset="62%" stop-color="#9e794a"/>
+      <stop offset="88%" stop-color="#583c1f"/>
+      <stop offset="100%" stop-color="#34200e"/>
+    </radialGradient>
+    <linearGradient id="figure-bronze" x1="18%" y1="10%" x2="82%" y2="92%">
+      <stop offset="0%" stop-color="#f9ebd0"/>
+      <stop offset="38%" stop-color="#dab882"/>
+      <stop offset="76%" stop-color="#9a6f3a"/>
+      <stop offset="100%" stop-color="#5e3d1b"/>
+    </linearGradient>
+    <clipPath id="coin-inner">
+      <circle cx="64" cy="64" r="55"/>
+    </clipPath>
   </defs>
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" fill="none" stroke="#b88b4a" stroke-width="2"/>
-  <path d="M4 54 L60 31 L60 60 L4 60 Z" fill="#241b14"/>
-  <line x1="4" y1="54" x2="60" y2="31" stroke="#d4a862" stroke-width="2.2"/>
-  <circle cx="43" cy="28" r="12.5" fill="url(#stone)" stroke="#4a3018" stroke-width="1.4"/>
-  <path d="M37 23 C41 21, 46 22, 50 26 M35 30 C39 32, 44 31, 49 34" fill="none" stroke="#5b3e22" stroke-width="1.2" opacity="0.65"/>
-  <g fill="#e6d5bc" stroke="#24180e" stroke-width="0.9" stroke-linejoin="round">
-    <circle cx="25.5" cy="27.5" r="3.4"/>
-    <path d="M23.5 31.5 L31 28 L33 30.2 L26.5 35 L22.5 41.5 L26 48.5 L22.8 50 L18.5 42.2 L14.5 52 L11.2 50.6 L16.2 38.8 L20.5 32.5 Z"/>
+
+  <circle cx="64" cy="64" r="63" fill="#0d0907"/>
+  <circle cx="64" cy="64" r="60.5" fill="none" stroke="url(#bronze-rim)" stroke-width="3.6"/>
+  <circle cx="64" cy="64" r="56.5" fill="none" stroke="#472d14" stroke-width="1.2"/>
+  <circle cx="64" cy="64" r="55" fill="url(#coin-bg)"/>
+
+  <g clip-path="url(#coin-inner)">
+    <rect x="8" y="8" width="112" height="112" fill="url(#sun-glow)"/>
+
+    <!-- Distant classical mountain silhouettes -->
+    <path d="M8 78 L32 54 L49 66 L78 38 L104 56 L122 44 L122 92 L8 92 Z" fill="#18110c" opacity="0.72"/>
+    <path d="M8 84 L38 62 L58 72 L92 48 L122 64 L122 98 L8 98 Z" fill="#211710" opacity="0.65"/>
+
+    <!-- Antique coin beaded inner border -->
+    <circle cx="64" cy="64" r="52.5" fill="none" stroke="#d4a862" stroke-width="1.1" stroke-dasharray="1.6 3.8" opacity="0.48"/>
+
+    <!-- Carved 22-degree mountain slope -->
+    <path d="M4 106 L124 57 L124 126 L4 126 Z" fill="url(#slope-stone)"/>
+    <path d="M12 112 L118 69" stroke="#c8ad87" stroke-width="0.8" stroke-dasharray="5 7" opacity="0.22"/>
+    <line x1="4" y1="106" x2="124" y2="57" stroke="url(#bronze-rim)" stroke-width="2.8"/>
+
+    <!-- Anchoring ground shadows -->
+    <ellipse cx="83" cy="74.5" rx="18" ry="3.8" transform="rotate(-22 83 74.5)" fill="#080503" opacity="0.78"/>
+    <ellipse cx="38" cy="93.5" rx="16" ry="3.2" transform="rotate(-22 38 93.5)" fill="#080503" opacity="0.72"/>
+
+    <!-- Kicked-up limestone dust & bronze pebbles -->
+    <g fill="#ddb26c">
+      <circle cx="64" cy="83.5" r="1.8" opacity="0.8"/>
+      <circle cx="58.5" cy="87.2" r="1.3" opacity="0.6"/>
+      <circle cx="70.5" cy="81.2" r="1.2" opacity="0.7"/>
+      <circle cx="54" cy="89" r="0.9" opacity="0.45"/>
+      <circle cx="24" cy="99" r="1.2" opacity="0.5"/>
+    </g>
+
+    <!-- Sculpted faceted limestone boulder -->
+    <g>
+      <path d="M83 31 C93 30.5, 102 36, 105.5 45 C108 52, 106.5 62, 100 68.5 C93.5 75, 83 77.5, 74 74 C65.5 70.5, 60.5 62, 61.5 52 C62.5 42, 71 31.5, 83 31 Z" fill="url(#stone-base)" stroke="#331f0d" stroke-width="1.4"/>
+      <path d="M97 39 L104 49 L99 63 L87 72 L76 73 L86 62 L93 52 Z" fill="#472c14" opacity="0.34"/>
+      <path d="M68 41 L79 34 L88 37 L81 47 L70 50 Z" fill="#fff3db" opacity="0.28"/>
+      <path d="M67 52 L76 49 L83 54 L94 50 L102 55" fill="none" stroke="#3c2410" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="0.65"/>
+      <path d="M77 35 L79 44 L75 56 L79 68" fill="none" stroke="#3c2410" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round" opacity="0.52"/>
+      <path d="M87 34 L91 44 L88 53 L95 65" fill="none" stroke="#3c2410" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round" opacity="0.48"/>
+      <path d="M65 62 L73 61 L82 65" fill="none" stroke="#3c2410" stroke-width="1" stroke-linecap="round" opacity="0.5"/>
+    </g>
+
+    <!-- Seamless unified classical bronze relief silhouette of Sisyphus -->
+    <path
+      d="M52 48.5 C55.2 48.5, 57.5 50.8, 57.5 53.8 C57.5 55.6, 56.5 57.2, 55.2 58.1 L63.5 57.4 C65.2 57.3, 66 59.3, 64.4 60.5 L53.8 64.4 C50.8 68.4, 48.2 72.8, 46.8 77 C50.5 78.2, 53.4 80.2, 54.4 82.4 C55 83.8, 52.6 88.8, 50.2 92.8 L44.8 93.2 C46.2 89.2, 47.6 86, 48 84.4 C45.8 83.4, 43.2 82.4, 40.8 81 C37.2 85.4, 33.4 90.6, 29.6 96.2 L26.8 100.4 L20.8 99.6 L24.6 95 C28.2 88, 31.8 81.8, 35.2 76.8 C32.8 75.8, 32 73.6, 33.4 71.2 C36.8 65.2, 41.8 59.8, 46.6 56.4 C46.4 52.2, 48.6 48.5, 52 48.5 Z"
+      fill="url(#figure-bronze)"
+      stroke="#1e1208"
+      stroke-width="1.2"
+      stroke-linejoin="round"
+    />
+    <!-- Far arm reaching high to brace upper boulder -->
+    <path
+      d="M51 55.5 L62.5 45.6 C64.2 44.5, 66 46.2, 64.8 48 L55.5 58 Z"
+      fill="url(#figure-bronze)"
+      stroke="#1e1208"
+      stroke-width="1.1"
+      stroke-linejoin="round"
+    />
+    <!-- Internal sculpted relief shadows & tunic drapery -->
+    <path d="M47 58 C43 62, 38.5 67.5, 36.5 72.5 M35.5 74.8 C39.5 76.2, 43.5 76.8, 47 75.5 M49 62.2 C53 60.8, 57.5 59.6, 62 59.2" fill="none" stroke="#472a11" stroke-width="1.05" stroke-linecap="round" opacity="0.65"/>
+    <path d="M45 59.5 C41.5 63, 38 67, 36 70.5" fill="none" stroke="#fff4dd" stroke-width="0.9" stroke-linecap="round" opacity="0.5"/>
   </g>
+
+  <path d="M22 25 A58 58 0 0 1 106 25" fill="none" stroke="#fff1cc" stroke-width="1.2" opacity="0.42" stroke-linecap="round"/>
 </svg>

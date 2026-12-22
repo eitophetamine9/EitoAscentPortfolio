@@ -310,8 +310,19 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       }
     };
 
+    const isInsidePreventedContainer = (target: EventTarget | null): boolean => {
+      if (!(target instanceof Element)) {
+        return false;
+      }
+      return Boolean(target.closest('[data-lenis-prevent], [role="dialog"]'));
+    };
+
     const handleWheel = (event: WheelEvent) => {
-      if (reducedMotionRef.current || phaseRef.current === "tumbling") {
+      if (
+        reducedMotionRef.current ||
+        phaseRef.current === "tumbling" ||
+        isInsidePreventedContainer(event.target)
+      ) {
         return;
       }
       if (event.deltaY > 0 && isAtDocumentBottom()) {
@@ -330,7 +341,11 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
     };
 
     const handleTouchMove = (event: TouchEvent) => {
-      if (reducedMotionRef.current || phaseRef.current === "tumbling") {
+      if (
+        reducedMotionRef.current ||
+        phaseRef.current === "tumbling" ||
+        isInsidePreventedContainer(event.target)
+      ) {
         return;
       }
       const touch = event.touches[0];
@@ -384,13 +399,16 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
         return;
       }
 
-      // syncTouch: false preserves native mobile touch scrolling without scroll-jacking
+      // syncTouch: false preserves native mobile touch scrolling without scroll-jacking;
+      // prevent lets nested scrollable dialogs scroll natively under the cursor.
       lenisInstance = new Lenis({
         lerp: 0.095,
         smoothWheel: true,
         syncTouch: false,
         touchMultiplier: 1,
         autoRaf: false,
+        prevent: (node) =>
+          Boolean(node.closest('[data-lenis-prevent], [role="dialog"]')),
       });
       lenisRef.current = lenisInstance;
 

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import { RollingAudioControl } from "./RollingAudioControl";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import {
   ASCENT_CHECKPOINTS,
@@ -207,6 +208,7 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
           <span className="font-mono text-xs tracking-[0.12em] text-parchment-light tabular-nums">
             {altitudeMeters}m
           </span>
+          <RollingAudioControl compact />
         </div>
       </div>
 

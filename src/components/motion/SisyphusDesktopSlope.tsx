@@ -4,6 +4,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Mountain } from "lucide-react";
 import { DustCanvas } from "./DustCanvas";
+import { RollingAudioControl } from "./RollingAudioControl";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import {
   ASCENT_CHECKPOINTS,
@@ -344,7 +345,8 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
               aria-hidden="true"
               width={900}
               height={900}
-              decoding="async"
+              loading="eager"
+              decoding="sync"
               draggable={false}
               onError={() => {
                 if (sisyphusSrc !== SISYPHUS_PNG) {
@@ -369,7 +371,8 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
               aria-hidden="true"
               width={900}
               height={900}
-              decoding="async"
+              loading="eager"
+              decoding="sync"
               draggable={false}
               onError={() => {
                 if (boulderSrc !== BOULDER_PNG) {
@@ -402,20 +405,20 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
         aria-label="Desktop ascent telemetry and navigation"
         className="fixed top-0 inset-x-0 z-40 hidden lg:block border-b border-[var(--sepia-rule)] bg-obsidian/90 backdrop-blur-md"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-6 py-2">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-[90rem] items-center justify-between gap-3 px-5 py-1.5">
+          <div className="flex items-center gap-2.5 shrink-0 whitespace-nowrap">
             <Mountain className="h-4 w-4 text-bronze-bright shrink-0" aria-hidden="true" />
-            <span className="font-mono text-xs tracking-[0.2em] text-bronze-bright">
+            <span className="font-mono text-xs tracking-[0.18em] text-bronze-bright">
               @eitophetamine9
             </span>
             {cycleCount > 1 ? (
-              <span className="border border-bronze/50 bg-bronze/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.18em] text-parchment-light">
+              <span className="border border-bronze/50 bg-bronze/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] text-parchment-light">
                 Cycle {toRomanCycle(cycleCount)}
               </span>
             ) : null}
           </div>
 
-          <nav aria-label="Ascent checkpoints" className="flex items-center gap-1">
+          <nav aria-label="Ascent checkpoints" className="flex items-center gap-0.5 shrink-0">
             {ASCENT_CHECKPOINTS.map((cp) => {
               const isActive = cp.id === activeCheckpoint;
               return (
@@ -425,7 +428,7 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
                   onClick={() => scrollToCheckpoint(cp.id)}
                   aria-current={isActive ? "location" : undefined}
                   className={[
-                    "min-h-11 inline-flex items-center gap-2 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.16em] transition-colors cursor-pointer border",
+                    "min-h-11 inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-2 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors cursor-pointer border",
                     isActive
                       ? "border-bronze-bright bg-bronze/20 text-parchment-light"
                       : "border-transparent text-sand hover:border-[var(--sepia-rule)] hover:text-parchment-light",
@@ -440,10 +443,13 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
             })}
           </nav>
 
-          <div className="flex items-center gap-2.5 font-mono text-xs tabular-nums">
-            <span className="text-bronze-bright">{activeMeta.roman}.</span>
-            <span className="text-parchment-light">ALT {formattedAltitude}M</span>
-            <span className="text-sand/75">({Math.round(clampedProgress * 100)}%)</span>
+          <div className="flex items-center gap-3 shrink-0 whitespace-nowrap">
+            <RollingAudioControl />
+            <div className="flex items-center gap-1.5 font-mono text-xs tabular-nums whitespace-nowrap">
+              <span className="text-bronze-bright">{activeMeta.roman}.</span>
+              <span className="text-parchment-light">ALT {formattedAltitude}M</span>
+              <span className="text-sand/75">({Math.round(clampedProgress * 100)}%)</span>
+            </div>
           </div>
         </div>
 

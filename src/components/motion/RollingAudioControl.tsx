@@ -109,7 +109,7 @@ export function RollingAudioControl({ compact = false }: RollingAudioControlProp
           onClick={() => setSliderOpen((prev) => !prev)}
           aria-expanded={sliderOpen}
           aria-label="Adjust sound effects volume"
-          className="inline-flex min-h-11 items-center justify-center border border-[var(--sepia-rule)] bg-umber/70 px-2 font-mono text-[10px] tabular-nums text-parchment hover:border-bronze-bright cursor-pointer"
+          className="inline-flex min-h-11 min-w-11 items-center justify-center border border-[var(--sepia-rule)] bg-umber/70 px-2 font-mono text-[10px] tabular-nums text-parchment hover:border-bronze-bright cursor-pointer"
         >
           {effectivePct}%
         </button>

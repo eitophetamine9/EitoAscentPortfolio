@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element */
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useMemo, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 import { RollingAudioControl } from "./RollingAudioControl";
 import {
@@ -9,6 +9,7 @@ import {
   playParchmentRustle,
   playParchmentUnfurl,
 } from "./RollingAudioEngine";
+import { SisyphusArticulatedRig } from "./SisyphusArticulatedRig";
 import { useSmoothScroll } from "./SmoothScrollProvider";
 import {
   ASCENT_CHECKPOINTS,
@@ -16,6 +17,7 @@ import {
   clamp,
   computeBoulderRotationDeg,
   computeElevationMeters,
+  computeRockyBumpPx,
   computeSisyphusLeanDeg,
 } from "./scrollMath";
 
@@ -24,9 +26,52 @@ const SISYPHUS_PNG = "/portfolio/sisyphus-cutout.png";
 const BOULDER_WEBP = "/portfolio/boulder-sepia.webp";
 const BOULDER_PNG = "/portfolio/boulder-sepia.png";
 
+const MOBILE_TRACK_HEIGHT = 52;
 const MOBILE_BOULDER_SIZE = 24;
 const MOBILE_BOULDER_RADIUS = MOBILE_BOULDER_SIZE / 2;
 const MOBILE_SISYPHUS_SIZE = 32;
+const MOBILE_BUMP_SCALE = 0.35;
+
+function mobileSlopeY(xPx: number, widthPx: number): number {
+  const safeW = Math.max(widthPx, 1);
+  return 44.5 - (xPx / safeW) * 9.5 + computeRockyBumpPx(xPx, MOBILE_BUMP_SCALE);
+}
+
+interface MobileRockyPaths {
+  ridgePath: string;
+  crustPath: string;
+  bedrockPath: string;
+}
+
+function buildMobileRockyPaths(widthPx: number): MobileRockyPaths {
+  const safeW = Math.max(widthPx, 1);
+  const step = 6;
+  const ridgePts: Array<[number, number]> = [];
+  const bedrockPts: Array<[number, number]> = [];
+
+  for (let x = 0; x < safeW; x += step) {
+    const ry = mobileSlopeY(x, safeW);
+    ridgePts.push([x, ry]);
+    bedrockPts.push([x, ry + 5.5 + computeRockyBumpPx(x * 0.9 + 41, 0.25)]);
+  }
+  const endY = mobileSlopeY(safeW, safeW);
+  ridgePts.push([safeW, endY]);
+  bedrockPts.push([safeW, endY + 5.5 + computeRockyBumpPx(safeW * 0.9 + 41, 0.25)]);
+
+  const toOpen = (pts: Array<[number, number]>) =>
+    pts
+      .map(([x, y], idx) => `${idx === 0 ? "M" : "L"}${x.toFixed(1)},${y.toFixed(1)}`)
+      .join(" ");
+
+  const toClosed = (pts: Array<[number, number]>) =>
+    `${toOpen(pts)} L${safeW.toFixed(1)},${MOBILE_TRACK_HEIGHT} L0,${MOBILE_TRACK_HEIGHT} Z`;
+
+  return {
+    ridgePath: toOpen(ridgePts),
+    crustPath: toClosed(ridgePts),
+    bedrockPath: toClosed(bedrockPts),
+  };
+}
 
 export interface SisyphusMobileTrackProps {
   className?: string;
@@ -49,7 +94,6 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
   const pillButtonsRef = useRef<Record<string, HTMLButtonElement | null>>({});
 
   const [trackWidth, setTrackWidth] = useState(190);
-  const [sisyphusSrc, setSisyphusSrc] = useState(SISYPHUS_WEBP);
   const [boulderSrc, setBoulderSrc] = useState(BOULDER_WEBP);
 
   useEffect(() => {
@@ -96,22 +140,26 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
     });
   }, [activeCheckpoint, reducedMotion, menuOpen]);
 
+  const safeTrackWidth = Math.max(trackWidth, 1);
+  const rockyPaths = useMemo(() => buildMobileRockyPaths(safeTrackWidth), [safeTrackWidth]);
+
   const clampedProgress = clamp(progress, 0, 1);
   const altitudeMeters = computeElevationMeters(clampedProgress, MAX_ELEVATION_METERS);
   const activeMeta =
     ASCENT_CHECKPOINTS.find((cp) => cp.id === activeCheckpoint) ?? ASCENT_CHECKPOINTS[0]!;
 
   const rigSpanPx = MOBILE_SISYPHUS_SIZE + MOBILE_BOULDER_SIZE * 0.55;
-  const horizontalTravelPx = Math.max(trackWidth - rigSpanPx - 12, 32);
+  const horizontalTravelPx = Math.max(safeTrackWidth - rigSpanPx - 12, 32);
   const travelX = clampedProgress * horizontalTravelPx;
 
   const sisyphusX = 4 + travelX;
   const boulderX = sisyphusX + MOBILE_SISYPHUS_SIZE - 8;
   const boulderCenterX = boulderX + MOBILE_BOULDER_RADIUS;
-  const slopeYAt = (xPx: number) => 42 - (xPx / Math.max(trackWidth, 1)) * 10;
 
-  const sisyphusY = slopeYAt(sisyphusX + MOBILE_SISYPHUS_SIZE * 0.35) - MOBILE_SISYPHUS_SIZE * 0.93;
-  const boulderY = slopeYAt(boulderCenterX) - MOBILE_BOULDER_SIZE * 0.92;
+  const sisyphusY =
+    mobileSlopeY(sisyphusX + MOBILE_SISYPHUS_SIZE * 0.35, safeTrackWidth) -
+    MOBILE_SISYPHUS_SIZE * 0.93;
+  const boulderY = mobileSlopeY(boulderCenterX, safeTrackWidth) - MOBILE_BOULDER_SIZE * 0.92;
 
   const boulderRotDeg = reducedMotion
     ? 0
@@ -151,21 +199,28 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
           className="relative flex-1 h-full overflow-hidden"
         >
           <svg
-            viewBox="0 0 300 46"
-            preserveAspectRatio="none"
+            viewBox={`0 0 ${safeTrackWidth} ${MOBILE_TRACK_HEIGHT}`}
             className="pointer-events-none absolute inset-0 h-full w-full"
           >
-            <polygon
-              points="0,42 300,32 300,46 0,46"
-              fill="rgba(44, 33, 24, 0.72)"
-            />
-            <line
-              x1="0"
-              y1="42"
-              x2="300"
-              y2="32"
-              stroke="rgba(184, 139, 74, 0.78)"
-              strokeWidth="1.4"
+            <defs>
+              <linearGradient id="mobile-rock-crust" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#4c3827" stopOpacity="0.9" />
+                <stop offset="100%" stopColor="#2c2017" stopOpacity="0.96" />
+              </linearGradient>
+              <linearGradient id="mobile-ridge-glow" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="rgba(184, 139, 74, 0.5)" />
+                <stop offset="55%" stopColor="rgba(218, 174, 104, 0.94)" />
+                <stop offset="100%" stopColor="rgba(184, 139, 74, 0.55)" />
+              </linearGradient>
+            </defs>
+            <path d={rockyPaths.crustPath} fill="url(#mobile-rock-crust)" />
+            <path d={rockyPaths.bedrockPath} fill="rgba(22, 16, 12, 0.94)" />
+            <path
+              d={rockyPaths.ridgePath}
+              fill="none"
+              stroke="url(#mobile-ridge-glow)"
+              strokeWidth="1.5"
+              strokeLinejoin="round"
             />
           </svg>
 
@@ -179,18 +234,14 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
               willChange: reducedMotion ? "auto" : "transform",
             }}
           >
-            <img
-              src={sisyphusSrc}
-              alt=""
-              width={MOBILE_SISYPHUS_SIZE}
-              height={MOBILE_SISYPHUS_SIZE}
-              draggable={false}
-              onError={() => {
-                if (sisyphusSrc !== SISYPHUS_PNG) {
-                  setSisyphusSrc(SISYPHUS_PNG);
-                }
-              }}
-              className="h-full w-full object-contain"
+            <SisyphusArticulatedRig
+              src={SISYPHUS_WEBP}
+              fallbackSrc={SISYPHUS_PNG}
+              sizePx={MOBILE_SISYPHUS_SIZE}
+              distancePx={travelX}
+              velocityPxPerSec={velocity}
+              reducedMotion={reducedMotion}
+              strideCyclePx={28}
             />
           </div>
 

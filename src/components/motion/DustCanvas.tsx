@@ -6,6 +6,7 @@ import {
   clamp,
   clampDpr,
   computeDesktopSlopeGeometry,
+  computeRockyBumpPx,
 } from "./scrollMath";
 
 export interface DustCanvasProps {
@@ -140,7 +141,8 @@ export function DustCanvas({
       const dist = clamp(progressRef.current, 0, 1) * slopeLengthPx;
 
       const contactX = startX + dist * Math.cos(DESKTOP_SLOPE_RAD);
-      const contactY = startY - dist * Math.sin(DESKTOP_SLOPE_RAD);
+      const contactY =
+        startY - dist * Math.sin(DESKTOP_SLOPE_RAD) + computeRockyBumpPx(contactX, 1);
 
       const speedFactor = clamp(speedAbs / 900, 0.25, 1.45);
       const isPebble = Math.random() < 0.24;

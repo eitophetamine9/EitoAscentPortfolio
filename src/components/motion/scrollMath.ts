@@ -1,10 +1,10 @@
 export type AscentCheckpointId =
   | "ascent-hero"
+  | "identity-epilogue"
   | "dossier-isourceko"
   | "shipped-works"
   | "wip-forge"
-  | "certificates-hall"
-  | "identity-epilogue";
+  | "certificates-hall";
 
 export interface AscentCheckpoint {
   id: AscentCheckpointId;
@@ -15,48 +15,12 @@ export interface AscentCheckpoint {
 }
 
 export const ASCENT_CHECKPOINTS: readonly AscentCheckpoint[] = [
-  {
-    id: "ascent-hero",
-    roman: "I",
-    label: "Ascent",
-    shortLabel: "Ascent",
-    elevationMeters: 0,
-  },
-  {
-    id: "dossier-isourceko",
-    roman: "II",
-    label: "ISourceKo",
-    shortLabel: "ISourceKo",
-    elevationMeters: 260,
-  },
-  {
-    id: "shipped-works",
-    roman: "III",
-    label: "Shipped",
-    shortLabel: "Shipped",
-    elevationMeters: 520,
-  },
-  {
-    id: "wip-forge",
-    roman: "IV",
-    label: "W.I.P",
-    shortLabel: "W.I.P",
-    elevationMeters: 710,
-  },
-  {
-    id: "certificates-hall",
-    roman: "V",
-    label: "Certificates",
-    shortLabel: "Certificates",
-    elevationMeters: 860,
-  },
-  {
-    id: "identity-epilogue",
-    roman: "VI",
-    label: "Chronicle",
-    shortLabel: "Bio",
-    elevationMeters: 1000,
-  },
+  { id: "ascent-hero", roman: "I", label: "Ascent", shortLabel: "Ascent", elevationMeters: 0 },
+  { id: "identity-epilogue", roman: "II", label: "Overview", shortLabel: "Overview", elevationMeters: 180 },
+  { id: "dossier-isourceko", roman: "III", label: "ISourceKo", shortLabel: "ISourceKo", elevationMeters: 420 },
+  { id: "shipped-works", roman: "IV", label: "Shipped", shortLabel: "Shipped", elevationMeters: 640 },
+  { id: "wip-forge", roman: "V", label: "W.I.P", shortLabel: "W.I.P", elevationMeters: 820 },
+  { id: "certificates-hall", roman: "VI", label: "Certificates", shortLabel: "Certs", elevationMeters: 1000 },
 ] as const;
 
 export const MAX_ELEVATION_METERS = 1000;
@@ -141,6 +105,50 @@ export function computeStrideBobPx(progress: number, velocityAbs: number): numbe
   const motionGate = clamp(safeVelocityAbs / 240, 0, 1);
   const wave = 0.5 - 0.5 * Math.cos(safeProgress * Math.PI * 24);
   return wave * 5 * motionGate;
+}
+
+// Deterministic multi-harmonic craggy ridge offset shared by SVG terrain, boulder, Sisyphus, and dust
+export function computeRockyBumpPx(xPx: number, amplitudeScale = 1): number {
+  if (!Number.isFinite(xPx) || !Number.isFinite(amplitudeScale)) {
+    return 0;
+  }
+  const raw =
+    Math.sin(xPx * 0.021) * 5.2 +
+    Math.sin(xPx * 0.053 + 1.3) * 3.1 +
+    Math.cos(xPx * 0.115 + 0.7) * 1.6;
+  return raw * amplitudeScale;
+}
+
+export interface LegStrideState {
+  rearLegDeg: number;
+  rearLiftY: number;
+  frontLegDeg: number;
+  frontLiftY: number;
+  torsoBobY: number;
+}
+
+// Deterministic opposite-phase alternating leg stride driven by distance traveled up the slope
+export function computeLegStride(
+  distancePx: number,
+  strideCyclePx = 76,
+  velocityPxPerSec = 0,
+): LegStrideState {
+  const safeDistance = Number.isFinite(distancePx) ? distancePx : 0;
+  const safeCycle =
+    Number.isFinite(strideCyclePx) && strideCyclePx > 0 ? strideCyclePx : 76;
+  const safeVelocity = Number.isFinite(velocityPxPerSec) ? velocityPxPerSec : 0;
+
+  const speedBoost = 1 + clamp(Math.abs(safeVelocity) / 2800, 0, 0.22);
+  const phase = (safeDistance / safeCycle) * Math.PI * 2;
+  const s = Math.sin(phase);
+
+  return {
+    rearLegDeg: s * 17 * speedBoost,
+    rearLiftY: Math.max(0, s) * -6 * speedBoost,
+    frontLegDeg: -s * 17 * speedBoost,
+    frontLiftY: Math.max(0, -s) * -6 * speedBoost,
+    torsoBobY: Math.abs(s) * -3.5,
+  };
 }
 
 export function clampDpr(dpr: number, cap = 1.5): number {

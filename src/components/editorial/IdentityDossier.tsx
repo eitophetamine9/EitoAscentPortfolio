@@ -1,5 +1,24 @@
-import { ArrowUpRight, Code2, Gamepad2, GraduationCap, Shield } from "lucide-react";
+import {
+  ArrowUpRight,
+  Code2,
+  Gamepad2,
+  GraduationCap,
+  Layout,
+  Server,
+  Shield,
+  Sparkles,
+  Wrench,
+} from "lucide-react";
 import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
+import { SKILL_GROUPS, type SkillGroup } from "@/data/portfolio";
+
+const SKILL_CATEGORY_ICONS: Record<SkillGroup["category"], typeof Code2> = {
+  Languages: Code2,
+  Frontend: Layout,
+  Backend: Server,
+  AI: Sparkles,
+  Tools: Wrench,
+};
 
 const EDUCATION = [
   {
@@ -79,13 +98,13 @@ export function IdentityDossier() {
           <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--parchment-rule-strong)] pb-5">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
-                Plate VI · Archival Chronicle
+                Scroll II · Overview
               </p>
               <h2
                 id="identity-epilogue-heading"
                 className="mt-2 font-display text-2xl font-bold tracking-[0.04em] text-scroll-ink sm:text-3xl lg:text-4xl"
               >
-                Identity &amp; Record
+                Overview
               </h2>
             </div>
 
@@ -196,6 +215,59 @@ export function IdentityDossier() {
                   ))}
                 </ol>
               </div>
+            </div>
+          </div>
+
+          <div className="mt-8 border-t border-[var(--parchment-rule-strong)] pt-7">
+            <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
+              <div>
+                <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-scroll-seal">
+                  Technical Inventory
+                </p>
+                <h3 className="mt-1 font-display text-xl font-bold tracking-[0.04em] text-[#19110A] sm:text-2xl">
+                  Skills &amp; Arsenal
+                </h3>
+              </div>
+              <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-scroll-muted">
+                {SKILL_GROUPS.length} Disciplines
+              </p>
+            </div>
+
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {SKILL_GROUPS.map((group) => {
+                const CategoryIcon = SKILL_CATEGORY_ICONS[group.category];
+                return (
+                  <div
+                    key={group.id}
+                    className="flex flex-col border border-[var(--parchment-rule-strong)] bg-[#d8bd90]/45 p-4 sm:p-5"
+                  >
+                    <div className="flex items-center justify-between gap-2 border-b border-[var(--parchment-rule)] pb-3">
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center border border-[#593514] bg-[#1d140c] text-bronze-bright">
+                          <CategoryIcon className="h-3.5 w-3.5" aria-hidden="true" />
+                        </span>
+                        <h4 className="font-serif text-lg font-bold text-[#19110A]">
+                          {group.category}
+                        </h4>
+                      </div>
+                      <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-scroll-seal">
+                        {group.items.length}
+                      </span>
+                    </div>
+
+                    <ul className="mt-3.5 flex flex-wrap gap-1.5">
+                      {group.items.map((skill) => (
+                        <li
+                          key={skill}
+                          className="border border-[#5c3614]/55 bg-[#e8d4ae]/80 px-2.5 py-1 font-mono text-xs font-medium text-[#19110A]"
+                        >
+                          {skill}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </ParchmentScrollPanel>

@@ -49,7 +49,7 @@ export function ArchivalPicture({
         >
           <ImageOff className="h-5 w-5 text-bronze" aria-hidden="true" />
           <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-bronze-bright">
-            {frameLabel ?? "Archival Plate Unavailable"}
+            {frameLabel ?? "Archival Scroll Unavailable"}
           </span>
           <p className="max-w-xs text-xs leading-relaxed text-sand">{alt}</p>
         </div>

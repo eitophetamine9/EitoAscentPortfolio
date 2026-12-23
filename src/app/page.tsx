@@ -78,39 +78,40 @@ function AscentViewport() {
           <HeroStage onJumpToSection={handleJump} />
 
           <RidgeVistaMarker
-            plate="PLATE II"
-            elevation="260M"
-            title="Flagship Research Dossier"
+            plate="SCROLL II"
+            elevation="180M"
+            title="Overview & Technical Arsenal"
+          />
+          <IdentityDossier />
+
+          <RidgeVistaMarker
+            plate="SCROLL III"
+            elevation="420M"
+            title="Magnum Opus · Research Dossier"
           />
           <ISourceKoFlagship onInspectDossier={handleInspectDossier} />
 
           <RidgeVistaMarker
-            plate="PLATE III"
-            elevation="520M"
+            plate="SCROLL IV"
+            elevation="640M"
             title="Shipped Engineering Systems"
           />
           <ShippedProjectsGrid onInspectDossier={handleInspectDossier} />
 
           <RidgeVistaMarker
-            plate="PLATE IV"
-            elevation="710M"
+            plate="SCROLL V"
+            elevation="820M"
             title="Active Forge · W.I.P"
           />
           <WipForgeSection />
 
           <RidgeVistaMarker
-            plate="PLATE V"
-            elevation="860M"
+            plate="SCROLL VI"
+            elevation="1000M"
             title="Certificates of Participation"
           />
           <CertificatesCheckpoint />
 
-          <RidgeVistaMarker
-            plate="PLATE VI"
-            elevation="1000M"
-            title="Summit Chronicle"
-          />
-          <IdentityDossier />
           <SiteFooter onReturnToBase={triggerEternalReturn} />
           <SummitCrestSentinel />
         </main>

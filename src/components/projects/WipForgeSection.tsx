@@ -13,7 +13,7 @@ export function WipForgeSection() {
         <ParchmentScrollPanel>
           <header className="mb-8 space-y-2.5 border-b border-[var(--parchment-rule-strong)] pb-5">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
-              PLATE IV · ACTIVE FORGE
+              SCROLL V · ACTIVE FORGE
             </p>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2

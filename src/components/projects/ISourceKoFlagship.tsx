@@ -4,9 +4,9 @@ import { useState } from "react";
 import {
   ArrowUpRight,
   BookOpen,
-  Expand,
   Github,
   Layers,
+  ZoomIn,
 } from "lucide-react";
 import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
 import { ISOURCEKO_PROJECT, type ProjectEntry } from "@/data/projects";
@@ -44,7 +44,7 @@ export function ISourceKoFlagship({
         <ParchmentScrollPanel>
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--parchment-rule-strong)] pb-4">
             <div className="inline-flex items-center gap-2 border border-[#593514] bg-[#1d140c] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f2e6ce]">
-              <span>FLAGSHIP DOSSIER · PLATE II</span>
+              <span>MAGNUM OPUS · SCROLL III</span>
             </div>
             <div className="flex items-center gap-2 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-scroll-seal">
               <span
@@ -115,7 +115,6 @@ export function ISourceKoFlagship({
                     <span>
                       FIG. {String(index + 1).padStart(2, "0")} — {shot.label}
                     </span>
-                    <span className="text-bronze-bright">Inspect</span>
                   </div>
 
                   <button
@@ -150,9 +149,11 @@ export function ISourceKoFlagship({
                       </picture>
                     )}
 
-                    <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 border border-bronze/60 bg-obsidian/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-parchment-light">
-                      <Expand className="h-3 w-3" aria-hidden="true" />
-                      <span>Open Plate</span>
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center border border-bronze/60 bg-obsidian/90 text-parchment-light transition-colors group-hover:border-bronze-bright group-hover:text-bronze-bright"
+                    >
+                      <ZoomIn className="h-4 w-4" aria-hidden="true" />
                     </span>
                   </button>
 

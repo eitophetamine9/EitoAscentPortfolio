@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Expand, Github, Layers } from "lucide-react";
+import { ArrowUpRight, Github, Layers, ZoomIn } from "lucide-react";
 import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
 import { SHIPPED_PROJECTS, type ProjectEntry } from "@/data/projects";
 import { ProjectDossierDrawer } from "@/components/projects/ProjectDossierDrawer";
@@ -40,7 +40,7 @@ export function ShippedProjectsGrid({
         <ParchmentScrollPanel>
           <header className="mb-8 space-y-2.5 border-b border-[var(--parchment-rule-strong)] pb-5">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
-              PLATE III · SHIPPED WORKS
+              SCROLL IV · SHIPPED WORKS
             </p>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2
@@ -51,7 +51,7 @@ export function ShippedProjectsGrid({
               </h2>
               <p className="max-w-md text-sm leading-relaxed text-scroll-body sm:text-base">
                 Deployed interactive 3D and full-stack applications open for live
-                inspection, complete with mounted capture plates.
+                inspection, complete with interactive preview scrolls.
               </p>
             </div>
           </header>
@@ -110,9 +110,11 @@ export function ShippedProjectsGrid({
                             />
                           </picture>
                         )}
-                        <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 border border-bronze/60 bg-obsidian/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-parchment-light">
-                          <Expand className="h-3 w-3" aria-hidden="true" />
-                          <span>{project.screenshots.length} Plates</span>
+                        <span
+                          aria-hidden="true"
+                          className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex h-8 w-8 items-center justify-center border border-bronze/60 bg-obsidian/90 text-parchment-light transition-colors group-hover:border-bronze-bright group-hover:text-bronze-bright"
+                        >
+                          <ZoomIn className="h-4 w-4" aria-hidden="true" />
                         </span>
                       </button>
                     </div>

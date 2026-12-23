@@ -20,7 +20,7 @@ export function CertificatesCheckpoint() {
         <ParchmentScrollPanel>
           <header className="mb-8 space-y-2.5 border-b border-[var(--parchment-rule-strong)] pb-5">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
-              PLATE V · CREDENTIALS HALL
+              SCROLL VI · CREDENTIALS HALL
             </p>
             <div className="flex flex-wrap items-end justify-between gap-4">
               <h2
@@ -30,7 +30,7 @@ export function CertificatesCheckpoint() {
                 Certificates of Participation
               </h2>
               <p className="max-w-md text-sm leading-relaxed text-scroll-body sm:text-base">
-                Verified congress participation and technical certification plates
+                Verified congress participation and technical certification scrolls
                 archived locally for full-resolution inspection.
               </p>
             </div>
@@ -95,11 +95,6 @@ export function CertificatesCheckpoint() {
                           />
                         </picture>
                       )}
-
-                      <span className="pointer-events-none absolute right-2.5 bottom-2.5 inline-flex items-center gap-1.5 border border-bronze/60 bg-obsidian/90 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-parchment-light">
-                        <Expand className="h-3 w-3" aria-hidden="true" />
-                        <span>Inspect</span>
-                      </span>
                     </button>
                   </div>
 

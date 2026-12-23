@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "EitoAscentPortfolio | John Erick I. Santizo",
     description:
-      "Flagship ISourceKo research engine dossier, shipped engineering works, and certificates of participation.",
+      "Magnum Opus ISourceKo research engine dossier, shipped engineering works, and certificates of participation.",
     type: "website",
   },
 };

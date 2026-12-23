@@ -316,7 +316,7 @@ export function ProjectDossierDrawer({
                     <span>{activeShot.caption}</span>
                     {screenshots.length > 1 && (
                       <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-bronze-bright">
-                        Plate {activeIndex + 1} / {screenshots.length} · ← / → Keys
+                        Scroll {activeIndex + 1} / {screenshots.length} · ← / → Keys
                       </span>
                     )}
                   </figcaption>

@@ -50,8 +50,8 @@ export const PORTFOLIO_ASSETS: PortfolioAssets = {
     alt: "Weathered sepia boulder cutout with transparent background",
   },
   portrait: {
-    webp: "/portfolio/portrait.webp",
-    fallback: "/portfolio/portrait.png",
+    webp: "/portfolio/portrait-v2.webp",
+    fallback: "/portfolio/portrait-v2.png",
     width: 640,
     height: 640,
     alt: "Portrait of John Erick I. Santizo",

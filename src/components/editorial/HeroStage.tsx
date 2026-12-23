@@ -147,10 +147,10 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
                       </span>
                     ) : (
                       <picture className="block h-full w-full">
-                        <source srcSet="/portfolio/portrait.webp" type="image/webp" />
+                        <source srcSet={PORTFOLIO_ASSETS.portrait.webp} type="image/webp" />
                         <img
-                          src="/portfolio/portrait.png"
-                          alt="Portrait of John Erick I. Santizo"
+                          src={PORTFOLIO_ASSETS.portrait.fallback}
+                          alt={PORTFOLIO_ASSETS.portrait.alt}
                           width={PORTFOLIO_ASSETS.portrait.width}
                           height={PORTFOLIO_ASSETS.portrait.height}
                           loading="eager"

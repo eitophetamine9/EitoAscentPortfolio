@@ -33,9 +33,10 @@
 > Looking for full technical internals, scroll-physics math, audio DSP graphs, security headers, and component contracts? Read **[DOCUMENTATION.md](./DOCUMENTATION.md)**.
 
 ### Signature Experiences
-- **Sisyphus Centerpiece Ascent**: Full-viewport diagonal mountain slope on desktop and a persistent sticky rolling elevation bar on mobile with kicked-up limestone dust particles.
+- **Sisyphus Centerpiece Ascent**: Full-viewport craggy limestone mountainside on desktop and a persistent sticky rocky elevation bar on mobile, featuring dynamically alternating Sisyphus legs and kicked-up limestone dust particles.
 - **Eternal Return at the Summit**: Keep scrolling past the `1,000m` peak to build crest tension—once released, the boulder breaks free and tumbles smoothly all the way back down to `0m`, starting the next ascent cycle.
-- **Aged Parchment Scrolls & Popups**: Every section and screenshot/certificate modal unfurls as a weathered Greek parchment scroll with wooden rollers, foxing grain, and custom sepia scrollbars.
+- **Aged Parchment Scrolls & Popups**: Every section (`Scroll I–VI`) and screenshot/certificate modal unfurls as a weathered Greek parchment scroll with wooden rollers, foxing grain, and custom sepia scrollbars.
+- **Overview & Skills Arsenal**: Dedicated `Scroll II: Overview` section featuring categorized skills across Languages, Frontend, Backend, AI, and Tools alongside academic and shipped milestones.
 - **Optional Sound Effects**: Subtle stone-rolling rumble and crisp parchment scroll foley with mute/unmute and volume controls right in the top bar.
 - **Accessible by Default**: Full keyboard navigation, `>= 44px` mobile touch targets, and automatic static index mode for `prefers-reduced-motion`.
 
@@ -43,13 +44,13 @@
 
 ## Featured Projects
 
-| Plate | Project | Status | Links |
+| Scroll | Project | Status | Links |
 | --- | --- | --- | --- |
-| **II (Flagship)** | **ISourceKo** — Unified collegiate research engine across 12 academic corpora + SarAI study companion | **Live** | [Live App](https://isourceko.onrender.com/) · [GitHub](https://github.com/eitophetamine9/ISourceKo) |
-| **III-A** | **EiCube** — Zero-login 3D speedsolving studio (`2x2`, `3x3`, `4x4`, Pyraminx) | **Shipped** | [Live App](https://eicube.vercel.app) · [GitHub](https://github.com/eitophetamine9/EiCube) |
-| **III-B** | **EiClash** — Clash of Clans upgrade tracker & 3D Base Builder | **Shipped** | [Live App](https://eiclash-web.onrender.com) · [GitHub](https://github.com/eitophetamine9/EiClash) |
-| **IV-A** | **EiSync** — Audio playback & mobile background queue mixer | **W.I.P** | [GitHub](https://github.com/eitophetamine9/EiSync) |
-| **IV-B** | **Eunoia** — D&D-inspired real-time open-exploration roguelike in Rust (WASM) | **W.I.P** | [GitHub](https://github.com/eitophetamine9/Eunoia) |
+| **III (Magnum Opus)** | **ISourceKo** — Unified collegiate research engine across 12 academic corpora + SarAI study companion | **Live** | [Live App](https://isourceko.onrender.com/) · [GitHub](https://github.com/eitophetamine9/ISourceKo) |
+| **IV-A** | **EiCube** — Zero-login 3D speedsolving studio (`2x2`, `3x3`, `4x4`, Pyraminx) | **Shipped** | [Live App](https://eicube.vercel.app) · [GitHub](https://github.com/eitophetamine9/EiCube) |
+| **IV-B** | **EiClash** — Clash of Clans upgrade tracker & 3D Base Builder | **Shipped** | [Live App](https://eiclash-web.onrender.com) · [GitHub](https://github.com/eitophetamine9/EiClash) |
+| **V-A** | **EiSync** — Audio playback & mobile background queue mixer | **W.I.P** | [GitHub](https://github.com/eitophetamine9/EiSync) |
+| **V-B** | **Eunoia** — D&D-inspired real-time open-exploration roguelike in Rust (WASM) | **W.I.P** | [GitHub](https://github.com/eitophetamine9/Eunoia) |
 
 ---
 

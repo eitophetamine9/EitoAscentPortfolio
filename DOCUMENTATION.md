@@ -51,8 +51,8 @@ EitoAscentPortfolio/
 │   ├── data/
 │   │   ├── assets.ts                       # Strictly typed asset manifest with Sharp-verified dimensions
 │   │   ├── certificates.ts                 # Verified certificate entries (exact StreamlitPortfolio metadata)
-│   │   ├── portfolio.ts                    # Identity & 6-checkpoint ascent ledger
-│   │   └── projects.ts                     # Flagship ISourceKo, Shipped (EiCube, EiClash) & W.I.P data
+│   │   ├── portfolio.ts                    # Identity, Contact channels, Skills arsenal & 6-checkpoint ledger
+│   │   └── projects.ts                     # Magnum Opus ISourceKo, Shipped (EiCube, EiClash) & W.I.P data
 │   └── components/
 │       ├── a11y/
 │       │   ├── ReducedMotionIndex.tsx      # Static 6-checkpoint archival jump bar (reduced motion / keyboard)
@@ -60,27 +60,28 @@ EitoAscentPortfolio/
 │       │   └── usePrefersReducedMotion.ts  # Reactive prefers-reduced-motion media query hook
 │       ├── certificates/
 │       │   ├── CertificateLightbox.tsx     # Centered aged scroll popup for full-resolution certificates
-│       │   └── CertificatesCheckpoint.tsx  # Plate V Certificates of Participation grid
+│       │   └── CertificatesCheckpoint.tsx  # Scroll VI Certificates of Participation grid
 │       ├── editorial/
-│       │   ├── ArchivalPicture.tsx         # WebP <picture> with PNG & error fallback plate
-│       │   ├── HeroStage.tsx               # Plate I right-hand Hero scroll, background title & mobile diorama
-│       │   ├── IdentityDossier.tsx         # Plate VI Identity, Focused Paths, Education & Milestones
+│       │   ├── ArchivalPicture.tsx         # WebP <picture> with PNG & error fallback scroll mount
+│       │   ├── HeroStage.tsx               # Scroll I right-hand Hero scroll, contact links & mobile diorama
+│       │   ├── IdentityDossier.tsx         # Scroll II Overview: Skills Arsenal, Focused Paths & Milestones
 │       │   ├── ParchmentScrollPanel.tsx    # Aged Greek parchment scroll + wood rollers + deckled edges
 │       │   └── SiteFooter.tsx              # Footer colophon, external links & Return to Base trigger
 │       ├── motion/
-│       │   ├── DustCanvas.tsx              # DPR-capped (<= 1.5) Canvas2D zero-GC particle pool
+│       │   ├── DustCanvas.tsx              # DPR-capped (<= 1.5) Canvas2D zero-GC particle pool on rocky slope
 │       │   ├── RollingAudioControl.tsx     # Shared mute/unmute & volume HUD (desktop + mobile)
 │       │   ├── RollingAudioEngine.ts       # Web Audio API stone rumble + crisp parchment foley singleton
-│       │   ├── SisyphusDesktopSlope.tsx    # Full-viewport 100svh diagonal slope & top telemetry bar
-│       │   ├── SisyphusMobileTrack.tsx     # Persistent mobile Sisyphus strip + burger-toggled I–VI nav
+│       │   ├── SisyphusArticulatedRig.tsx  # 3-layer GPU hip-articulated alternating-leg Sisyphus cutout
+│       │   ├── SisyphusDesktopSlope.tsx    # Full-viewport 100svh craggy rocky mountainside & top HUD
+│       │   ├── SisyphusMobileTrack.tsx     # Persistent mobile rocky Sisyphus strip + burger-toggled I–VI nav
 │       │   ├── SmoothScrollProvider.tsx    # Lenis + GSAP ScrollTrigger + Eternal Return state machine
 │       │   ├── SummitCrestSentinel.tsx     # 1000m summit crest tension meter & release control
-│       │   └── scrollMath.ts               # Pure deterministic kinematics & viewport slope geometry
+│       │   └── scrollMath.ts               # Pure kinematics, rocky terrain heightfield & leg stride math
 │       └── projects/
-│           ├── ISourceKoFlagship.tsx       # Plate II monumental flagship ISourceKo scroll dossier
-│           ├── ProjectDossierDrawer.tsx    # Centered aged scroll popup with tabbed plates & zoom
-│           ├── ShippedProjectsGrid.tsx     # Plate III EiCube & EiClash interactive cards
-│           └── WipForgeSection.tsx         # Plate IV EiSync & Eunoia W.I.P editorial cards
+│           ├── ISourceKoFlagship.tsx       # Scroll III monumental Magnum Opus ISourceKo scroll dossier
+│           ├── ProjectDossierDrawer.tsx    # Centered aged scroll popup with tabbed scrolls & zoom
+│           ├── ShippedProjectsGrid.tsx     # Scroll IV EiCube & EiClash interactive cards
+│           └── WipForgeSection.tsx         # Scroll V EiSync & Eunoia W.I.P editorial cards
 ├── next.config.ts                          # Static export config (output: "export", unoptimized images)
 ├── render.yaml                             # Render Static Site Blueprint + security headers
 ├── eslint.config.mjs                       # ESLint 9 flat config (Next core-web-vitals + TypeScript)
@@ -97,10 +98,14 @@ EitoAscentPortfolio/
 
 All scroll physics live in [`src/components/motion/scrollMath.ts`](./src/components/motion/scrollMath.ts) and [`src/components/motion/SmoothScrollProvider.tsx`](./src/components/motion/SmoothScrollProvider.tsx).
 
-### 3.1 Pure Deterministic Kinematics (`scrollMath.ts`)
+### 3.1 Pure Deterministic Kinematics, Rocky Terrain & Leg Articulation (`scrollMath.ts` + `SisyphusArticulatedRig.tsx`)
 - **No-Slip Boulder Rotation**:
   $$\theta_{\text{deg}} = \frac{s}{\max(r, 1)} \cdot \frac{180}{\pi}$$
-  Computed by `computeBoulderRotationDeg(distancePx, radiusPx)` so the boulder rotates strictly in proportion to arc length traveled along the `20°` (`DESKTOP_SLOPE_RAD`) carved incline.
+  Computed by `computeBoulderRotationDeg(distancePx, radiusPx)` so the boulder rotates strictly in proportion to arc length traveled along the `20°` (`DESKTOP_SLOPE_RAD`) rocky mountainside.
+- **Deterministic Rocky Mountain Heightfield (`computeRockyBumpPx`)**:
+  - Multi-harmonic craggy stone offset shared across the SVG limestone ridge strata (`SisyphusDesktopSlope` & `SisyphusMobileTrack`), the boulder/Sisyphus ground alignment, `I–VI` ridge markers, and `DustCanvas` pebble emitters.
+- **Alternating Leg Stride (`computeLegStride` & `SisyphusArticulatedRig`)**:
+  - Separates `sisyphus-cutout.webp` into 3 GPU-composited clipped layers (rear leg, front leg, upper torso/tunic masking hip pivots) so legs alternate in opposite phase with stride travel while the torso settles cleanly into each step.
 - **Velocity-Coupled Lean & Stride**:
   - `computeSisyphusLeanDeg(velocityPxPerSec)` clamps forward/backward effort lean to `[-6°, +9°]`.
   - `computeStrideBobPx(progress, velocityAbs)` gates a sinusoidal `0–5px` stride lift by active scroll velocity (`0px` when stationary).
@@ -194,7 +199,7 @@ Defined in [`src/styles/sepia-tokens.css`](./src/styles/sepia-tokens.css), [`src
 - `Content-Security-Policy`: `default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests`
 - `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy: camera=(), microphone=(), geolocation=(), interest-cohort=()`
 - `/portfolio/*` served with `Cache-Control: public, max-age=31536000, immutable`
-- Every external `target="_blank"` link enforces `rel="noopener noreferrer"`; zero personal emails or secrets exist in client bundles.
+- Every external `target="_blank"` link enforces `rel="noopener noreferrer"`; contact links mirror only the public profile channels published on `eitophetamine9/eitophetamine9`.
 
 ### Accessibility Invariants
 - Semantic landmarks (`<header>`, `<nav>`, `<main>`, `<aside>`, `<footer>`) + keyboard `Skip to main content` link (`min-h-11` on focus).

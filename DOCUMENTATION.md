@@ -31,7 +31,7 @@ EitoAscentPortfolio/
 │       ├── boulder-sepia.{webp,png}        # Transparent rotating limestone boulder (900×900 WebP)
 │       ├── sisyphus-cutout.{webp,png}      # Transparent pushing Sisyphus silhouette (900×900 WebP)
 │       ├── sisyphus-hero.{webp,png}        # Classical copperplate engraving backdrop (1344×756 WebP)
-│       ├── portrait.{webp,png}             # Developer portrait (450×800 WebP + PNG fallback)
+│       ├── portrait.{webp,png}             # Developer portrait (640×640 circular-framed WebP + PNG fallback)
 │       ├── certificates/
 │       │   └── cert{1..4}.{webp,png}       # Vendored certificates from eitophetamine9/StreamlitPortfolio
 │       └── projects/

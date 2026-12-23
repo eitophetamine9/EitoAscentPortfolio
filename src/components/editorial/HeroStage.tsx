@@ -156,7 +156,7 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
                           loading="eager"
                           decoding="sync"
                           onError={() => setPortraitFailed(true)}
-                          className="h-full w-full object-cover object-[50%_22%] scale-100"
+                          className="h-full w-full object-cover object-center"
                         />
                       </picture>
                     )}

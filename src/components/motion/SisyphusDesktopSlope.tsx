@@ -231,11 +231,23 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
   } = useSmoothScroll();
 
   const stageRef = useRef<HTMLDivElement | null>(null);
+  const [isDesktop, setIsDesktop] = useState(false);
   const [stageSize, setStageSize] = useState({ width: 1440, height: 900 });
   const [boulderSrc, setBoulderSrc] = useState(BOULDER_WEBP);
   const [engravingFailed, setEngravingFailed] = useState(false);
 
   useEffect(() => {
+    const mq = window.matchMedia("(min-width: 1024px)");
+    const sync = () => setIsDesktop(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!isDesktop) {
+      return;
+    }
     const el = stageRef.current;
     if (!el) {
       return;
@@ -261,7 +273,7 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [isDesktop]);
 
   const altitudeMeters = computeElevationMeters(progress, MAX_ELEVATION_METERS);
   const formattedAltitude = String(altitudeMeters).padStart(4, "0");
@@ -279,9 +291,13 @@ export function SisyphusDesktopSlope({ className }: SisyphusDesktopSlopeProps) {
   } = computeDesktopSlopeGeometry(width, height);
 
   const terrain = useMemo(
-    () => buildRockyMountainPaths(width, height, startX, startY),
-    [width, height, startX, startY],
+    () => (isDesktop ? buildRockyMountainPaths(width, height, startX, startY) : null),
+    [isDesktop, width, height, startX, startY],
   );
+
+  if (!isDesktop || !terrain) {
+    return null;
+  }
 
   const clampedProgress = clamp(progress, 0, 1);
   const distancePx = clampedProgress * slopeLengthPx;

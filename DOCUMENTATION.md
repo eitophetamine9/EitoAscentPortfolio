@@ -145,24 +145,21 @@ export type AscentPhase = "climbing" | "cresting" | "tumbling";
 
 ---
 
-## 5. Procedural Web Audio Foley Engine (`RollingAudioEngine.ts`)
+## 5. Procedural Web Audio Foley & Sisyphus BGM Engine (`RollingAudioEngine.ts`)
 
-100% synthesized client-side via Web Audio API — **zero external `.mp3`/`.wav` assets**, zero network latency, and fully compliant with `Content-Security-Policy: default-src 'self'`.
+100% synthesized client-side via Web Audio API — **zero external `.mp3`/`.wav` assets**, zero copyright restrictions, zero network latency, and fully compliant with `Content-Security-Policy: default-src 'self'`.
 
 ```text
-[Stone Buffer (Brown-Pink Noise, 2s loop)]
-   ├──► Lowpass Filter (130–390 Hz)  ──► rumbleGain ──┐
-   ├──► Bandpass Filter (520–1060 Hz) ──► gritGain  ──┼──► masterGain ──► AudioContext.destination
-   └──► Velocity-gated Pebble Bursts (1.1–2.5 kHz)  ──┤
-                                                      │
-[Paper Buffer (Differentiated Crisp Noise, 1s)]       │
-   ├──► playParchmentUnfurl()  (1.95 → 4.4 kHz sweep + 420 Hz wood tap) ──┤
-   ├──► playParchmentClose()   (3.9 → 1.6 kHz reverse sweep)           ──┤
-   └──► playParchmentRustle()  (2.8–3.4 kHz 85 ms page flick)          ──┘
+[Sisyphus BGM — Original D Dorian/Phrygian Greek Theme]
+   ├──► Marble Fifth Drone (D2 + A2 + LFO lowpass, lifts with altitude) ──┐
+   └──► Plucked Greek Kithara / Lyre Arpeggio + Canyon Echo Delay ────────┴──► bgmMasterGain ──┐
+                                                                                                ├──► AudioContext.destination
+[Stone & Parchment SFX]                                                                         │
+   ├──► Lowpass Rumble (140–410 Hz) + Bandpass Grit + Pebble Bursts ──────┐                     │
+   └──► Parchment Unfurl / Close / Rustle (auto-disconnected onended) ────┴──► sfxMasterGain ───┘
 ```
 
-- Shared singleton (`getSharedAudioEngine()`) synchronized across desktop and mobile `RollingAudioControl` components via pub/sub (`subscribeAudioState`).
-- Starts muted (`muted = true`) to honor browser autoplay policy; persists user volume (`0–100%`) in `localStorage` (`eito-ascent-sfx-volume`); automatically mutes under `prefers-reduced-motion`.
+- Driven once centrally inside `SmoothScrollProvider` (preventing duplicate velocity calls), auto-pauses on `document.visibilitychange`, and exposes an outside-click & Escape-dismissible **Audio Mixer Dropdown** (`RollingAudioControl`) with independent BGM and SFX toggles/sliders persisted in `localStorage`.
 
 ---
 

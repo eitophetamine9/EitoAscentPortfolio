@@ -88,7 +88,9 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
     scrollToCheckpoint,
   } = useSmoothScroll();
 
+  const [isMobile, setIsMobile] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [audioMenuOpen, setAudioMenuOpen] = useState(false);
   const trackRef = useRef<HTMLDivElement | null>(null);
   const pillRailRef = useRef<HTMLDivElement | null>(null);
   const pillButtonsRef = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -97,6 +99,17 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
   const [boulderSrc, setBoulderSrc] = useState(BOULDER_WEBP);
 
   useEffect(() => {
+    const mq = window.matchMedia("(max-width: 1023px)");
+    const sync = () => setIsMobile(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
+  }, []);
+
+  useEffect(() => {
+    if (!isMobile) {
+      return;
+    }
     const el = trackRef.current;
     if (!el) {
       return;
@@ -119,7 +132,7 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
     return () => {
       observer.disconnect();
     };
-  }, []);
+  }, [isMobile]);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -174,6 +187,7 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
     setMenuOpen((prev) => {
       const next = !prev;
       if (next) {
+        setAudioMenuOpen(false);
         playParchmentUnfurl();
       } else {
         playParchmentClose();
@@ -182,13 +196,17 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
     });
   };
 
+  if (!isMobile) {
+    return null;
+  }
+
   return (
     <header
       id="mobile-ascent-header"
       aria-label="Mobile ascent tracker"
       className={[
         "lg:hidden sticky top-0 z-40 w-full touch-pan-y",
-        "bg-obsidian/95 backdrop-blur-md border-b border-[var(--sepia-rule-strong)] shadow-xl",
+        "bg-obsidian/96 border-b border-[var(--sepia-rule-strong)] shadow-xl",
         className ?? "",
       ].join(" ")}
     >
@@ -279,14 +297,28 @@ export function SisyphusMobileTrack({ className }: SisyphusMobileTrackProps) {
             <span className="text-bronze mr-0.5">{activeMeta.roman}</span>
             {altitudeMeters}m
           </span>
-          <RollingAudioControl compact />
+          <RollingAudioControl
+            compact
+            forceClosed={menuOpen}
+            onOpenChange={(open) => {
+              setAudioMenuOpen(open);
+              if (open) {
+                setMenuOpen(false);
+              }
+            }}
+          />
           <button
             type="button"
             onClick={toggleMenu}
             aria-expanded={menuOpen}
             aria-controls="mobile-checkpoint-nav"
             aria-label={menuOpen ? "Hide section navigation" : "Show section navigation"}
-            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-bronze/55 bg-umber/85 text-parchment-light hover:border-bronze-bright cursor-pointer"
+            className={[
+              "inline-flex min-h-11 min-w-11 items-center justify-center border text-parchment-light hover:border-bronze-bright cursor-pointer",
+              audioMenuOpen
+                ? "border-[var(--sepia-rule)] bg-umber/75"
+                : "border-bronze/55 bg-umber/85",
+            ].join(" ")}
           >
             {menuOpen ? (
               <X className="h-5 w-5 text-bronze-bright" aria-hidden="true" />

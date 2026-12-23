@@ -1,4 +1,4 @@
-import { useId, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 export interface ParchmentScrollPanelProps {
   children: ReactNode;
@@ -126,8 +126,6 @@ export function ParchmentScrollPanel({
   compact = false,
   sealLabel,
 }: ParchmentScrollPanelProps) {
-  const noiseId = useId().replace(/:/g, "");
-
   return (
     <div className={["relative w-full", className].join(" ")}>
       <ScrollRollerBar position="top" compact={compact} />
@@ -144,22 +142,11 @@ export function ParchmentScrollPanel({
         <WeatheredDeckledEdge side="left" />
         <WeatheredDeckledEdge side="right" />
 
-        {/* Procedural aged paper fiber grain + hairline manuscript cracks */}
-        <svg
+        {/* Pre-tiled aged paper fiber grain (GPU-cached CSS tile, zero per-frame SVG filter cost on mobile) */}
+        <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.22] mix-blend-multiply"
-        >
-          <filter id={`grain-${noiseId}`}>
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.78"
-              numOctaves="4"
-              stitchTiles="stitch"
-            />
-            <feColorMatrix type="saturate" values="0.25" />
-          </filter>
-          <rect width="100%" height="100%" filter={`url(#grain-${noiseId})`} />
-        </svg>
+          className="parchment-grain pointer-events-none absolute inset-0"
+        />
 
         <svg
           aria-hidden="true"

@@ -1,10 +1,10 @@
 export type PortfolioCheckpointId =
   | "ascent-hero"
+  | "identity-epilogue"
   | "dossier-isourceko"
   | "shipped-works"
   | "wip-forge"
-  | "certificates-hall"
-  | "identity-epilogue";
+  | "certificates-hall";
 
 export interface PortfolioCheckpoint {
   readonly id: PortfolioCheckpointId;
@@ -23,6 +23,20 @@ export interface PortfolioIdentity {
   readonly githubUrl: string;
 }
 
+export interface ContactLink {
+  readonly id: string;
+  readonly label: string;
+  readonly handle: string;
+  readonly href: string;
+  readonly external: boolean;
+}
+
+export interface SkillGroup {
+  readonly id: string;
+  readonly category: "Languages" | "Frontend" | "Backend" | "AI" | "Tools";
+  readonly items: readonly string[];
+}
+
 export const PORTFOLIO_IDENTITY: PortfolioIdentity = {
   name: "John Erick I. Santizo",
   handle: "@eitophetamine9",
@@ -36,6 +50,120 @@ export const PORTFOLIO_IDENTITY: PortfolioIdentity = {
   githubUrl: "https://github.com/eitophetamine9",
 } as const;
 
+export const CONTACT_LINKS: readonly ContactLink[] = [
+  {
+    id: "gmail",
+    label: "Gmail",
+    handle: "santizoje0@gmail.com",
+    href: "mailto:santizoje0@gmail.com",
+    external: false,
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    handle: "@eitophetamine_",
+    href: "https://www.instagram.com/eitophetamine_/",
+    external: true,
+  },
+  {
+    id: "facebook",
+    label: "Facebook",
+    handle: "eitophetamine",
+    href: "https://www.facebook.com/eitophetamine/",
+    external: true,
+  },
+  {
+    id: "discord",
+    label: "Discord",
+    handle: "Discord",
+    href: "https://discord.com/users/295098808398905346",
+    external: true,
+  },
+  {
+    id: "youtube",
+    label: "YouTube",
+    handle: "@e1to.",
+    href: "https://www.youtube.com/@e1to.",
+    external: true,
+  },
+  {
+    id: "itch",
+    label: "itch.io",
+    handle: "eitophetamine",
+    href: "https://eitophetamine.itch.io/",
+    external: true,
+  },
+] as const;
+
+export const SKILL_GROUPS: readonly SkillGroup[] = [
+  {
+    id: "languages",
+    category: "Languages",
+    items: [
+      "C",
+      "C++",
+      "C#",
+      "Java",
+      "Python",
+      "TypeScript",
+      "JavaScript",
+      "Rust",
+      "SQL",
+      "HTML5",
+      "CSS3",
+    ],
+  },
+  {
+    id: "frontend",
+    category: "Frontend",
+    items: [
+      "Next.js",
+      "React 19",
+      "Tailwind CSS",
+      "Blazor",
+      "Three.js",
+      "Vite",
+      "GSAP",
+    ],
+  },
+  {
+    id: "backend",
+    category: "Backend",
+    items: [
+      ".NET 10",
+      "Django",
+      "Node.js",
+      "Fastify",
+      "EF Core",
+      "PostgreSQL (Neon)",
+      "SQLite",
+    ],
+  },
+  {
+    id: "ai",
+    category: "AI",
+    items: [
+      "Claude",
+      "Google Antigravity",
+      "Jupyter",
+      "Gemini API",
+      "SarAI / RAG",
+    ],
+  },
+  {
+    id: "tools",
+    category: "Tools",
+    items: [
+      "Git & GitHub",
+      "Android Studio",
+      "Cloudflare Workers",
+      "Render",
+      "Docker",
+      "Vitest",
+    ],
+  },
+] as const;
+
 export const PORTFOLIO_CHECKPOINTS: readonly PortfolioCheckpoint[] = [
   {
     id: "ascent-hero",
@@ -43,46 +171,46 @@ export const PORTFOLIO_CHECKPOINTS: readonly PortfolioCheckpoint[] = [
     label: "Ascent",
     shortLabel: "Ascent",
     elevationMeters: 0,
-    summary: "Opening engraving and engineer overview",
+    summary: "Opening engraving and engineer ascent",
+  },
+  {
+    id: "identity-epilogue",
+    roman: "II",
+    label: "Overview",
+    shortLabel: "Overview",
+    elevationMeters: 180,
+    summary: "Education, engineering stack, milestones, and contacts",
   },
   {
     id: "dossier-isourceko",
-    roman: "II",
+    roman: "III",
     label: "ISourceKo",
     shortLabel: "ISourceKo",
-    elevationMeters: 260,
-    summary: "Flagship unified collegiate research engine dossier",
+    elevationMeters: 420,
+    summary: "Magnum Opus unified collegiate research engine dossier",
   },
   {
     id: "shipped-works",
-    roman: "III",
+    roman: "IV",
     label: "Shipped",
     shortLabel: "Shipped",
-    elevationMeters: 520,
+    elevationMeters: 640,
     summary: "Live shipped web and 3D applications",
   },
   {
     id: "wip-forge",
-    roman: "IV",
+    roman: "V",
     label: "W.I.P",
     shortLabel: "W.I.P",
-    elevationMeters: 710,
+    elevationMeters: 820,
     summary: "Active engineering works in development",
   },
   {
     id: "certificates-hall",
-    roman: "V",
-    label: "Certificates",
-    shortLabel: "Certificates",
-    elevationMeters: 860,
-    summary: "Verified participation and certification archive",
-  },
-  {
-    id: "identity-epilogue",
     roman: "VI",
-    label: "Chronicle",
-    shortLabel: "Chronicle",
+    label: "Certificates",
+    shortLabel: "Certs",
     elevationMeters: 1000,
-    summary: "Education, milestones, and GitHub dossier",
+    summary: "Verified participation and certification archive",
   },
 ] as const;

@@ -38,7 +38,7 @@ export const ISOURCEKO_PROJECT: ProjectEntry = {
   name: "ISourceKo",
   tier: "flagship",
   status: "Live",
-  plateCode: "PLATE II",
+  plateCode: "SCROLL III",
   tagline: "Unified Collegiate Research Engine & Source-Grounded Study Exchange",
   summary:
     "Consolidated multi-corpus academic research engine allowing university students to query 12 live academic providers (OpenAlex, arXiv, PubMed, Semantic Scholar, Crossref, ScienceDirect, DOAJ, Europe PMC, ERIC, HAL, YouTube Lectures, and Peer Notes) in one place, paired with the prompt-injection-guarded SarAI study companion and a SQLite-persisted Peer Exchange Archive.",
@@ -67,7 +67,7 @@ export const ISOURCEKO_PROJECT: ProjectEntry = {
       index: "03",
       title: "SQLite Peer Exchange",
       detail:
-        "Persisted collegiate notes archive powered by EF Core 10 and SQLite with zoomable plate inspection and device-guarded upvotes.",
+        "Persisted collegiate notes archive powered by EF Core 10 and SQLite with zoomable capture inspection and device-guarded upvotes.",
     },
     {
       index: "04",
@@ -113,7 +113,7 @@ export const SHIPPED_PROJECTS: readonly ProjectEntry[] = [
     name: "EiCube",
     tier: "shipped",
     status: "Shipped",
-    plateCode: "PLATE III-A",
+    plateCode: "SCROLL IV-A",
     tagline: "Zero-Login 3D Speedsolving Studio",
     summary:
       "Interactive 3D twisty puzzle trainer and algorithm simulator for 2x2, 3x3, 4x4, and Pyraminx with unconstrained full-sphere quaternion camera inspection, camera-relative move resolution, WCA timer with Ao5/Ao12/Ao50, and 3D solve replay theater.",
@@ -151,7 +151,7 @@ export const SHIPPED_PROJECTS: readonly ProjectEntry[] = [
     name: "EiClash",
     tier: "shipped",
     status: "Shipped",
-    plateCode: "PLATE III-B",
+    plateCode: "SCROLL IV-B",
     tagline: "Clash of Clans Upgrade Tracker & 3D Base Builder",
     summary:
       "Full-stack Clash of Clans companion tracking Home Village (TH1–19) and Builder Base (BH1–10) upgrades with live builder timers, Gold Pass/Helper Hut projections, Army Composer copy links, 3D Base Builder Studio with attack replays, and VillagEirAI.",
@@ -200,7 +200,7 @@ export const WIP_PROJECTS: readonly ProjectEntry[] = [
     name: "EiSync",
     tier: "wip",
     status: "W.I.P",
-    plateCode: "PLATE IV-A",
+    plateCode: "SCROLL V-A",
     tagline: "Audio Playback & Mobile Background Queue Mixer",
     summary:
       "Cross-platform mood, energy, and BPM queue workstation unifying YouTube and Spotify into a single deterministic playback arc with crate management, synced lyrics, hot cues, and mobile background queue workflows.",
@@ -224,7 +224,7 @@ export const WIP_PROJECTS: readonly ProjectEntry[] = [
     name: "Eunoia",
     tier: "wip",
     status: "W.I.P",
-    plateCode: "PLATE IV-B",
+    plateCode: "SCROLL V-B",
     tagline: "D&D-Inspired Real-Time Open-Exploration Roguelike",
     summary:
       "Slower-paced real-time open-exploration roguelike forged in Rust (WebAssembly) and Tailwind CSS—pairing deterministic stamina/combat mechanics with targeted D&D dice triggers (d20, d12, d8, d6), 5 local campaign slots, and a 4-boss pantheon.",

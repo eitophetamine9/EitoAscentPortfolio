@@ -40,11 +40,11 @@ export const CERTIFICATES: readonly CertificateEntry[] = [
     plateCode: "CERT. 03",
     title: "Java Certification",
     issuer: "CodeChum",
-    year: "2025",
+    year: "2026",
     category: "Award",
     webpSrc: "/portfolio/certificates/cert2.webp",
     fallbackSrc: "/portfolio/certificates/cert2.png",
-    alt: "Java Certification award issued by CodeChum in 2025",
+    alt: "Java Certification award issued by CodeChum in 2026",
   },
   {
     id: "cert-c-2025",

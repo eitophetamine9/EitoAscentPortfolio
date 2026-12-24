@@ -607,6 +607,9 @@ export function SmoothScrollProvider({ children }: SmoothScrollProviderProps) {
       refreshOffsets();
       const y = window.scrollY;
       commitState(getDocumentScrollProgress(y), 0, y);
+      if (!reducedMotionRef.current) {
+        getSharedAudioEngine().initAutoUnlock();
+      }
     });
 
     return () => {

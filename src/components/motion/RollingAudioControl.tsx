@@ -24,9 +24,9 @@ export function RollingAudioControl({
   forceClosed = false,
 }: RollingAudioControlProps) {
   const { reducedMotion } = useSmoothScroll();
-  const [sfxMuted, setSfxMuted] = useState(true);
+  const [sfxMuted, setSfxMuted] = useState(false);
   const [sfxVolume, setSfxVolume] = useState(0.5);
-  const [bgmMuted, setBgmMuted] = useState(true);
+  const [bgmMuted, setBgmMuted] = useState(false);
   const [bgmVolume, setBgmVolume] = useState(0.35);
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
@@ -73,8 +73,11 @@ export function RollingAudioControl({
     };
 
     syncFromEngine();
+    if (!reducedMotion) {
+      engine.initAutoUnlock();
+    }
     return subscribeAudioState(syncFromEngine);
-  }, []);
+  }, [reducedMotion]);
 
   useEffect(() => {
     if (!reducedMotion) {

@@ -146,6 +146,7 @@ export function ProjectDossierDrawer({
       >
         <ParchmentScrollPanel
           compact
+          collapsible={false}
           bodyClassName="flex max-h-[84svh] flex-col !p-0"
         >
           <header className="flex shrink-0 items-start justify-between gap-4 border-b border-[var(--parchment-rule-strong)] px-5 py-4 sm:px-7">

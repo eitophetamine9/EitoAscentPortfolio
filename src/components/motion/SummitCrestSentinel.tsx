@@ -19,6 +19,7 @@ export function SummitCrestSentinel() {
       <div className="mx-auto max-w-3xl">
         <ParchmentScrollPanel
           compact
+          collapsible={false}
           sealLabel={`SUMMIT CREST · 1000M · ASCENT ${cycleCount}`}
         >
           <div className="text-center space-y-4">

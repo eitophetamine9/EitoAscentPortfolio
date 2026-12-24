@@ -121,7 +121,10 @@ export function HeroStage({ onJumpToSection: _onJumpToSection }: HeroStageProps)
         </div>
 
         <div className="w-full lg:ml-auto lg:max-w-[46rem]">
-          <ParchmentScrollPanel bodyClassName="lg:min-h-[37rem] xl:min-h-[40rem] lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-12">
+          <ParchmentScrollPanel
+            scrollTitle="Scroll I · The Ascent"
+            bodyClassName="lg:min-h-[37rem] xl:min-h-[40rem] lg:flex lg:flex-col lg:justify-between lg:px-12 lg:py-12"
+          >
             <div>
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--parchment-rule-strong)] pb-4 mb-6">
                 <div className="inline-flex items-center gap-2 border border-[#5c3614]/65 bg-[#cba66d]/65 px-3 py-1">

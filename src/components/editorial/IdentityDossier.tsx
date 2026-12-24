@@ -87,7 +87,7 @@ export function IdentityDossier() {
       className="px-3 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
     >
       <div className="mx-auto max-w-5xl">
-        <ParchmentScrollPanel>
+        <ParchmentScrollPanel scrollTitle="Scroll II · Overview">
           <header className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between border-b border-[var(--parchment-rule-strong)] pb-5">
             <div>
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">

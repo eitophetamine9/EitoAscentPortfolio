@@ -41,7 +41,7 @@ export function ISourceKoFlagship({
       className="scroll-mt-20 px-3 py-10 sm:px-6 sm:py-14 lg:px-10 lg:py-16"
     >
       <div className="mx-auto max-w-5xl">
-        <ParchmentScrollPanel>
+        <ParchmentScrollPanel scrollTitle="Scroll III · Magnum Opus — ISourceKo">
           <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--parchment-rule-strong)] pb-4">
             <div className="inline-flex items-center gap-2 border border-[#593514] bg-[#1d140c] px-3 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.22em] text-[#f2e6ce]">
               <span>MAGNUM OPUS · SCROLL III</span>

@@ -106,11 +106,8 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       "Java",
       "Python",
       "TypeScript",
-      "JavaScript",
       "Rust",
-      "SQL",
-      "HTML5",
-      "CSS3",
+      "JavaScript",
     ],
   },
   {
@@ -120,10 +117,9 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
       "Next.js",
       "React 19",
       "Tailwind CSS",
-      "Blazor",
       "Three.js",
-      "Vite",
-      "GSAP",
+      "HTML5",
+      "CSS3",
     ],
   },
   {
@@ -132,36 +128,46 @@ export const SKILL_GROUPS: readonly SkillGroup[] = [
     items: [
       ".NET 10",
       "Django",
-      "Node.js",
       "Fastify",
-      "EF Core",
-      "PostgreSQL (Neon)",
-      "SQLite",
+      "Node.js",
+      "Neon PostgreSQL",
+      "Cloudflare Workers",
     ],
   },
   {
     id: "ai",
     category: "AI",
     items: [
-      "Claude",
       "Google Antigravity",
+      "Claude",
       "Jupyter",
-      "Gemini API",
-      "SarAI / RAG",
     ],
   },
   {
     id: "tools",
     category: "Tools",
     items: [
-      "Git & GitHub",
-      "Android Studio",
-      "Cloudflare Workers",
       "Render",
       "Docker",
-      "Vitest",
+      "Android Studio",
+      "Raylib",
     ],
   },
+] as const;
+
+export const MAIN_TOOLS_AND_LANGUAGES: readonly string[] = [
+  "C",
+  "C++",
+  "C#",
+  "TypeScript",
+  "Next.js",
+  "React 19",
+  "Tailwind CSS",
+  "Three.js",
+  ".NET 10",
+  "Neon PostgreSQL",
+  "SQLite",
+  "Raylib",
 ] as const;
 
 export const PORTFOLIO_CHECKPOINTS: readonly PortfolioCheckpoint[] = [

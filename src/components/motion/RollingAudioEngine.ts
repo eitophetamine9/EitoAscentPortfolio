@@ -65,14 +65,71 @@ export class RollingAudioEngine {
   private bgmStepTimer: number | null = null;
   private bgmStepIndex = 0;
 
-  private sfxMuted = true;
+  private sfxMuted = false;
   private sfxVolume = 0.5;
-  private bgmMuted = true;
+  private bgmMuted = false;
   private bgmVolume = 0.35;
   private pageHidden = false;
   private currentProgress = 0;
   private lastPebbleAt = 0;
   private visibilityBound = false;
+  private unlockBound = false;
+
+  public initAutoUnlock(): void {
+    if (typeof window === "undefined") {
+      return;
+    }
+
+    const startIfRunning = () => {
+      if (!this.ctx || this.ctx.state !== "running") {
+        return false;
+      }
+      this.syncMasterGains();
+      if (!this.bgmMuted && !this.pageHidden) {
+        this.startBgmSequencer();
+      }
+      return true;
+    };
+
+    // Attempt immediate start if browser permits autoplay
+    if (this.ensureGraph() && startIfRunning()) {
+      return;
+    }
+
+    if (this.unlockBound) {
+      return;
+    }
+    this.unlockBound = true;
+
+    const events = ["pointerdown", "touchstart", "keydown", "click", "wheel"] as const;
+    const cleanup = () => {
+      events.forEach((evt) => window.removeEventListener(evt, handleGesture));
+      this.unlockBound = false;
+    };
+
+    const handleGesture = () => {
+      if (!this.ensureGraph() || !this.ctx) {
+        return;
+      }
+      if (this.ctx.state === "running") {
+        startIfRunning();
+        cleanup();
+        return;
+      }
+      void this.ctx
+        .resume()
+        .then(() => {
+          if (startIfRunning()) {
+            cleanup();
+          }
+        })
+        .catch(() => {});
+    };
+
+    events.forEach((evt) =>
+      window.addEventListener(evt, handleGesture, { passive: true }),
+    );
+  }
 
   private bindVisibilityListener(): void {
     if (this.visibilityBound || typeof document === "undefined") {
@@ -472,7 +529,7 @@ export class RollingAudioEngine {
       return;
     }
     if (this.ctx.state === "suspended") {
-      return;
+      void this.ctx.resume().catch(() => {});
     }
 
     const now = this.ctx.currentTime;
@@ -537,7 +594,7 @@ export class RollingAudioEngine {
       return;
     }
     if (this.ctx.state === "suspended") {
-      return;
+      void this.ctx.resume().catch(() => {});
     }
 
     const now = this.ctx.currentTime;
@@ -574,7 +631,7 @@ export class RollingAudioEngine {
       return;
     }
     if (this.ctx.state === "suspended") {
-      return;
+      void this.ctx.resume().catch(() => {});
     }
 
     const now = this.ctx.currentTime;

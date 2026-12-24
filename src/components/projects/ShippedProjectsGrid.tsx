@@ -38,7 +38,7 @@ export function ShippedProjectsGrid({
     >
       <div className="mx-auto max-w-5xl">
         <ParchmentScrollPanel>
-          <header className="mb-8 space-y-2.5 border-b border-[var(--parchment-rule-strong)] pb-5">
+          <header className="mb-6 space-y-2 border-b border-[var(--parchment-rule-strong)] pb-4">
             <p className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-scroll-seal">
               SCROLL IV · SHIPPED WORKS
             </p>
@@ -120,23 +120,23 @@ export function ShippedProjectsGrid({
                     </div>
                   )}
 
-                  <div className="flex flex-1 flex-col justify-between gap-5 p-5">
-                    <div className="space-y-2.5">
-                      <h3 className="font-display text-2xl font-bold tracking-wide text-scroll-ink">
+                  <div className="flex flex-1 flex-col justify-between gap-3.5 p-4">
+                    <div className="space-y-1.5">
+                      <h3 className="font-display text-xl font-bold tracking-wide text-scroll-ink sm:text-2xl">
                         {project.name}
                       </h3>
-                      <p className="font-serif text-lg font-semibold text-scroll-seal">
+                      <p className="font-serif text-base font-semibold text-scroll-seal">
                         {project.tagline}
                       </p>
-                      <p className="text-sm leading-relaxed text-scroll-body sm:text-[15px]">
+                      <p className="text-sm leading-snug text-scroll-body">
                         {project.summary}
                       </p>
 
-                      <ul className="flex flex-wrap gap-1.5 pt-2">
+                      <ul className="flex flex-wrap gap-1.5 pt-1.5">
                         {project.stack.map((tech) => (
                           <li
                             key={tech}
-                            className="border border-[#6e451d]/45 bg-[#e8d5b3]/75 px-2.5 py-1 font-mono text-[11px] font-medium text-scroll-ink"
+                            className="border border-[#6e451d]/45 bg-[#e8d5b3]/75 px-2 py-0.5 font-mono text-[11px] font-medium text-scroll-ink"
                           >
                             {tech}
                           </li>
@@ -144,7 +144,7 @@ export function ShippedProjectsGrid({
                       </ul>
                     </div>
 
-                    <div className="space-y-2.5 border-t border-[var(--parchment-rule)] pt-4">
+                    <div className="space-y-2 border-t border-[var(--parchment-rule)] pt-3">
                       <button
                         type="button"
                         onClick={() => handleInspect(project, cover?.id)}

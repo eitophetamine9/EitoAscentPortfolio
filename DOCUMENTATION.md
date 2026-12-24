@@ -63,9 +63,10 @@ EitoAscentPortfolio/
 │       │   └── CertificatesCheckpoint.tsx  # Scroll VI Certificates of Participation grid
 │       ├── editorial/
 │       │   ├── ArchivalPicture.tsx         # WebP <picture> with PNG & error fallback scroll mount
+│       │   ├── GreekSkillIcons.tsx         # Custom Greek-bronze SVG discipline medallions & skill glyphs
 │       │   ├── HeroStage.tsx               # Scroll I right-hand Hero scroll, contact links & mobile diorama
-│       │   ├── IdentityDossier.tsx         # Scroll II Overview: Skills Arsenal, Focused Paths & Milestones
-│       │   ├── ParchmentScrollPanel.tsx    # Aged Greek parchment scroll + wood rollers + deckled edges
+│       │   ├── IdentityDossier.tsx         # Scroll II Overview: Skills Arsenal, Main Tools & Milestones
+│       │   ├── ParchmentScrollPanel.tsx    # Collapsible aged Greek parchment scroll + wood rollers + SFX
 │       │   └── SiteFooter.tsx              # Footer colophon, external links & Return to Base trigger
 │       ├── motion/
 │       │   ├── DustCanvas.tsx              # DPR-capped (<= 1.5) Canvas2D zero-GC particle pool on rocky slope
@@ -80,8 +81,8 @@ EitoAscentPortfolio/
 │       └── projects/
 │           ├── ISourceKoFlagship.tsx       # Scroll III monumental Magnum Opus ISourceKo scroll dossier
 │           ├── ProjectDossierDrawer.tsx    # Centered aged scroll popup with tabbed scrolls & zoom
-│           ├── ShippedProjectsGrid.tsx     # Scroll IV EiCube & EiClash interactive cards
-│           └── WipForgeSection.tsx         # Scroll V EiSync & Eunoia W.I.P editorial cards
+│           ├── ShippedProjectsGrid.tsx     # Scroll IV concise EiCube & EiClash interactive cards
+│           └── WipForgeSection.tsx         # Scroll V EiSync, Eunoia & Phlegmatic W.I.P editorial cards
 ├── next.config.ts                          # Static export config (output: "export", unoptimized images)
 ├── render.yaml                             # Render Static Site Blueprint + security headers
 ├── eslint.config.mjs                       # ESLint 9 flat config (Next core-web-vitals + TypeScript)
@@ -159,7 +160,7 @@ export type AscentPhase = "climbing" | "cresting" | "tumbling";
    └──► Parchment Unfurl / Close / Rustle (auto-disconnected onended) ────┴──► sfxMasterGain ───┘
 ```
 
-- Driven once centrally inside `SmoothScrollProvider` (preventing duplicate velocity calls), auto-pauses on `document.visibilitychange`, and exposes an outside-click & Escape-dismissible **Audio Mixer Dropdown** (`RollingAudioControl`) with independent BGM and SFX toggles/sliders persisted in `localStorage`.
+- Driven once centrally inside `SmoothScrollProvider` (preventing duplicate velocity calls), enabled by default on visit with automatic browser autoplay unlock (`initAutoUnlock()` on first gesture if suspended), auto-pauses on `document.visibilitychange`, and exposes an outside-click & Escape-dismissible **Audio Mixer Dropdown** (`RollingAudioControl`) with independent BGM and SFX toggles/sliders persisted in `localStorage`.
 
 ---
 
@@ -177,7 +178,7 @@ Defined in [`src/styles/sepia-tokens.css`](./src/styles/sepia-tokens.css), [`src
 | Obsidian Scroll Ink | `--parchment-ink-strong` / `--parchment-ink-body` | `#19110A` / `#2C1F13` |
 | Seal / Metadata Ink | `--parchment-ink-seal` / `--parchment-ink-muted` | `#7A4B19` / `#583F25` |
 
-- **Aging Layers**: Layered CSS foxing/tea radial gradients, ruled manuscript lines, SVG `<feTurbulence type="fractalNoise">` grain (`mix-blend-multiply`), hairline SVG corner cracks, jagged deckled edge trims (`WeatheredDeckledEdge`), and wood-grain top/bottom rollers (`ScrollRollerBar`).
+- **Aging & Collapsible Interaction**: Layered CSS foxing/tea radial gradients, ruled manuscript lines, GPU-cached tiled `.parchment-grain` overlay (`contain: layout style paint`), hairline SVG corner cracks, jagged deckled edge trims (`WeatheredDeckledEdge`), and clickable wood-grain top rollers (`ScrollRollerVisual`) that roll main page scrolls closed and unfurl them with crisp parchment SFX.
 - **Dynamic Scrollbars**: Custom thin (`5–6px`) arrow-free sepia/bronze scrollbars (`*::-webkit-scrollbar`, `.parchment-scroll-area`, `scrollbar-width: thin`) with dark-ink text selection on parchment (`.parchment-sheet ::selection`).
 
 ---
@@ -186,7 +187,7 @@ Defined in [`src/styles/sepia-tokens.css`](./src/styles/sepia-tokens.css), [`src
 
 - **Optimization (`scripts/optimize-assets.mjs`)**: Converts every PNG under `public/portfolio/**` into a matching `.webp` via `sharp`, preserving alpha channels on `boulder-sepia.webp` and `sisyphus-cutout.webp`, capping mobile dimensions (`900px` rig, `1400px` certificates, `1600px` project plates, `800px` portrait), and logging exact dimensions/ratios recorded in [`src/data/assets.ts`](./src/data/assets.ts).
 - **Zero Hotlinking**: All certificates (`cert1`–`cert4`) were vendored locally from public `eitophetamine9/StreamlitPortfolio` with exact issuer, year, and category metadata in [`src/data/certificates.ts`](./src/data/certificates.ts) (no fabricated credential IDs or dates).
-- **W.I.P Discipline**: `EiSync` and `Eunoia` in [`src/data/projects.ts`](./src/data/projects.ts) declare `screenshots: []` and render explicit `W.I.P · IN DEVELOPMENT` stamps with zero placeholder mockups.
+- **W.I.P Discipline**: `EiSync`, `Eunoia`, and `Phlegmatic` in [`src/data/projects.ts`](./src/data/projects.ts) declare `screenshots: []` and render explicit `W.I.P · IN DEVELOPMENT` stamps with zero placeholder mockups.
 
 ---
 

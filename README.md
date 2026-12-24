@@ -35,9 +35,9 @@
 ### Signature Experiences
 - **Sisyphus Centerpiece Ascent**: Full-viewport craggy limestone mountainside on desktop and a persistent sticky rocky elevation bar on mobile, featuring dynamically alternating Sisyphus legs and kicked-up limestone dust particles.
 - **Eternal Return at the Summit**: Keep scrolling past the `1,000m` peak to build crest tension—once released, the boulder breaks free and tumbles smoothly all the way back down to `0m`, starting the next ascent cycle.
-- **Aged Parchment Scrolls & Popups**: Every section (`Scroll I–VI`) and screenshot/certificate modal unfurls as a weathered Greek parchment scroll with wooden rollers, foxing grain, and custom sepia scrollbars.
-- **Overview & Skills Arsenal**: Dedicated `Scroll II: Overview` section featuring categorized skills across Languages, Frontend, Backend, AI, and Tools alongside academic and shipped milestones.
-- **Optional Sound Effects**: Subtle stone-rolling rumble and crisp parchment scroll foley with mute/unmute and volume controls right in the top bar.
+- **Interactive Collapsible Parchment Scrolls & Popups**: Every section (`Scroll I–VI`) unfurls as a weathered Greek parchment scroll with wooden rollers — click any scroll's top roller bar to roll it closed (revealing Sisyphus and the rocky mountain behind it) and click again to unfurl with crisp parchment foley SFX.
+- **Overview, Skills & Arsenal, and Main Tools**: Dedicated `Scroll II: Overview` section featuring 5 disciplines synced with `@eitophetamine9`'s GitHub profile README (with custom Greek-bronze SVG icons) plus a highlighted **Main Tools & Languages** core stack block.
+- **Default-On Greek Sisyphus BGM & Rolling SFX**: Royalty-free Web Audio API Greek Dorian/Phrygian lyre & marble-drone BGM paired with limestone rolling and parchment scroll SFX — enabled by default with seamless autoplay unlock and an accessible Audio Mixer dropdown (`BGM` & `SFX` volume sliders and toggles).
 - **Accessible by Default**: Full keyboard navigation, `>= 44px` mobile touch targets, and automatic static index mode for `prefers-reduced-motion`.
 
 ---
@@ -51,6 +51,7 @@
 | **IV-B** | **EiClash** — Clash of Clans upgrade tracker & 3D Base Builder | **Shipped** | [Live App](https://eiclash-web.onrender.com) · [GitHub](https://github.com/eitophetamine9/EiClash) |
 | **V-A** | **EiSync** — Audio playback & mobile background queue mixer | **W.I.P** | [GitHub](https://github.com/eitophetamine9/EiSync) |
 | **V-B** | **Eunoia** — D&D-inspired real-time open-exploration roguelike in Rust (WASM) | **W.I.P** | [GitHub](https://github.com/eitophetamine9/Eunoia) |
+| **V-C** | **Phlegmatic** — Dark fantasy medieval top-down 2D action RPG in C++17 & Raylib 6.2 | **W.I.P** | [GitHub](https://github.com/eitophetamine9/Phlegmatic) |
 
 ---
 

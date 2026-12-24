@@ -7,10 +7,11 @@ import {
 } from "lucide-react";
 import {
   GreekCategoryIcon,
+  GreekLaurelIcon,
   GreekSkillGlyph,
 } from "@/components/editorial/GreekSkillIcons";
 import { ParchmentScrollPanel } from "@/components/editorial/ParchmentScrollPanel";
-import { SKILL_GROUPS } from "@/data/portfolio";
+import { MAIN_TOOLS_AND_LANGUAGES, SKILL_GROUPS } from "@/data/portfolio";
 
 const EDUCATION = [
   {
@@ -261,6 +262,42 @@ export function IdentityDossier() {
                   </ul>
                 </div>
               ))}
+            </div>
+
+            <div className="mt-5 border border-[#593514] bg-[#c9a670]/50 p-4 sm:p-5">
+              <div className="flex flex-col gap-2 border-b border-[var(--parchment-rule-strong)] pb-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="flex items-center gap-2.5">
+                  <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center border border-[#593514] bg-[#1d140c] text-bronze-bright shadow-inner">
+                    <GreekLaurelIcon className="h-4 w-4" />
+                  </span>
+                  <div>
+                    <h4 className="font-serif text-lg font-bold text-[#19110A]">
+                      Main Tools &amp; Languages
+                    </h4>
+                    <p className="font-sans text-xs text-scroll-body">
+                      Core stack where I thrive — systems languages, frontend web apps, and databases.
+                    </p>
+                  </div>
+                </div>
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-scroll-seal">
+                  {MAIN_TOOLS_AND_LANGUAGES.length} Core Picks
+                </span>
+              </div>
+
+              <ul className="mt-3.5 flex flex-wrap gap-2">
+                {MAIN_TOOLS_AND_LANGUAGES.map((skill) => (
+                  <li
+                    key={skill}
+                    className="inline-flex items-center gap-1.5 border border-[#4f2d10] bg-[#1d140c] px-3 py-1.5 font-mono text-xs font-semibold text-[#f2e6ce] shadow-sm"
+                  >
+                    <GreekSkillGlyph
+                      skill={skill}
+                      className="h-3.5 w-3.5 shrink-0 text-bronze-bright"
+                    />
+                    <span>{skill}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </ParchmentScrollPanel>

@@ -13,6 +13,20 @@ const BASE: IconProps = {
   "aria-hidden": true,
 };
 
+/** Classical Greek laurel crown emblem for the Main Tools & Languages highlight */
+export function GreekLaurelIcon({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg {...BASE} className={className}>
+      <path d="M7.5 19.5c-2.8-2.2-4-5.4-3.5-9.2.3-2.3 1.3-4.3 2.8-5.8" />
+      <path d="M16.5 19.5c2.8-2.2 4-5.4 3.5-9.2-.3-2.3-1.3-4.3-2.8-5.8" />
+      <path d="M4.2 12.5 7 11.2M4.8 8.8 7.6 8.3M5.8 16 8.5 14.4" />
+      <path d="M19.8 12.5 17 11.2M19.2 8.8 16.4 8.3M18.2 16 15.5 14.4" />
+      <path d="M12 6.5 13.5 10l3.5.4-2.6 2.3.8 3.5L12 14.4 8.8 16.2l.8-3.5L7 10.4l3.5-.4L12 6.5Z" />
+      <path d="M9 20.5h6" />
+    </svg>
+  );
+}
+
 /** Classical Greek discipline medallions for the 5 Skills & Arsenal headers */
 export function GreekCategoryIcon({
   category,
@@ -292,6 +306,7 @@ export function GreekSkillGlyph({
         </svg>
       );
     case "PostgreSQL (Neon)":
+    case "Neon PostgreSQL":
       // Monumental Ionic column vault
       return (
         <svg {...BASE} className={className}>
@@ -395,6 +410,15 @@ export function GreekSkillGlyph({
         <svg {...BASE} className={className}>
           <path d="M3.5 14h17l-2.2 4.5H5.7L3.5 14Z" />
           <path d="M7.5 14v-3.5h3.5V14M13 14v-3.5h3.5V14M10.2 10.5V7h3.6v3.5" />
+        </svg>
+      );
+    case "Raylib":
+      // Framed classical stone relief square (echoing Raylib's iconic square mark)
+      return (
+        <svg {...BASE} className={className}>
+          <rect x="3.5" y="3.5" width="17" height="17" />
+          <rect x="6.5" y="6.5" width="11" height="11" strokeWidth="1.2" />
+          <path d="M10.5 15V9.5h2.6a1.6 1.6 0 0 1 0 3.2h-2.6M12.6 12.7 14.5 15" />
         </svg>
       );
     case "Vitest":

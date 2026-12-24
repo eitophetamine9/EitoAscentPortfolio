@@ -116,7 +116,7 @@ export const SHIPPED_PROJECTS: readonly ProjectEntry[] = [
     plateCode: "SCROLL IV-A",
     tagline: "Zero-Login 3D Speedsolving Studio",
     summary:
-      "Interactive 3D twisty puzzle trainer and algorithm simulator for 2x2, 3x3, 4x4, and Pyraminx with unconstrained full-sphere quaternion camera inspection, camera-relative move resolution, WCA timer with Ao5/Ao12/Ao50, and 3D solve replay theater.",
+      "3D twisty puzzle trainer (2x2–4x4, Pyraminx) with quaternion camera inspection, WCA timer, and solve replay theater.",
     liveUrl: "https://eicube.vercel.app",
     repoUrl: "https://github.com/eitophetamine9/EiCube",
     highlights: [
@@ -154,7 +154,7 @@ export const SHIPPED_PROJECTS: readonly ProjectEntry[] = [
     plateCode: "SCROLL IV-B",
     tagline: "Clash of Clans Upgrade Tracker & 3D Base Builder",
     summary:
-      "Full-stack Clash of Clans companion tracking Home Village (TH1–19) and Builder Base (BH1–10) upgrades with live builder timers, Gold Pass/Helper Hut projections, Army Composer copy links, 3D Base Builder Studio with attack replays, and VillagEirAI.",
+      "Clash of Clans upgrade tracker (TH1–19, BH1–10) with live builder timers, 3D Base Builder, and VillagEirAI.",
     liveUrl: "https://eiclash-web.onrender.com",
     repoUrl: "https://github.com/eitophetamine9/EiClash",
     highlights: [
@@ -235,6 +235,24 @@ export const WIP_PROJECTS: readonly ProjectEntry[] = [
       "5 local campaign slots and a 4-boss pantheon",
     ],
     stack: ["Rust (WASM)", "TypeScript", "Tailwind CSS", "Vite"],
+    screenshots: [],
+  },
+  {
+    id: "phlegmatic",
+    name: "Phlegmatic",
+    tier: "wip",
+    status: "W.I.P",
+    plateCode: "SCROLL V-C",
+    tagline: "Dark Fantasy Medieval Top-Down Action RPG",
+    summary:
+      "Top-down 2D action RPG forged in C++17 and Raylib 6.2 across the five fractured realms of Tydeshire, pairing timed parries and multi-stage weapon combos with Phlegmatic Trance combat.",
+    repoUrl: "https://github.com/eitophetamine9/Phlegmatic",
+    highlights: [
+      "Five sovereign realms across Tydeshire with lore monoliths & quests",
+      "Multi-stage weapon combos, timed parry reflection, and Phlegmatic Trance",
+      "Custom C++17 & Raylib 6.2 engine with companion squads and loadout presets",
+    ],
+    stack: ["C++17", "Raylib 6.2", "CMake", "MinGW-w64"],
     screenshots: [],
   },
 ] as const;

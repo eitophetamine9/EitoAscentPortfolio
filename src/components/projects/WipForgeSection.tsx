@@ -30,7 +30,7 @@ export function WipForgeSection() {
             </div>
           </header>
 
-          <div className="grid gap-6 md:grid-cols-2">
+          <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {WIP_PROJECTS.map((project) => (
               <article
                 key={project.id}

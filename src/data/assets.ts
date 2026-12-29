@@ -18,6 +18,8 @@ export interface PortfolioAssets {
     readonly eicubeSolver: AssetEntry;
     readonly eiclashDashboard: AssetEntry;
     readonly eiclashBuilder: AssetEntry;
+    readonly eincryptorHome: AssetEntry;
+    readonly eincryptorSignals: AssetEntry;
   };
   readonly certificates: {
     readonly cert1: AssetEntry;
@@ -98,6 +100,20 @@ export const PORTFOLIO_ASSETS: PortfolioAssets = {
       width: 1024,
       height: 516,
       alt: "EiClash interactive deck builder and synergy analyzer",
+    },
+    eincryptorHome: {
+      webp: "/portfolio/projects/eincryptor-home.webp",
+      fallback: "/portfolio/projects/eincryptor-home.png",
+      width: 1600,
+      height: 1000,
+      alt: "Eincryptor Rust/WASM ARG cipher workbench home interface",
+    },
+    eincryptorSignals: {
+      webp: "/portfolio/projects/eincryptor-signals.webp",
+      fallback: "/portfolio/projects/eincryptor-signals.png",
+      width: 1600,
+      height: 1000,
+      alt: "Eincryptor Signal and Spectrogram Lab showing phosphor emerald STFT audio waterfall",
     },
   },
   certificates: {

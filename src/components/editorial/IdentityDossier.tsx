@@ -59,6 +59,11 @@ const MILESTONES = [
     title: "EiClash",
     context: "Deployed Clash of Clans upgrade tracker & 3D Base Builder",
   },
+  {
+    year: "2026",
+    title: "Eincryptor",
+    context: "Deployed Rust/WASM ARG cipher, spectrogram & OSINT forensics PWA",
+  },
 ] as const;
 
 const FOCUS_DOMAINS = [

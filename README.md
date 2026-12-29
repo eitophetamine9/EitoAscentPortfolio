@@ -49,6 +49,7 @@
 | **III (Magnum Opus)** | **ISourceKo** — Unified collegiate research engine across 12 academic corpora + SarAI study companion | **Live** | [Live App](https://isourceko.onrender.com/) · [GitHub](https://github.com/eitophetamine9/ISourceKo) |
 | **IV-A** | **EiCube** — Zero-login 3D speedsolving studio (`2x2`, `3x3`, `4x4`, Pyraminx) | **Shipped** | [Live App](https://eicube.vercel.app) · [GitHub](https://github.com/eitophetamine9/EiCube) |
 | **IV-B** | **EiClash** — Clash of Clans upgrade tracker & 3D Base Builder | **Shipped** | [Live App](https://eiclash-web.onrender.com) · [GitHub](https://github.com/eitophetamine9/EiClash) |
+| **IV-C** | **Eincryptor** — Rust/WASM ARG cipher, spectrogram & OSINT forensics workbench | **Shipped** | [Live App](https://eincryptor.phtmn.workers.dev) · [GitHub](https://github.com/eitophetamine9/Eincryptor) |
 | **V-A** | **EiSync** — Audio playback & mobile background queue mixer | **W.I.P** | [GitHub](https://github.com/eitophetamine9/EiSync) |
 | **V-B** | **Eunoia** — D&D-inspired real-time open-exploration roguelike in Rust (WASM) | **W.I.P** | [GitHub](https://github.com/eitophetamine9/Eunoia) |
 | **V-C** | **Phlegmatic** — Dark fantasy medieval top-down 2D action RPG in C++17 & Raylib 6.2 | **W.I.P** | [GitHub](https://github.com/eitophetamine9/Phlegmatic) |

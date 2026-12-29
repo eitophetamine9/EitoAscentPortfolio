@@ -37,7 +37,8 @@ EitoAscentPortfolio/
 │       └── projects/
 │           ├── isourceko-{home,sarai}.{webp,png}
 │           ├── eicube-{home,solver}.{webp,png}
-│           └── eiclash-{dashboard,builder}.{webp,png}
+│           ├── eiclash-{dashboard,builder}.{webp,png}
+│           └── eincryptor-{home,signals}.{webp,png}
 ├── scripts/
 │   └── optimize-assets.mjs                 # Sharp optimization & aspect-ratio verification script
 ├── src/
@@ -81,7 +82,7 @@ EitoAscentPortfolio/
 │       └── projects/
 │           ├── ISourceKoFlagship.tsx       # Scroll III monumental Magnum Opus ISourceKo scroll dossier
 │           ├── ProjectDossierDrawer.tsx    # Centered aged scroll popup with tabbed scrolls & zoom
-│           ├── ShippedProjectsGrid.tsx     # Scroll IV concise EiCube & EiClash interactive cards
+│           ├── ShippedProjectsGrid.tsx     # Scroll IV concise EiCube, EiClash & Eincryptor interactive cards
 │           └── WipForgeSection.tsx         # Scroll V EiSync, Eunoia & Phlegmatic W.I.P editorial cards
 ├── next.config.ts                          # Static export config (output: "export", unoptimized images)
 ├── render.yaml                             # Render Static Site Blueprint + security headers

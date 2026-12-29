@@ -192,6 +192,52 @@ export const SHIPPED_PROJECTS: readonly ProjectEntry[] = [
       },
     ],
   },
+  {
+    id: "eincryptor",
+    name: "Eincryptor",
+    tier: "shipped",
+    status: "Shipped",
+    plateCode: "SCROLL IV-C",
+    tagline: "Rust/WASM ARG Cipher & Signals Workbench",
+    summary:
+      "Offline-ready ARG puzzle workbench powered by Rust/WASM with 11 deterministic codecs, audio spectrograms, SSTV/Morse/DTMF labs, OSINT forensics, and guarded Llama 3.3 grading.",
+    liveUrl: "https://eincryptor.phtmn.workers.dev",
+    repoUrl: "https://github.com/eitophetamine9/Eincryptor",
+    highlights: [
+      "11 deterministic Rust/WASM codecs (Caesar, Elder Futhark Runic, Vigenère, Rail Fence, Base64 & more)",
+      "Signal & Spectrogram Lab with additive WAV synthesizer, STFT waterfall, Morse CW, SSTV & DTMF",
+      "6-Dot Braille, ASL/FSL, Logic Grids, and interactive OSINT forensic shell",
+      "Two-stage puzzle grader pairing Rust solvability proofs with guarded Llama 3.3 70B scoring",
+    ],
+    stack: [
+      "Next.js 15",
+      "TypeScript",
+      "Rust (WASM)",
+      "Tailwind CSS",
+      "Web Audio DSP",
+      "Cloudflare Workers",
+    ],
+    screenshots: [
+      {
+        id: "home",
+        label: "Workbench Home",
+        webpSrc: "/portfolio/projects/eincryptor-home.webp",
+        fallbackSrc: "/portfolio/projects/eincryptor-home.png",
+        alt: "Eincryptor Rust/WASM ARG workbench home screen with deterministic codecs and Signals Lab",
+        caption:
+          "Rust/WASM ARG workbench with 11 deterministic codecs and live WASM engine",
+      },
+      {
+        id: "signals",
+        label: "Spectrogram Lab",
+        webpSrc: "/portfolio/projects/eincryptor-signals.webp",
+        fallbackSrc: "/portfolio/projects/eincryptor-signals.png",
+        alt: "Eincryptor Signal and Spectrogram Lab rendering OBSIDIAN 7 on an STFT waterfall",
+        caption:
+          "Additive 5x7 audio spectrogram studio with phosphor emerald STFT waterfall",
+      },
+    ],
+  },
 ] as const;
 
 export const WIP_PROJECTS: readonly ProjectEntry[] = [
